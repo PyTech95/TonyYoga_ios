@@ -255,11 +255,11 @@ export default function Locations() {
             <div>
               <div className="eyebrow !text-[#E7B9AC] mb-2">Wherever you are</div>
               <h2 className="serif text-2xl sm:text-3xl leading-tight">Live with Tony, or on demand when the time doesn't work.</h2>
-              <p className="mt-3 text-sm text-white/70 max-w-xl leading-relaxed">Every live class is added to your library within a day. Start with Core 26+ if you are new — Tony meets you where you are.</p>
+              <p className="mt-3 text-sm text-white/70 max-w-xl leading-relaxed">Every live class is added to your library within a day. Start with Core 26 or Yoga Challenge 1 if you are new — Tony meets you where you are.</p>
             </div>
             <div className="flex flex-wrap gap-3">
               <Link to="/schedule" className="pill pill-primary">Live schedule <ArrowRight className="h-4 w-4" /></Link>
-              <Link to="/programs" className="pill !bg-white/10 !text-white hover:!bg-white/20">The Core Series</Link>
+              <Link to="/programs" className="pill !bg-white/10 !text-white hover:!bg-white/20">Video Library</Link>
             </div>
           </div>
         </section>

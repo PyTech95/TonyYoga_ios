@@ -79,7 +79,7 @@ export default function TeachHub() {
         <div className="mx-auto max-w-2xl px-5">
           <div className="rounded-3xl bg-white border border-[#E5E6DF] p-8 text-center">
             <BadgeCheck className="h-9 w-9 text-[#B25A45] mx-auto" />
-            <div className="serif text-2xl mt-3">{t("hub.no_profile", "Teach your own students on Tony Yoga")}</div>
+            <div className="serif text-2xl mt-3">{t("hub.no_profile", "Teach your own students on TonYoga")}</div>
             <p className="text-sm text-[#6B7269] mt-2">{me?.status === "declined" ? t("hub.declined", "Your last application wasn't approved. You can apply again.") : t("hub.no_profile_body", "For teachers trained by Tony and colleagues he approves.")}</p>
             <Link to="/teachers/apply" className="pill pill-primary mt-5" data-testid="hub-apply">{t("teachers.apply", "Apply to teach")}</Link>
           </div>

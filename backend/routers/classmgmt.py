@@ -856,15 +856,15 @@ async def calendar_feed(token: str):
                                           {"_id": 0, "id": 1, "title": 1, "start_time": 1, "end_time": 1, "location_type": 1, "location_detail": 1}).to_list(1000)
     teacher = await db.teacher_enrollments.find({"user_id": user["id"], "kind": "class", "status": "booked", "start_time": {"$gte": since}}, {"_id": 0}).to_list(500)
     stamp = now_utc().strftime("%Y%m%dT%H%M%SZ")
-    lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Tony Yoga//Classes//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
-             "X-WR-CALNAME:Tony Yoga classes", "REFRESH-INTERVAL;VALUE=DURATION:PT1H"]
+    lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//TonYoga//Classes//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
+             "X-WR-CALNAME:TonYoga classes", "REFRESH-INTERVAL;VALUE=DURATION:PT1H"]
 
     def dt(iso):
         return parse_dt(iso).strftime("%Y%m%dT%H%M%SZ")
     for i in insts:
         end = i.get("end_time") or (parse_dt(i["start_time"]) + timedelta(hours=1)).isoformat()
         lines += ["BEGIN:VEVENT", f"UID:{i['id']}@tonyoga.com", f"DTSTAMP:{stamp}", f"DTSTART:{dt(i['start_time'])}", f"DTEND:{dt(end)}",
-                  f"SUMMARY:{_ics_escape(i['title'])}", f"LOCATION:{_ics_escape('Online — join from the Tony Yoga app' if i.get('location_type') == 'online' else (i.get('location_detail') or ''))}",
+                  f"SUMMARY:{_ics_escape(i['title'])}", f"LOCATION:{_ics_escape('Online — join from the TonYoga app' if i.get('location_type') == 'online' else (i.get('location_detail') or ''))}",
                   f"URL:{site_url('/schedule/' + i['id'])}", "END:VEVENT"]
     for e in teacher:
         start = parse_dt(e["start_time"])

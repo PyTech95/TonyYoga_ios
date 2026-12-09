@@ -49,7 +49,7 @@ export default function Teachers() {
       <PageHeader eyebrow={t("teachers.eyebrow", "Tony-certified teachers")} title={t("teachers.title", "Find a teacher")} testId="teachers-header" />
       <div className="mx-auto max-w-2xl px-5 space-y-6">
         <p className="text-[15px] text-[#545E56] leading-relaxed -mt-2">
-          {t("teachers.intro", "Teachers trained by Tony Sanchez, verified by Tony Yoga. Practise with them online or in their studio.")}
+          {t("teachers.intro", "Teachers trained by Tony Sanchez, verified by TonYoga. Practise with them online or in their studio.")}
         </p>
 
         <div className="rounded-3xl bg-white border border-[#E5E6DF] p-4 space-y-3" data-testid="teachers-filters">
@@ -121,7 +121,7 @@ export default function Teachers() {
 
         <div className="rounded-3xl bg-[#1C221F] text-[#FAFAF7] p-6" data-testid="teachers-apply-cta">
           <div className="text-[11px] uppercase tracking-[0.2em] font-semibold text-[#E8B8A8]">{t("teachers.for_teachers", "For teachers")}</div>
-          <h2 className="serif text-2xl mt-2 leading-tight">{t("teachers.cta_title", "Trained with Tony? Teach on Tony Yoga.")}</h2>
+          <h2 className="serif text-2xl mt-2 leading-tight">{t("teachers.cta_title", "Trained with Tony? Teach on TonYoga.")}</h2>
           <p className="text-[13px] text-white/70 mt-2">{t("teachers.cta_body", "A verified profile, your own schedule, courses and students, and payments straight to your bank.")}</p>
           <Link to="/teachers/apply" data-testid="teachers-apply-link" className="pill mt-4 bg-white text-[#1C221F]">{t("teachers.apply", "Apply to teach")}</Link>
         </div>

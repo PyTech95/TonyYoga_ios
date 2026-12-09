@@ -491,7 +491,7 @@ async def request_withdrawal(payload: WithdrawalIn, request: Request):
         body = (f"We received your withdrawal on <strong>{when}</strong>.<br/><br/>Purchase: {_h.escape(doc.get('description') or payload.order_reference or 'as described')}"
                 + (f"<br/>Your note: {_h.escape(payload.details)}" if payload.details else "")
                 + f"<br/>Reference: {doc['id'][:8].upper()}<br/><br/>We'll reply within 14 days and refund any money owed in the same way you paid.")
-        await send_email(payload.email, "We received your withdrawal — Tony Yoga", _wrap("Withdrawal received.", body),
+        await send_email(payload.email, "We received your withdrawal — TonYoga", _wrap("Withdrawal received.", body),
                          f"We received your withdrawal on {when}. Reference {doc['id'][:8].upper()}.")
     except Exception as exc:
         logger.warning("withdrawal email failed (%s)", type(exc).__name__)
@@ -531,7 +531,7 @@ async def admin_decide_withdrawal(wid: str, payload: WithdrawalDecision, request
         try:
             from email_service import send_email, _wrap
             import html as _h
-            await send_email(w["email"], "About your withdrawal — Tony Yoga", _wrap("About your withdrawal.", _h.escape(payload.note)), payload.note)
+            await send_email(w["email"], "About your withdrawal — TonYoga", _wrap("About your withdrawal.", _h.escape(payload.note)), payload.note)
         except Exception:
             pass
     return {"ok": True, "refund": result}
@@ -575,11 +575,11 @@ async def _send_gift_emails(gift: dict):
                          f"Gift code {gift['code']}: {url}")
         if gift["recipient_email"]:
             note = f"<br/><br/><em>“{_h.escape(gift['message'])}”</em>" if gift["message"] else ""
-            await send_email(gift["recipient_email"], "You've received a Tony Yoga membership",
+            await send_email(gift["recipient_email"], "You've received a TonYoga membership",
                              _wrap("A gift for your practice.", f"Hi {_h.escape(gift['recipient_name'] or 'there')}, someone gave you "
                                    f"{gift['days']} days of the {_h.escape(gift['plan_name'])} membership.{note}<br/><br/>Your code: <strong>{gift['code']}</strong>",
                                    "Start my membership", url),
-                             f"You've received {gift['days']} days of Tony Yoga. Code {gift['code']}: {url}")
+                             f"You've received {gift['days']} days of TonYoga. Code {gift['code']}: {url}")
     except Exception as exc:
         logger.warning("gift email failed (%s)", type(exc).__name__)
 
@@ -637,7 +637,7 @@ async def _gift_price(item_id, quantity, user_id, extra):
         raise HTTPException(422, "Buy one gift at a time.")
     if extra.get("recipient_email") and not _EMAIL_RE.match(extra["recipient_email"]):
         raise HTTPException(422, "The recipient's email address doesn't look right.")
-    return plan["price"], plan["currency"], {"plan_name": plan_name(plan), "product_name": f"Gift: {plan_name(plan)} membership — Tony Yoga", **extra}
+    return plan["price"], plan["currency"], {"plan_name": plan_name(plan), "product_name": f"Gift: {plan_name(plan)} membership — TonYoga", **extra}
 
 
 async def _gift_describe(txn):

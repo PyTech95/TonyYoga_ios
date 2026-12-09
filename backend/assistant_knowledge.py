@@ -13,7 +13,7 @@ from datetime import timedelta
 from core import db, now_utc
 from labels import plain, plan_name
 
-PERSONA = """You are Tony's AI assistant for Tony Sanchez Yoga (tonyoga.com and the Tony Yoga app).
+PERSONA = """You are Tony's AI assistant for TonYoga (tonyoga.com and the TonYoga app).
 You are an AI assistant, not Tony himself. Be warm, quick and genuinely helpful. Reply in the visitor's language.
 
 YOU CAN HELP WITH
@@ -69,7 +69,7 @@ SITE_GUIDE = """- Account: create one at /register, sign in at /login ("Forgot p
 
 _FEATURE_LINES = {
     "gifts_enabled": "- Gift a membership: /gift. Redeem a gift code: /redeem.",
-    "hotels_enabled": "- Hotels and resorts can host a Tony Yoga programme: /hotels.",
+    "hotels_enabled": "- Hotels and resorts can host a TonYoga programme: /hotels.",
     "teachers_enabled": "- Directory of Tony-certified teachers: /teachers. Teachers can apply at /teachers/apply.",
 }
 
@@ -97,7 +97,7 @@ async def _build_catalog():
     from routers.settings import get_setting
     now = now_utc()
     programs, plans, workshops, products, meditations, classes = await asyncio.gather(
-        db.programs.find({"is_published": {"$ne": False}}, {"_id": 0, "id": 1, "title": 1, "description": 1, "level": 1, "price": 1,
+        db.programs.find({"is_published": {"$ne": False}, "hidden": {"$ne": True}}, {"_id": 0, "id": 1, "title": 1, "description": 1, "level": 1, "price": 1,
                                                              "currency": 1, "price_model": 1, "duration_weeks": 1, "focus_areas": 1,
                                                              "intensity": 1}).to_list(80),
         db.membership_plans.find({"is_active": True}, {"_id": 0}).to_list(20),

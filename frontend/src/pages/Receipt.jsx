@@ -116,7 +116,7 @@ export default function Receipt() {
 
           <footer className="mt-10 pt-6 border-t border-[#E5E6DF] text-xs text-[#6B7269] space-y-1">
             {r.seller.footer && <p className="whitespace-pre-line">{r.seller.footer}</p>}
-            <p>{t("receipt.thanks", "Thank you for practising with Tony Yoga.")}</p>
+            <p>{t("receipt.thanks", "Thank you for practising with TonYoga.")}</p>
           </footer>
         </article>
         </div>

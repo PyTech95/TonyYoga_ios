@@ -97,7 +97,7 @@ DEFAULT_SETTINGS: Dict[str, Any] = {
     "smtp_user": "",
     "smtp_password": "",
     "sender_email": "",
-    "sender_name": "Tony Yoga",
+    "sender_name": "TonYoga",
     # ---- Web Push (VAPID) ----
     "push_enabled": False,
     "vapid_public_key": "",
@@ -236,11 +236,11 @@ DEFAULT_SETTINGS: Dict[str, Any] = {
     "hotel_guest_plan_id": "",            # plan guests get free (blank = the lowest-priced active plan)
     "hotel_cancellation_terms": ("The deposit secures the dates. Cancel more than 60 days before the first day for a full refund of the deposit. "
                                  "Cancel 30 to 60 days before and the deposit is kept. Cancel less than 30 days before and the full programme fee is due. "
-                                 "If Tony Yoga cancels, everything paid is refunded."),
+                                 "If TonYoga cancels, everything paid is refunded."),
     "hotel_waiver_text": ("I take part at my own risk. I will tell the teacher about any injury, health condition or pregnancy before class, "
                           "and I can stop or rest at any time."),
     # ---- Invoices (hotel partners, teacher fees) ----
-    "invoice_business_name": "Tony Yoga",
+    "invoice_business_name": "TonYoga",
     "invoice_business_address": "",
     "invoice_tax_id": "",
     "invoice_footer": "",
@@ -730,7 +730,7 @@ async def admin_test_whatsapp(payload: Dict[str, Any], request: Request):
     from whatsapp_service import whatsapp_enabled, send_whatsapp
     if not await whatsapp_enabled():
         return {"ok": False, "error": "WhatsApp is not configured. Add Twilio SID, token and From number."}
-    ok = await send_whatsapp(to, "Tony Yoga test message — your WhatsApp alerts are working. 🧘")
+    ok = await send_whatsapp(to, "TonYoga test message — your WhatsApp alerts are working. 🧘")
     return {"ok": ok, "to": to, "error": None if ok else "Send failed — check Twilio credentials and the From number."}
 
 

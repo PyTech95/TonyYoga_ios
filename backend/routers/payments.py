@@ -48,7 +48,7 @@ async def _create_onetime_session(*, amount, currency, success_url, cancel_url, 
                 "price_data": {
                     "currency": (currency or "usd").lower(),
                     "unit_amount": _to_minor_units(amount, currency),
-                    "product_data": {"name": product_name or "Tony Yoga"},
+                    "product_data": {"name": product_name or "TonYoga"},
                 },
                 "quantity": 1,
             }],
@@ -131,7 +131,7 @@ async def _create_subscription_session(*, user: dict, plan: dict, origin_url: st
         line_items=[{
             "price_data": {
                 "currency": currency,
-                "product_data": {"name": f"{plan_name(plan)} membership — Tony Yoga"},
+                "product_data": {"name": f"{plan_name(plan)} membership — TonYoga"},
                 "unit_amount": unit_amount,
                 "recurring": recurring,
             },
@@ -193,7 +193,7 @@ async def _resolve_price(item_type: str, item_id: str, quantity: int, user_id: s
     if item_type == "membership":
         plan = await db.membership_plans.find_one({"id": item_id})
         if not plan or plan.get("is_active") is False: raise HTTPException(404, "Plan not found")
-        return plan["price"], plan["currency"], {"plan_name": plan_name(plan), "product_name": f"{plan_name(plan)} membership — Tony Yoga"}
+        return plan["price"], plan["currency"], {"plan_name": plan_name(plan), "product_name": f"{plan_name(plan)} membership — TonYoga"}
     if item_type == "program":
         program = await db.programs.find_one({"id": item_id})
         if not program: raise HTTPException(404, "Program not found")
@@ -440,7 +440,7 @@ async def create_checkout(payload: CheckoutRequest, request: Request, user: dict
     payee = meta.pop("_payee", None)
     amount = await membership_switch_price(payload.item_type, payload.item_id, user["id"], amount, meta)
     if payee:
-        payload.apply_credit = False  # money goes to the teacher, not to Tony Yoga
+        payload.apply_credit = False  # money goes to the teacher, not to TonYoga
 
     # Gift-card store credit: reserve and deduct from the amount to charge.
     credit_applied = 0.0
@@ -602,7 +602,7 @@ async def _receipt_description(txn: dict) -> str:
         return "Class pack (5 classes)"
     if it == "private_session":
         return "Private session with Tony"
-    return "Tony Yoga purchase"
+    return "TonYoga purchase"
 
 
 async def _send_receipt(txn: dict):
@@ -915,7 +915,7 @@ async def subscription_invoice_event(sub_id: str, failed: bool, attempt: int = 1
             await notify_member(sub["user_id"], "Your card payment didn't go through",
                                 f"We couldn't renew your membership. Please update your card in My Yoga within {grace} days to keep your classes and courses.",
                                 "/my-yoga?fix=card", dedupe_key=f"payfail:{invoice_id or sub_id}:{attempt}",
-                                email_subject="Please update your card — Tony Yoga", cta_label="Update my card")
+                                email_subject="Please update your card — TonYoga", cta_label="Update my card")
             if attempt <= 1:
                 from routers.notifications import push_admins
                 plan = await db.membership_plans.find_one({"id": sub.get("plan_id")}, {"_id": 0}) or {}
@@ -1029,7 +1029,11 @@ async def training_course_ids(training: dict) -> list:
     m = re.search(r"(\d+)", str((training or {}).get("id") or ""))
     if not m:
         return []
-    rows = await db.programs.find({"title": {"$regex": rf"^\s*core\s*{m.group(1)}\b", "$options": "i"}}, {"_id": 0, "id": 1}).to_list(5)
+    rows = await db.programs.find({"title": {"$regex": rf"^\s*core\s*{m.group(1)}\b", "$options": "i"}, "hidden": {"$ne": True}},
+                                  {"_id": 0, "id": 1}).to_list(5)
+    if not rows:   # the original videos were renamed "Yoga Challenge" (Dec 2026)
+        legacy = {"26": "Yoga Challenge 1", "40": "Yoga Challenge 2", "84": "Yoga Challenge 3"}.get(m.group(1))
+        rows = await db.programs.find({"title": legacy}, {"_id": 0, "id": 1}).to_list(5) if legacy else []
     return [r["id"] for r in rows]
 
 

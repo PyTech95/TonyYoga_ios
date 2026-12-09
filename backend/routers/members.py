@@ -120,10 +120,10 @@ async def _send_invite(user: dict, url: str, intro: Optional[str] = None):
         import html as _h
         from email_service import send_email, _wrap
         first = _h.escape((user.get("name") or "").split(" ")[0][:40] or "there")
-        body = (f"Hi {first},<br/><br/>" + _h.escape(intro or "Your Tony Yoga account is ready.")
+        body = (f"Hi {first},<br/><br/>" + _h.escape(intro or "Your TonYoga account is ready.")
                 + "<br/><br/>Tap the button to choose your password and sign in. The link works for 3 days.")
-        await send_email(user["email"], "Your Tony Yoga account is ready", _wrap("Welcome to Tony Yoga.", body, "Set my password", url),
-                         f"Your Tony Yoga account is ready. Set your password: {url}")
+        await send_email(user["email"], "Your TonYoga account is ready", _wrap("Welcome to TonYoga.", body, "Set my password", url),
+                         f"Your TonYoga account is ready. Set your password: {url}")
     except Exception as exc:
         logger.warning("invite email failed (%s)", type(exc).__name__)
 
@@ -450,7 +450,7 @@ async def admin_create_member(payload: MemberCreate, request: Request):
                                           "source": "admin", "granted_by": admin.get("email"), "created_at": now_utc().isoformat()})
         await _audit(admin, user["id"], "credits_added", f"{payload.credits} class credit(s)")
         given.append(f"{payload.credits} class credit(s)")
-    intro = "Your Tony Yoga account is ready." + (f" It includes: {', '.join(given)}." if given else "")
+    intro = "Your TonYoga account is ready." + (f" It includes: {', '.join(given)}." if given else "")
     emailed = False
     if invite_url and payload.send_invite:
         await _send_invite(user, invite_url, intro)
@@ -474,8 +474,8 @@ async def _send_login_details(user: dict, password: str, intro: str):
         first = (user.get("name") or "").split(" ")[0] or "there"
         body = (f"Hi {_h.escape(first)},<br/><br/>{_h.escape(intro)}<br/><br/>Email: <strong>{_h.escape(user['email'])}</strong><br/>"
                 f"Password: <strong>{_h.escape(password)}</strong><br/><br/>Please change your password after signing in (Profile → Password).")
-        await send_email(user["email"], "Your Tony Yoga sign-in details", _wrap("Welcome to Tony Yoga.", body, "Sign in", f"{_site_base()}/login"),
-                         f"Your Tony Yoga account: {user['email']}. Sign in at {_site_base()}/login")
+        await send_email(user["email"], "Your TonYoga sign-in details", _wrap("Welcome to TonYoga.", body, "Sign in", f"{_site_base()}/login"),
+                         f"Your TonYoga account: {user['email']}. Sign in at {_site_base()}/login")
     except Exception as exc:
         logger.warning("login details email failed (%s)", type(exc).__name__)
 
@@ -538,7 +538,7 @@ async def admin_update_member(user_id: str, payload: MemberPatch, request: Reque
         await _audit(admin, user_id, "profile", "; ".join(changes))
     if data.get("password") and payload.send_login_details:
         await _send_login_details({**user, **{k: v for k, v in update.items() if k in ("email", "name")}}, data["password"],
-                                  "Tony Yoga set a new password for your account.")
+                                  "TonYoga set a new password for your account.")
     return await _member(user_id)
 
 
@@ -549,7 +549,7 @@ async def admin_login_link(user_id: str, request: Request, send_email: bool = Tr
     user = await _member(user_id)
     url = await _invite_link(user)
     if send_email:
-        await _send_invite(user, url, "Here is your link to sign in to Tony Yoga.")
+        await _send_invite(user, url, "Here is your link to sign in to TonYoga.")
     await _audit(admin, user_id, "login_link", "Sign-in link created" + (" and emailed" if send_email else ""))
     return {"url": url, "emailed": send_email}
 
@@ -581,7 +581,7 @@ async def give_course(user_id: str, program_id: str, start: str, end: str, *, so
 
 
 async def course_ids_for(program_ids: Optional[List[str]], all_programs: bool = False) -> List[str]:
-    """The courses an admin picked: one, several, or every course on Tony Yoga."""
+    """The courses an admin picked: one, several, or every course on TonYoga."""
     if all_programs:
         rows = await db.programs.find({}, {"_id": 0, "id": 1}).to_list(2000)
         return [r["id"] for r in rows]
@@ -1446,7 +1446,7 @@ async def my_library(user: dict = Depends(get_current_user)):
         if m["state"] == "active" and m["choose_courses"] > len(m["picks"]):
             plan = await db.membership_plans.find_one({"id": m["plan_id"]}, {"_id": 0}) or {}
             allowed = plan.get("choosable_program_ids") or []
-            options = await db.programs.find({"id": {"$in": allowed}} if allowed else {"price_model": {"$ne": "free"}},
+            options = await db.programs.find({"id": {"$in": allowed}, "hidden": {"$ne": True}} if allowed else {"price_model": {"$ne": "free"}, "hidden": {"$ne": True}},
                                              {"_id": 0, "id": 1, "title": 1, "cover_image": 1, "level": 1, "description": 1}).to_list(100)
             picked = {p["program_id"] for p in m["picks"]}
             choose.append({"plan_id": m["plan_id"], "plan_name": m["plan_name"], "remaining": m["choose_courses"] - len(m["picks"]),

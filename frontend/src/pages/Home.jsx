@@ -62,7 +62,7 @@ export default function HomePage() {
           <FadeImg src={heroSrc} alt="" data-testid="home-hero-image" className="absolute inset-0 h-full w-full object-cover object-[center_22%]" />
           <div className="absolute inset-0 bg-gradient-to-b from-[#1C221F]/0 via-[#1C221F]/25 to-[#1C221F]/85" />
           <div className="absolute top-3 sm:top-4 left-4 sm:left-5 z-10 safe-top">
-            <Logo className="h-14 w-14 sm:h-16 sm:w-16" />
+            <Logo onDark className="h-14 w-14 sm:h-16 sm:w-16" />
           </div>
           <div className="absolute inset-x-0 bottom-0 p-6 text-[#FAFAF7]">
             <div className="mx-auto max-w-2xl">

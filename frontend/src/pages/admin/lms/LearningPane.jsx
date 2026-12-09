@@ -236,7 +236,7 @@ function Questions() {
               )}
               <div className="mt-3 flex items-start gap-2">
                 <textarea rows={2} value={drafts[q.id] || ""} onChange={(e) => setDrafts((d) => ({ ...d, [q.id]: e.target.value }))} data-testid={`learning-q-reply-${q.id}`}
-                  placeholder="Reply as Tony Yoga…" className="flex-1 rounded-xl border border-[#E5E6DF] px-3 py-2 text-[13px] focus:outline-none focus:ring-2 focus:ring-[#B25A45]" />
+                  placeholder="Reply as TonYoga…" className="flex-1 rounded-xl border border-[#E5E6DF] px-3 py-2 text-[13px] focus:outline-none focus:ring-2 focus:ring-[#B25A45]" />
                 <button onClick={() => reply(q.id)} disabled={busy === q.id} data-testid={`learning-q-send-${q.id}`} className="pill pill-primary !py-2 !px-3 !text-xs shrink-0"><Send className="h-3.5 w-3.5" /> {busy === q.id ? "…" : "Reply"}</button>
               </div>
             </li>

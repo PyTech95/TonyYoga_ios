@@ -213,7 +213,7 @@ async def free_class_signup(payload: FreeClassSignup):
         <div style="font-family: Georgia, serif; max-width: 480px; margin: 0 auto; padding: 20px;">
             <h2 style="color: #1C221F;">Your first class is on us.</h2>
             <p style="color: #545E56; line-height: 1.6;">
-                Welcome to Tony Yoga. One class credit has been added to your account —
+                Welcome to TonYoga. One class credit has been added to your account —
                 pick any live class in the schedule.
             </p>
             <p style="text-align: center; margin: 24px 0;">
@@ -224,7 +224,7 @@ async def free_class_signup(payload: FreeClassSignup):
             </p>
         </div>
         """
-        await send_email(email, "Your first class is on us · Tony Yoga", html, "Welcome to Tony Yoga — your first class credit is in your account.")
+        await send_email(email, "Your first class is on us · TonYoga", html, "Welcome to TonYoga — your first class credit is in your account.")
     except Exception as e:
         logger.warning(f"free-class welcome email failed: {e}")
 

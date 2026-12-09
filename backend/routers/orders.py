@@ -38,7 +38,7 @@ ORDER_STATUSES = ["pending", "paid", "processing", "fulfilled", "shipped", "deli
 _CUSTOMER_MESSAGES = {
     "processing": ("Your order is being prepared", "Good news — your order is in production and will ship soon."),
     "shipped": ("Your order is on its way", "Your order has shipped."),
-    "delivered": ("Your order was delivered", "Your order has been delivered. Enjoy, and thank you for supporting Tony Yoga!"),
+    "delivered": ("Your order was delivered", "Your order has been delivered. Enjoy, and thank you for supporting TonYoga!"),
     "cancelled": ("Your order was cancelled", "Your order was cancelled. If you were charged, the refund is on its way."),
     "refunded": ("Your order was refunded", "We refunded your order. It can take a few days to show on your statement."),
 }

@@ -20,7 +20,7 @@ export default function Certificate() {
     // Inside the app, location.href is the app's internal address — share the public page.
     const url = `${publicOrigin()}${window.location.pathname}`;
     if (navigator.share) {
-      try { await navigator.share({ title: "Tony Yoga — Certificate", url }); return; }
+      try { await navigator.share({ title: "TonYoga — Certificate", url }); return; }
       catch (err) { if (err?.name === "AbortError") return; }
     }
     if (await copyText(url)) {
@@ -50,7 +50,7 @@ export default function Certificate() {
 
           <div className="relative flex flex-col items-center text-center">
             <Logo className="h-16 w-16 mb-4" />
-            <div className="eyebrow text-[#B25A45]">Tony Yoga · 50 years of practice</div>
+            <div className="eyebrow text-[#B25A45]">TonYoga™ · 50 years of practice</div>
             <div className="mt-6 h-12 w-12 rounded-full bg-[#1C221F] text-[#FAFAF7] flex items-center justify-center">
               <Award className="h-6 w-6" />
             </div>

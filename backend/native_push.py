@@ -92,9 +92,9 @@ async def admin_native_status(request: Request):
 async def admin_native_test(request: Request):
     """Send a test notification to the admin's own phones."""
     admin = await require_role(request, ["admin"])
-    sent = await send_to_user(admin["id"], "Tony Yoga test", "Phone notifications are working.", "/home", raise_errors=True)
+    sent = await send_to_user(admin["id"], "TonYoga test", "Phone notifications are working.", "/home", raise_errors=True)
     if not sent:
-        raise HTTPException(409, "No phone with the Tony Yoga app is signed in to this admin account yet. "
+        raise HTTPException(409, "No phone with the TonYoga app is signed in to this admin account yet. "
                                  "Open the app on your phone, sign in with this account and allow notifications, then try again.")
     return {"sent": sent}
 

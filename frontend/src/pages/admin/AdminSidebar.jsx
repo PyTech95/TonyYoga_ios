@@ -8,7 +8,7 @@ export const AdminSidebar = ({ tab, selectTab, user, onLogout }) => {
   const [search, setSearch] = useState("");
   const groups = ADMIN_GROUPS.map(group => ({ ...group, items: group.items.filter(item => `${group.label} ${item.label}`.toLowerCase().includes(search.toLowerCase())) })).filter(group => group.items.length);
   return <div className="admin-sidebar-inner" data-testid="admin-sidebar">
-    <Link to="/admin" className="admin-brand" data-testid="admin-brand"><Logo className="h-11 w-11" /><span><strong>Tony Yoga</strong><small>ADMIN WORKSPACE</small></span></Link>
+    <Link to="/admin" className="admin-brand" data-testid="admin-brand"><Logo onDark className="h-12 w-12" /><span><strong>TonYoga</strong><small>ADMIN WORKSPACE</small></span></Link>
     <div className="admin-nav-search"><Search size={15} aria-hidden="true" /><input data-testid="admin-menu-search" aria-label="Find a menu" value={search} onChange={e => setSearch(e.target.value)} placeholder="Find a menu…" />{search && <button data-testid="admin-menu-search-clear" onClick={() => setSearch("")} aria-label="Clear menu search" title="Clear search"><X size={14} /></button>}</div>
     <nav className="admin-navigation" data-testid="admin-tabs" aria-label="Admin management">
       {groups.map(group => <section key={group.label} className="admin-nav-group">

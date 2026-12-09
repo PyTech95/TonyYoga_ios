@@ -35,7 +35,7 @@ export default function TeacherTraining() {
       <section className="relative overflow-hidden">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 py-12 sm:py-20 grid lg:grid-cols-2 gap-10 items-center">
           <div>
-            <div className="eyebrow !text-[#B25A45]">Tony Yoga · Ghosh lineage · since 1986</div>
+            <div className="eyebrow !text-[#B25A45]">TonYoga · Ghosh lineage · since 1986</div>
             <h1 className="serif text-4xl sm:text-5xl lg:text-6xl leading-[1.05] mt-3 text-[#1C221F]">
               Yoga Teacher <span className="text-[#B25A45]">Training</span>
             </h1>

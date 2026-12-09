@@ -1,4 +1,4 @@
-"""Backend API tests for Tony Yoga PWA - iteration 1."""
+"""Backend API tests for TonYoga PWA - iteration 1."""
 import os
 import uuid
 import pytest
@@ -229,7 +229,7 @@ def test_pwa_manifest():
     r = requests.get(f"{BASE_URL}/manifest.json")
     assert r.status_code == 200
     d = r.json()
-    assert "Tony Yoga" in d.get("name", "")
+    assert "TonYoga" in d.get("name", "")
     assert d.get("theme_color", "").lower() == "#b25a45"
     assert d.get("display") == "standalone"
 

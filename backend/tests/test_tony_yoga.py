@@ -1,4 +1,4 @@
-"""Tony Yoga - Backend API tests (pytest)
+"""TonYoga - Backend API tests (pytest)
 Covers: auth, magic link, password reset, classes/bookings, programs,
 videos, shop, memberships, private sessions, instructor applications,
 admin endpoints, Stripe checkout, announcements, legacy import.

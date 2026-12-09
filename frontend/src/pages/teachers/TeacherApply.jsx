@@ -11,8 +11,8 @@ import { Label, LabelText, NotOpen, errText, inputCls, money, toList } from "./t
 const STATUS_TEXT = {
   applied: ["Application received", "Tony's team is reviewing it. We'll email you as soon as you're approved."],
   approved: ["You're approved", "Open your Teacher Hub to set up your profile, plan and first class."],
-  paused: ["Your profile is paused", "Please contact Tony Yoga."],
-  removed: ["Your profile was removed", "Please contact Tony Yoga if you have questions."],
+  paused: ["Your profile is paused", "Please contact TonYoga."],
+  removed: ["Your profile was removed", "Please contact TonYoga if you have questions."],
 };
 
 export default function TeacherApply() {
@@ -59,7 +59,7 @@ export default function TeacherApply() {
     const [title, body] = STATUS_TEXT[mine.status] || STATUS_TEXT.applied;
     return (
       <div data-testid="teacher-apply-status" className="pb-24">
-        <PageHeader back eyebrow={t("teachers.for_teachers", "For teachers")} title={t("teachers.apply_title", "Teach on Tony Yoga")} />
+        <PageHeader back eyebrow={t("teachers.for_teachers", "For teachers")} title={t("teachers.apply_title", "Teach on TonYoga")} />
         <div className="mx-auto max-w-2xl px-5">
           <div className="rounded-3xl bg-white border border-[#E5E6DF] p-8 text-center">
             {mine.status === "approved" ? <CheckCircle2 className="h-9 w-9 text-[#3E7C57] mx-auto" /> : <Clock className="h-9 w-9 text-[#B25A45] mx-auto" />}
@@ -74,7 +74,7 @@ export default function TeacherApply() {
 
   return (
     <div data-testid="teacher-apply-page" className="pb-24">
-      <PageHeader back eyebrow={t("teachers.for_teachers", "For teachers")} title={t("teachers.apply_title", "Teach on Tony Yoga")} testId="teacher-apply-header" />
+      <PageHeader back eyebrow={t("teachers.for_teachers", "For teachers")} title={t("teachers.apply_title", "Teach on TonYoga")} testId="teacher-apply-header" />
       <div className="mx-auto max-w-2xl px-5 space-y-6">
         <p className="text-[15px] text-[#545E56] leading-relaxed -mt-2">
           {t("teachers.apply_intro", "For teachers who trained with Tony and colleagues he approves. You get a verified {{label}} badge, your own schedule, courses and students, and payments straight to your bank.", { label: info?.label || "Tony-Certified" })}

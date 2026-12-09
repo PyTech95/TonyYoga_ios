@@ -1,4 +1,4 @@
-"""SMTP email service for Tony Yoga (Gmail SMTP via app password)."""
+"""SMTP email service for TonYoga (Gmail SMTP via app password)."""
 import os
 import asyncio
 import smtplib
@@ -26,7 +26,7 @@ async def _get_smtp_config() -> dict:
         "user": user,
         "password": ((await get_setting("smtp_password")) or "").replace(" ", ""),
         "sender_email": (await get_setting("sender_email")) or user,
-        "sender_name": (await get_setting("sender_name")) or "Tony Yoga",
+        "sender_name": (await get_setting("sender_name")) or "TonYoga",
         "enabled": bool(await get_setting("email_enabled")),
     }
 
@@ -67,11 +67,11 @@ async def send_test_email(to: str) -> bool:
     cfg = await _get_smtp_config()
     html = _wrap(
         "SMTP is working.",
-        "This is a test email from your Tony Yoga admin console. If you're reading this, "
+        "This is a test email from your TonYoga admin console. If you're reading this, "
         "booking confirmations and reminders will reach your students.",
     )
-    return await asyncio.to_thread(_send_sync, to, "Tony Yoga — SMTP test", html,
-                                   "Your Tony Yoga SMTP settings are working.", cfg)
+    return await asyncio.to_thread(_send_sync, to, "TonYoga — SMTP test", html,
+                                   "Your TonYoga SMTP settings are working.", cfg)
 
 
 def _wrap(title: str, body_html: str, cta_label: Optional[str] = None, cta_url: Optional[str] = None) -> str:
@@ -88,7 +88,7 @@ def _wrap(title: str, body_html: str, cta_label: Optional[str] = None, cta_url: 
       <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="background:#FAFAF7;padding:48px 16px;">
         <tr><td align="center">
           <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="560" style="background:#FFFFFF;border:1px solid #E5E6DF;border-radius:16px;padding:40px;">
-            <tr><td style="font-family:Georgia,'Cormorant Garamond',serif;font-size:14px;letter-spacing:0.2em;text-transform:uppercase;color:#839682;">Tony Yoga</td></tr>
+            <tr><td style="font-family:Georgia,'Cormorant Garamond',serif;font-size:14px;letter-spacing:0.2em;text-transform:uppercase;color:#839682;">TonYoga™</td></tr>
             <tr><td style="padding-top:8px;font-family:Georgia,'Cormorant Garamond',serif;font-size:32px;line-height:1.15;color:#1C221F;letter-spacing:-0.01em;">{title}</td></tr>
             <tr><td style="padding-top:20px;font-size:15px;line-height:1.7;color:#545E56;">{body_html}</td></tr>
             {cta}
@@ -104,7 +104,7 @@ def _wrap(title: str, body_html: str, cta_label: Optional[str] = None, cta_url: 
 async def send_magic_link(to: str, magic_url: str, link_type: str = "login") -> bool:
     titles = {
         "legacy_reactivation": "Welcome back to the practice.",
-        "instructor_onboarding": "Welcome to Tony Yoga.",
+        "instructor_onboarding": "Welcome to TonYoga.",
         "login": "Your sign-in link.",
     }
     bodies = {
@@ -112,17 +112,17 @@ async def send_magic_link(to: str, magic_url: str, link_type: str = "login") -> 
         "instructor_onboarding": "Your application has been approved. Click below to set up your teacher profile and start scheduling classes.",
         "login": "Click the button below to sign in. This link expires in 24 hours.",
     }
-    html = _wrap(titles.get(link_type, "Sign in"), bodies.get(link_type, ""), "Open Tony Yoga", magic_url)
+    html = _wrap(titles.get(link_type, "Sign in"), bodies.get(link_type, ""), "Open TonYoga", magic_url)
     return await send_email(to, titles.get(link_type, "Your sign-in link"), html, f"Open this link to continue: {magic_url}")
 
 
 async def send_password_reset(to: str, reset_url: str) -> bool:
     html = _wrap(
         "Reset your password.",
-        "Someone (hopefully you) asked to reset your Tony Yoga password. This link expires in one hour. If you didn't request this, you can safely ignore.",
+        "Someone (hopefully you) asked to reset your TonYoga password. This link expires in one hour. If you didn't request this, you can safely ignore.",
         "Reset password", reset_url,
     )
-    return await send_email(to, "Reset your Tony Yoga password", html, f"Reset link: {reset_url}")
+    return await send_email(to, "Reset your TonYoga password", html, f"Reset link: {reset_url}")
 
 
 async def send_welcome_email(to: str, name: Optional[str] = None) -> bool:
@@ -130,15 +130,15 @@ async def send_welcome_email(to: str, name: Optional[str] = None) -> bool:
     first = (name or "").split(" ")[0] if name else "there"
     app_url = os.environ.get("FRONTEND_URL", "").rstrip("/") or None
     body = (
-        f"Welcome, {first} — your Tony Yoga account is ready. "
+        f"Welcome, {first} — your TonYoga account is ready. "
         "You now have a home for live classes, on-demand programs (Core 20, Core 40, Core 84) "
         "and everything you need to keep your practice steady.<br/><br/>"
         "Take a breath, and begin whenever you're ready."
     )
     html = _wrap("Welcome to the practice.", body,
-                 "Open Tony Yoga" if app_url else None, app_url)
-    return await send_email(to, "Welcome to Tony Yoga 🌿", html,
-                            f"Welcome {first} — your Tony Yoga account is ready.")
+                 "Open TonYoga" if app_url else None, app_url)
+    return await send_email(to, "Welcome to TonYoga 🌿", html,
+                            f"Welcome {first} — your TonYoga account is ready.")
 
 
 async def send_enquiry_ack(to: str, name: Optional[str] = None, interest: Optional[str] = None) -> bool:
@@ -151,7 +151,7 @@ async def send_enquiry_ack(to: str, name: Optional[str] = None, interest: Option
         "In the meantime, feel free to explore the programs and live class schedule."
     )
     html = _wrap("We've got your message.", body)
-    return await send_email(to, "Thanks for your enquiry · Tony Yoga", html,
+    return await send_email(to, "Thanks for your enquiry · TonYoga", html,
                             f"Thanks {first} — we've received your enquiry and will reply shortly.")
 
 
@@ -204,8 +204,8 @@ async def send_referral_invite(to: str, inviter_name: str, share_url: str, perso
         "Your first class is free, and if you become a member, your friend gets a free month too."
         f"{note_html}"
     )
-    html = _wrap(f"{inviter_name} invited you to Tony Yoga.", body, "Try a free class", share_url)
-    return await send_email(to, f"{inviter_name} invited you to Tony Yoga", html, f"Join: {share_url}")
+    html = _wrap(f"{inviter_name} invited you to TonYoga.", body, "Try a free class", share_url)
+    return await send_email(to, f"{inviter_name} invited you to TonYoga", html, f"Join: {share_url}")
 
 
 async def send_booking_confirmation(to: str, class_title: str, when: str, location: str, join_url: Optional[str] = None) -> bool:
@@ -241,7 +241,7 @@ async def send_payment_receipt(to: str, description: str, amount: float, currenc
         "This email confirms your payment was received successfully. Namaste."
     )
     html = _wrap("Payment received.", body)
-    return await send_email(to, f"Your Tony Yoga receipt — {amt}", html, f"Payment received: {description} — {amt}")
+    return await send_email(to, f"Your TonYoga receipt — {amt}", html, f"Payment received: {description} — {amt}")
 
 
 async def send_quiz_result(to: str, program: Optional[dict], membership: Optional[dict],
@@ -269,7 +269,7 @@ async def send_quiz_result(to: str, program: Optional[dict], membership: Optiona
     html = _wrap("Your path is ready.", body,
                  "Create your free account" if signup_url else None, signup_url)
     text = "Your Find Your Path result — " + (program.get("title") if program else "your plan")
-    return await send_email(to, "Your Find Your Path result · Tony Yoga", html, text)
+    return await send_email(to, "Your Find Your Path result · TonYoga", html, text)
 
 
 

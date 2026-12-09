@@ -2,7 +2,8 @@ import { isIOSApp } from "@/lib/iosPlatform";
 import IOSPrice from "@/components/IOSPrice";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { Pencil, Package } from "lucide-react";
+import { Pencil, Package, EyeOff, Flower2, BookOpen, Compass } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import PageHeader from "@/components/PageHeader";
@@ -12,7 +13,17 @@ import { AccessTermSummary } from "@/components/AccessTerm";
 import { usePageSeo, SITE_URL } from "@/lib/seo";
 import { courseJsonLd } from "@/seo/seoData.mjs";
 
+// Video Library groups, in Tony's order: the original Yoga Challenge videos first, then the new
+// Core series, then later programs and extras (program.series from the API).
+const SERIES = [
+  { key: "challenge", title: ["lib.challenge", "Yoga Challenge series"], intro: ["lib.challenge_intro", "Tony's original videos, filmed in San Francisco — where the practice began."] },
+  { key: "core", title: ["lib.core", "Core series"], intro: ["lib.core_intro", "Tony's new videos, filmed in 2026 — the practice as he teaches it today."] },
+  { key: "pro", title: ["lib.pro", "Pro series"], intro: ["lib.pro_intro", "Programs in three levels."] },
+  { key: "extra", title: ["lib.extra", "More programs"], intro: null },
+];
+
 export default function Programs() {
+  const { t } = useTranslation();
   const [rows, setRows] = useState(null);
   const [bundles, setBundles] = useState([]);
   const { user } = useAuth();
@@ -33,7 +44,7 @@ export default function Programs() {
 
   return (
     <div data-testid="programs-page">
-      <PageHeader eyebrow="On demand" title="The Core Series" testId="programs-header"
+      <PageHeader eyebrow={t("lib.eyebrow", "On demand")} title={t("lib.title", "Video Library")} testId="programs-header"
         action={user?.role === "admin" ? (
           <Link to="/admin?tab=courses" data-testid="programs-admin-manage" className="pill pill-primary !py-1.5 !px-3 !text-xs"><Pencil className="h-3.5 w-3.5" /> Manage</Link>
         ) : null}
@@ -65,35 +76,67 @@ export default function Programs() {
         ))}
 
         {rows === null ? <Spinner /> : (
-          <ul className="space-y-4" data-testid="programs-list">
-            {rows.map((p) => (
-              <li key={p.id}>
-                <Link
-                  to={`/programs/${p.id}`}
-                  data-testid={`program-${p.id}`}
-                  className="block rounded-3xl overflow-hidden bg-white border border-[#E5E6DF] hover:border-[#B25A45] transition"
-                >
-                  {p.cover_image && (
-                    <div className="aspect-[16/10] overflow-hidden bg-[#F2F2EC]">
-                      <img src={p.cover_image} alt="" className="h-full w-full object-cover" />
-                    </div>
-                  )}
-                  <div className="p-6">
-                    <div className="eyebrow">{p.level} · {p.duration_weeks} weeks</div>
-                    <div className="serif text-2xl mt-1">{p.title}</div>
-                    <p className="text-sm text-[#6B7269] mt-2 clamp-3 leading-relaxed">{p.description}</p>
-                    <div className="mt-4 flex items-center justify-between">
-                      <div data-testid={`program-price-${p.id}`} className="text-[#1C221F] font-semibold"><IOSPrice itemType="program" itemId={p.id} fallback={new Intl.NumberFormat(undefined, { style: "currency", currency: p.currency || "usd" }).format(p.price)} /></div>
-                      <span className="text-sm text-[#B25A45] font-semibold">View program →</span>
-                    </div>
-                    {["subscription", "one_time"].includes(p.price_model) && <div className="mt-3 text-[#6B7269]"><AccessTermSummary term={p.access_term} prefix={`program-${p.id}`} /></div>}
-                  </div>
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <div className="space-y-10" data-testid="programs-list">
+            {SERIES.map((g) => {
+              const list = rows.filter((p) => (p.series || "extra") === g.key);
+              if (!list.length) return null;
+              return (
+                <section key={g.key} data-testid={`library-series-${g.key}`}>
+                  <h2 className="serif text-[26px] leading-tight text-[#1C221F]">{t(...g.title)}</h2>
+                  {g.intro && <p className="text-sm text-[#6B7269] mt-1 mb-4">{t(...g.intro)}</p>}
+                  <ul className={`space-y-4 ${g.intro ? "" : "mt-4"}`}>
+                    {list.map((p) => <ProgramCard key={p.id} p={p} t={t} />)}
+                  </ul>
+                </section>
+              );
+            })}
+            <section data-testid="library-more">
+              <h2 className="serif text-[26px] leading-tight text-[#1C221F]">{t("lib.more", "More videos")}</h2>
+              <p className="text-sm text-[#6B7269] mt-1 mb-4">{t("lib.more_intro", "Extra practices whenever you want them.")}</p>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                {[
+                  { to: "/meditations", icon: Flower2, label: t("lib.more_meditation", "Meditation & breath") },
+                  { to: "/asanas", icon: BookOpen, label: t("lib.more_asanas", "Posture index") },
+                  { to: "/discover", icon: Compass, label: t("lib.more_all", "All classes") },
+                ].map(({ to, icon: Icon, label }) => (
+                  <Link key={to} to={to} data-testid={`library-more-${to.slice(1)}`} className="flex items-center gap-3 rounded-2xl bg-white border border-[#E5E6DF] hover:border-[#B25A45] px-4 py-3 text-sm font-semibold text-[#1C221F] transition">
+                    <Icon className="h-4 w-4 text-[#B25A45]" /> {label}
+                  </Link>
+                ))}
+              </div>
+            </section>
+          </div>
         )}
       </div>
     </div>
+  );
+}
+
+function ProgramCard({ p, t }) {
+  return (
+    <li>
+      <Link
+        to={`/programs/${p.id}`}
+        data-testid={`program-${p.id}`}
+        className="block rounded-3xl overflow-hidden bg-white border border-[#E5E6DF] hover:border-[#B25A45] transition"
+      >
+        {p.cover_image && (
+          <div className="aspect-[16/10] overflow-hidden bg-[#F2F2EC]">
+            <img src={p.cover_image} alt="" className="h-full w-full object-cover" />
+          </div>
+        )}
+        <div className="p-6">
+          {p.hidden && <div className="mb-2 inline-flex items-center gap-1.5 rounded-full bg-[#F2F2EC] px-2.5 py-1 text-[11px] font-semibold text-[#6B7269]" data-testid={`program-hidden-${p.id}`}><EyeOff className="h-3.5 w-3.5" /> {t("lib.hidden", "Hidden — only admins see it")}</div>}
+          <div className="eyebrow">{p.level} · {p.duration_weeks} {t("lib.weeks", "weeks")}</div>
+          <div className="serif text-2xl mt-1">{p.title}</div>
+          <p className="text-sm text-[#6B7269] mt-2 clamp-3 leading-relaxed">{p.description}</p>
+          <div className="mt-4 flex items-center justify-between">
+            <div data-testid={`program-price-${p.id}`} className="text-[#1C221F] font-semibold"><IOSPrice itemType="program" itemId={p.id} fallback={new Intl.NumberFormat(undefined, { style: "currency", currency: p.currency || "usd" }).format(p.price)} /></div>
+            <span className="text-sm text-[#B25A45] font-semibold">{t("lib.view", "View program →")}</span>
+          </div>
+          {["subscription", "one_time"].includes(p.price_model) && <div className="mt-3 text-[#6B7269]"><AccessTermSummary term={p.access_term} prefix={`program-${p.id}`} /></div>}
+        </div>
+      </Link>
+    </li>
   );
 }

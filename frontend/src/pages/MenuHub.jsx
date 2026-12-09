@@ -13,7 +13,7 @@ const GROUPS = [
     items: [
       { to: "/schedule", label: "Live schedule", desc: "Book today's live classes", icon: Calendar, tid: "menu-schedule" },
       { to: "/challenges", label: "30-day challenge", desc: "Your daily practice", icon: Trophy, tid: "menu-challenges" },
-      { to: "/programs", label: "Programs", desc: "Multi-week guided courses", icon: GraduationCap, tid: "menu-programs" },
+      { to: "/programs", label: "Video Library", desc: "Yoga Challenge and Core series", icon: GraduationCap, tid: "menu-programs" },
       { to: "/meditations", label: "Meditation & breath", desc: "Calm, focus and rest", icon: Flower2, tid: "menu-meditations" },
       { to: "/broadcasts", label: "Podcast", desc: "Talks and conversations", icon: Mic, tid: "menu-podcast" },
     ],
@@ -70,7 +70,7 @@ export default function MenuHub() {
   const groups = [
     ...base.slice(0, 3),
     {
-      title: "About Tony Yoga",
+      title: "About TonYoga",
       items: [
         ...cmsPages.map((p) => ({ to: `/${p.slug}`, label: p.menu_label || p.title, desc: p.eyebrow || "", icon: FileText, tid: `menu-page-${p.slug}` })),
         { to: "/news", label: "Journal", desc: "News and writing from Tony", icon: Newspaper, tid: "menu-news" },

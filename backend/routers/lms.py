@@ -342,7 +342,7 @@ async def reply_question(question_id: str, payload: QuestionIn, user: dict = Dep
     if not staff and q["user_id"] != user["id"]:
         raise HTTPException(403, "Only the person who asked and the teachers can reply.")
     full = await db.users.find_one({"id": user["id"]}, {"_id": 0, "name": 1}) or {}
-    reply = {"text": payload.text.strip(), "at": now_utc().isoformat(), "staff": staff, "author": full.get("name") or ("Tony Yoga" if staff else "Student"), "user_id": user["id"]}
+    reply = {"text": payload.text.strip(), "at": now_utc().isoformat(), "staff": staff, "author": full.get("name") or ("TonYoga" if staff else "Student"), "user_id": user["id"]}
     await db.lesson_questions.update_one({"id": question_id}, {"$push": {"replies": reply}, "$set": {"status": "answered" if staff else "open", "updated_at": reply["at"]}})
     if staff and q["user_id"] != user["id"]:
         from notify import notify_member

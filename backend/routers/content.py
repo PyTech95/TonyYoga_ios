@@ -119,6 +119,7 @@ async def _can_play(user: Optional[dict], video: dict, lesson: Optional[dict], p
 async def create_program(payload: ProgramCreate, request: Request):
     await require_role(request, ["admin", "instructor"])
     _validate_program_tags(payload.intensity, payload.focus_areas)
+    _validate_series(payload.model_dump())
     doc = {**payload.model_dump(mode="json"), "id": gen_id(), "created_at": now_utc().isoformat(), "rating": 0, "review_count": 0}
     _validate_course_pricing(doc)
     await db.programs.insert_one(doc)
@@ -134,6 +135,7 @@ async def update_program(program_id: str, payload: ProgramUpdate, request: Reque
     if not current:
         raise HTTPException(404, "Program not found")
     _validate_course_pricing({**current, **updates})
+    _validate_series(updates)
     if updates.get("price_model") == "one_time":
         updates["price_model"] = "subscription"
     if not updates:
@@ -146,13 +148,56 @@ async def update_program(program_id: str, payload: ProgramUpdate, request: Reque
     return program
 
 
+# ---- Video Library series (Yoga Challenge → Core → Pro → extras) ----
+SERIES_ORDER = {"challenge": 0, "core": 1, "pro": 2, "extra": 3}
+
+
+def _series_of(p: dict) -> str:
+    s = (p.get("series") or "").lower()
+    if s in SERIES_ORDER:
+        return s
+    t = (p.get("title") or "").strip().lower()
+    if t.startswith("yoga challenge"):
+        return "challenge"
+    if t.startswith("core"):
+        return "core"
+    return "extra"
+
+
+def sort_programs(rows: List[dict]) -> List[dict]:
+    """Library order: series, then the admin's number, then the number in the title, then the title."""
+    import re as _re
+
+    def key(p):
+        m = _re.search(r"(\d+)", p.get("title") or "")
+        order = p.get("series_order")
+        return (SERIES_ORDER[_series_of(p)], order if isinstance(order, int) else 999, int(m.group(1)) if m else 999, (p.get("title") or "").lower())
+    for p in rows:
+        p["series"] = _series_of(p)
+    return sorted(rows, key=key)
+
+
+def _validate_series(updates: dict):
+    if updates.get("series") is not None and updates["series"] not in SERIES_ORDER:
+        raise HTTPException(422, "series must be one of: challenge, core, pro, extra")
+
+
+def _is_staff(user: Optional[dict]) -> bool:
+    return bool(user) and user.get("role") in ("admin", "instructor")
+
+
+VISIBLE = {"hidden": {"$ne": True}}
+
+
 @api.get("/programs")
-async def list_programs(level: Optional[str] = None, style: Optional[str] = None):
-    query: Dict[str, Any] = {}
+async def list_programs(level: Optional[str] = None, style: Optional[str] = None, series: Optional[str] = None,
+                        user: Optional[dict] = Depends(get_optional_user)):
+    query: Dict[str, Any] = {} if _is_staff(user) else dict(VISIBLE)
     if level: query["level"] = level
     if style: query["style"] = style
     # Never leak the gated full-course video URL on the public list.
-    return await db.programs.find(query, {"_id": 0, "main_video_url": 0}).to_list(500)
+    rows = sort_programs(await db.programs.find(query, {"_id": 0, "main_video_url": 0}).to_list(500))
+    return [p for p in rows if p["series"] == series] if series else rows
 
 
 @api.get("/admin/programs")
@@ -162,7 +207,7 @@ async def admin_list_programs(request: Request, level: Optional[str] = None, sty
     query: Dict[str, Any] = {}
     if level: query["level"] = level
     if style: query["style"] = style
-    return await db.programs.find(query, {"_id": 0}).to_list(500)
+    return sort_programs(await db.programs.find(query, {"_id": 0}).to_list(500))
 
 
 # ---- Content discovery (Phase 1: unified Explore across programs + on-demand classes) ----
@@ -212,9 +257,9 @@ async def discover(
     want = (type or "all").lower()
     items: List[dict] = []
     if want in ("all", "program"):
-        for p in await db.programs.find({}, {"_id": 0}).to_list(500):
+        for p in sort_programs(await db.programs.find(VISIBLE, {"_id": 0}).to_list(500)):
             items.append({
-                "kind": "program", "id": p["id"], "title": p.get("title"),
+                "kind": "program", "id": p["id"], "title": p.get("title"), "series": p.get("series"),
                 "cover": p.get("cover_image"),
                 "level": p.get("level"), "style": p.get("style"),
                 "focus_areas": p.get("focus_areas") or [],
@@ -292,8 +337,9 @@ async def discover_facets():
 @api.get("/programs/{program_id}")
 async def get_program(program_id: str, user: Optional[dict] = Depends(get_optional_user)):
     program = await db.programs.find_one({"id": program_id}, {"_id": 0})
-    if not program:
+    if not program or (program.get("hidden") and not _is_staff(user)):
         raise HTTPException(404, "Program not found")
+    program["series"] = _series_of(program)
     lessons = await db.program_lessons.find({"program_id": program_id}, {"_id": 0}).sort("order_index", 1).to_list(500)
     video_ids = [l["video_id"] for l in lessons]
     videos = {v["id"]: v for v in await db.videos.find({"id": {"$in": video_ids}}, {"_id": 0}).to_list(500)}
@@ -1082,3 +1128,50 @@ async def admin_bulk_lessons(program_id: str, payload: LessonBulk, request: Requ
         lesson_doc["video"] = video_doc
         created.append(lesson_doc)
     return {"created": len(created), "lessons": created}
+
+
+# ---- Video Library set-up (Dec 2026: Yoga Challenge + Core series) ----
+NEW_CORE_PROGRAMS = [
+    # title, like (copy price/level/access from), order, description, benefits
+    ("Core 26", "Yoga Challenge 1", 1,
+     "Tony's new Core 26, filmed in 2026: the 26-posture sequence as he teaches it today, with every posture explained.",
+     ["26 postures", "New 2026 videos", "Beginner friendly", "Breathing techniques"]),
+    ("Core 40", "Yoga Challenge 2", 2,
+     "Tony's new Core 40, filmed in 2026: the 40-posture practice as he teaches it today, standing and floor series with breathing.",
+     ["40 postures", "New 2026 videos", "Standing & floor series", "Breathing techniques"]),
+]
+
+
+async def ensure_video_library():
+    """Once per database: give every program its Video Library series and add Core 26 and Core 40
+    (hidden until the admin sets their full video and switches them on)."""
+    if await db.migrations.find_one({"id": "video_library_2026_12"}):
+        return
+    async for p in db.programs.find({}, {"_id": 0, "id": 1, "title": 1, "series": 1}):
+        if not p.get("series"):
+            await db.programs.update_one({"id": p["id"]}, {"$set": {"series": _series_of(p)}})
+    admin = await db.users.find_one({"role": "admin"}, {"_id": 0, "id": 1})
+    created = []
+    for title, like, order, description, benefits in NEW_CORE_PROGRAMS:
+        if await db.programs.find_one({"title": {"$regex": rf"^\s*{re.escape(title)}\s*$", "$options": "i"}}):
+            continue
+        src = await db.programs.find_one({"title": like}, {"_id": 0}) or {}
+        instructor = src.get("instructor_id") or (admin or {}).get("id")
+        if not instructor:
+            continue
+        doc = {
+            "id": gen_id(), "title": title, "description": description, "benefits": benefits,
+            "level": src.get("level") or "all", "style": title, "instructor_id": instructor,
+            "duration_weeks": src.get("duration_weeks") or 12,
+            "price_model": src.get("price_model") or "membership", "price": src.get("price") or 0.0,
+            "currency": src.get("currency") or "eur", "access_term": src.get("access_term") or {},
+            "included_in_plans": src.get("included_in_plans") or [],
+            "focus_areas": src.get("focus_areas") or [], "intensity": src.get("intensity"), "language": src.get("language"),
+            "cover_image": None, "demo_video_url": None, "main_video_url": None,
+            "series": "core", "series_order": order, "hidden": True,
+            "drip_enabled": False, "drip_interval_days": 7, "rating": 0, "review_count": 0,
+            "created_at": now_utc().isoformat(),
+        }
+        await db.programs.insert_one(doc)
+        created.append(title)
+    await db.migrations.insert_one({"id": "video_library_2026_12", "created": created, "at": now_utc().isoformat()})

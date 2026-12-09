@@ -83,7 +83,7 @@ export default function Withdraw() {
             <p className="text-[14px] text-[#1C221F]">{t("withdraw.received", "Received on {{date}}.", { date: fmtDateTime(done.received_at) })}</p>
             <p className="text-[14px] text-[#1C221F]">{t("withdraw.reference", "Your reference:")} <span className="font-mono font-semibold" data-testid="withdraw-reference">{done.reference}</span></p>
             <p className="text-[13px] text-[#545E56] flex items-start gap-1.5"><Mail className="h-4 w-4 shrink-0 mt-0.5" />{t("withdraw.emailed", "We emailed you a confirmation. We'll reply within 14 days and refund any money owed the same way you paid.")}</p>
-            <Link to={user ? "/my-yoga" : "/"} className="pill pill-ghost mt-2">{t("withdraw.back", "Back to Tony Yoga")}</Link>
+            <Link to={user ? "/my-yoga" : "/"} className="pill pill-ghost mt-2">{t("withdraw.back", "Back to TonYoga")}</Link>
           </div>
         )}
 
@@ -110,7 +110,7 @@ export default function Withdraw() {
             <div className="rounded-3xl bg-[#FBF6EC] border border-[#E0D3B8] p-5 text-[14px] text-[#5C5346] leading-relaxed space-y-2" data-testid="withdraw-info">
               <div className="flex items-center gap-2 font-semibold text-[#1C221F]"><ShieldCheck className="h-4 w-4 text-[#B25A45]" />{t("withdraw.info_title", "14 days to change your mind")}</div>
               <p>{t("withdraw.info_1", "If you live in the EU, you can withdraw from an online purchase within 14 days without giving a reason. Use this form — it takes a minute.")}</p>
-              <p className="text-[13px]">{t("withdraw.info_2", "For digital content you already started (for example a course you watched), the right of withdrawal may no longer apply. Tony Yoga will tell you within 14 days and refund any money owed the same way you paid.")}</p>
+              <p className="text-[13px]">{t("withdraw.info_2", "For digital content you already started (for example a course you watched), the right of withdrawal may no longer apply. TonYoga will tell you within 14 days and refund any money owed the same way you paid.")}</p>
             </div>
             <form onSubmit={review} className="space-y-3" data-testid="withdraw-form">
               <input className={inputCls} placeholder={t("withdraw.name", "Name")} value={f.name} onChange={(e) => set("name", e.target.value)} maxLength={120} required data-testid="withdraw-name" />

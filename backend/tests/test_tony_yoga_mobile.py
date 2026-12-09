@@ -1,4 +1,4 @@
-"""Tony Yoga mobile MVP — student-facing backend endpoint tests (iteration 1)."""
+"""TonYoga mobile MVP — student-facing backend endpoint tests (iteration 1)."""
 import os
 import uuid
 import pytest

@@ -15,7 +15,7 @@ function Stat({ icon: Icon, label, value, testId }) {
 export default function Overview({ me, go }) {
   const { t } = useTranslation();
   const warnings = [];
-  if (me.status === "paused") warnings.push({ kind: "warn", text: t("hub.w_paused", "Your profile is paused and hidden from students. Please contact Tony Yoga."), tab: null });
+  if (me.status === "paused") warnings.push({ kind: "warn", text: t("hub.w_paused", "Your profile is paused and hidden from students. Please contact TonYoga."), tab: null });
   if (me.status === "approved" && !me.fee_ok) warnings.push({ kind: "warn", text: t("hub.w_fee", "Start your monthly plan to appear in the directory and take bookings."), tab: "billing", cta: t("hub.start_plan", "Start plan") });
   if (!me.can_take_online) warnings.push({ kind: "info", text: me.stripe_account_id ? t("hub.w_stripe_unfinished", "Finish your Stripe setup to take card payments.") : t("hub.w_stripe", "Connect Stripe to take card payments online. Until then students pay you in person."), tab: "payments", cta: t("hub.connect", "Set up payouts") });
   if (!me.tax) warnings.push({ kind: "info", text: t("hub.w_tax", "Add your tax details. EU rules (DAC7) require them when you're paid through the platform."), tab: "profile", cta: t("hub.add_tax", "Add details") });

@@ -41,12 +41,12 @@ export default function ProductDetail() {
   }, [id]);
 
   useSeo(p ? {
-    title: `${p.title} | Tony Yoga Shop`,
+    title: `${p.title} | TonYoga™ Shop`,
     description: (p.description || p.title).slice(0, 158),
     image: p.images?.[0],
     type: "product",
     jsonLd: productJsonLd(p, SITE_URL),
-  } : p === false ? { title: "Product not found | Tony Yoga", noindex: true } : null);
+  } : p === false ? { title: "Product not found | TonYoga™", noindex: true } : null);
 
   if (p === null) return <><PageHeader back /><Spinner /></>;
   if (p === false) return <><PageHeader back title="Not found" /></>;

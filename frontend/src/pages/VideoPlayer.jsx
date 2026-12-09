@@ -427,7 +427,7 @@ export default function VideoPlayer() {
                 <Lock className="h-5 w-5" />
               </div>
               <div className="serif text-2xl">Members-only practice</div>
-              <p className="text-sm text-white/70 max-w-sm">Join Tony Yoga to unlock the full library and every practice.</p>
+              <p className="text-sm text-white/70 max-w-sm">Join TonYoga to unlock the full library and every practice.</p>
               <Link to="/memberships" data-testid="video-unlock-cta" className="pill pill-primary mt-2">See memberships</Link>
             </div>
           </div>

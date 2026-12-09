@@ -7,7 +7,7 @@ import { useAuth } from "@/lib/auth";
 import { useCmsPages } from "@/lib/siteData";
 
 const LINKS = [
-  { to: "/programs", label: "Programs" },
+  { to: "/programs", label: "Video Library" },
   { to: "/schedule", label: "Live classes" },
   { to: "/private-sessions", label: "Private sessions" },
   { to: "/workshops", label: "Retreats" },
@@ -37,9 +37,9 @@ export default function SiteHeader() {
       style={{ paddingTop: "var(--sat, 0px)" }}
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
-        <Link to="/" aria-label="Tony Yoga home" className="flex items-center gap-3 min-w-0">
+        <Link to="/" aria-label="TonYoga home" className="flex items-center gap-3 min-w-0">
           <Logo className="h-12 w-12 sm:h-14 sm:w-14" />
-          <span className="serif text-lg sm:text-xl text-[#1C221F] hidden min-[380px]:inline">Tony Yoga</span>
+          <span className="serif text-lg sm:text-xl text-[#1C221F] hidden min-[380px]:inline">TonYoga™</span>
         </Link>
         <nav className={`hidden ${wide ? "xl:flex" : "lg:flex"} items-center gap-6 xl:gap-7`} aria-label="Main">
           {links.map((l) => (

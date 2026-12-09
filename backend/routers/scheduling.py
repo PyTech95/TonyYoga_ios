@@ -715,7 +715,7 @@ async def admin_schedule_private(req_id: str, payload: PrivateSessionSchedule, r
     try:
         meeting = await create_meeting_for_instance({
             "id": sess_id,
-            "title": f"Private session · {req.get('user_name') or req.get('user_email') or 'Tony Yoga'}",
+            "title": f"Private session · {req.get('user_name') or req.get('user_email') or 'TonYoga'}",
             "start_time": start_time.isoformat(), "duration_minutes": payload.duration_minutes,
         })
     except Exception as exc:

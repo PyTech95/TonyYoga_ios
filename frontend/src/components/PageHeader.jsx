@@ -27,12 +27,12 @@ export default function PageHeader({ title, eyebrow, action, back = false, testI
       <ArrowLeft className="h-5 w-5" strokeWidth={1.6} />
     </button>
   ) : native || showLogo ? (
-    <Link to={homePath} aria-label="Tony Yoga home" data-testid={`${testId || "page"}-home-link`} className="inline-flex items-center">
+    <Link to={homePath} aria-label="TonYoga home" data-testid={`${testId || "page"}-home-link`} className="inline-flex items-center">
       <Logo className={showLogo ? "h-14 w-14 sm:h-16 sm:w-16" : "h-10 w-10"} />
     </Link>
   ) : (
-    <Link to="/" aria-label="Tony Yoga home" data-testid={`${testId || "page"}-home-link`} className="inline-flex items-center gap-2 text-xs font-semibold text-[#6B7269] py-2">
-      ← Tony Yoga home
+    <Link to="/" aria-label="TonYoga home" data-testid={`${testId || "page"}-home-link`} className="inline-flex items-center gap-2 text-xs font-semibold text-[#6B7269] py-2">
+      ← TonYoga home
     </Link>
   );
 

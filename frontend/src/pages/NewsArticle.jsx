@@ -23,7 +23,7 @@ export function articleSeo(post) {
   const description = plainText(post.excerpt || post.body, 300);
   const image = absUrl(post.cover_image);
   return {
-    title: `${post.title} | Tony Yoga Journal`,
+    title: `${post.title} | TonYoga Journal`,
     description,
     image: image || null,
     type: "article",

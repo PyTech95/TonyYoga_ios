@@ -54,7 +54,7 @@ export default function LeadsPane() {
             <li key={l.id} className="rounded-2xl bg-white border border-[#E5E6DF] p-4 flex items-start justify-between gap-3 flex-wrap" data-testid={`lead-row-${l.id}`}>
               <div className="min-w-0">
                 <div className="flex items-center gap-2">
-                  <a href={`mailto:${l.email}?subject=${encodeURIComponent("Your Tony Yoga path")}`} className="text-sm font-semibold text-[#1C221F] hover:text-[#B25A45] break-all" data-testid={`lead-email-${l.id}`}>{l.email}</a>
+                  <a href={`mailto:${l.email}?subject=${encodeURIComponent("Your TonYoga path")}`} className="text-sm font-semibold text-[#1C221F] hover:text-[#B25A45] break-all" data-testid={`lead-email-${l.id}`}>{l.email}</a>
                   {l.signed_up ? (
                     <span className="inline-flex items-center gap-1 text-[10px] uppercase tracking-widest font-bold bg-[#E7F0E7] text-[#3E5B3E] rounded-full px-2 py-0.5"><UserCheck className="h-3 w-3" /> Member</span>
                   ) : (
@@ -70,7 +70,7 @@ export default function LeadsPane() {
                   {l.emailed && <span className="inline-flex items-center gap-1 text-[#839682]"><Send className="h-3 w-3" /> emailed</span>}
                 </div>
               </div>
-              <a href={`mailto:${l.email}?subject=${encodeURIComponent("Your Tony Yoga path")}`} data-testid={`lead-followup-${l.id}`} className="pill pill-ghost !py-1.5 !px-3 !text-xs shrink-0">
+              <a href={`mailto:${l.email}?subject=${encodeURIComponent("Your TonYoga path")}`} data-testid={`lead-followup-${l.id}`} className="pill pill-ghost !py-1.5 !px-3 !text-xs shrink-0">
                 <Mail className="h-3.5 w-3.5" /> Follow up
               </a>
             </li>

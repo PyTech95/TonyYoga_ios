@@ -45,10 +45,10 @@ def _slim_plan(p: dict) -> dict:
 async def _compute_recommendation(payload: "QuizAnswers"):
     """Score live programs + membership plans against the answers. Returns (program, plan, reasons)."""
     programs = await db.programs.find(
-        {"style": {"$regex": "^Core", "$options": "i"}}, {"_id": 0}
+        {"style": {"$regex": "^Core", "$options": "i"}, "hidden": {"$ne": True}}, {"_id": 0}
     ).to_list(50)
     if not programs:
-        programs = await db.programs.find({}, {"_id": 0}).to_list(50)
+        programs = await db.programs.find({"hidden": {"$ne": True}}, {"_id": 0}).to_list(50)
 
     want_level = (payload.level or "beginner").lower()
     want_rank = LEVEL_RANK.get(want_level, 0)

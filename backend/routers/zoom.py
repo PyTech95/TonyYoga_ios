@@ -83,7 +83,7 @@ async def create_meeting_for_instance(instance: dict) -> Optional[dict]:
     """Create a real scheduled Zoom meeting for a class instance.
     Returns {zoom_meeting_id, zoom_join_url, zoom_start_url, zoom_mock}."""
     creds = await _creds()
-    topic = instance.get("title") or "Tony Yoga live class"
+    topic = instance.get("title") or "TonYoga live class"
     start_iso = instance.get("start_time")
     duration = int(instance.get("duration_minutes") or 60)
     if not await zoom_configured():

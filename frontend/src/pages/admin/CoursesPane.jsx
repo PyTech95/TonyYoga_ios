@@ -332,11 +332,12 @@ function CoursesPane() {
       language: p.language || "both",
       related_product_ids: p.related_product_ids || [],
       drip_enabled: !!p.drip_enabled, drip_interval_days: p.drip_interval_days ?? 7,
+      series: p.series || "extra", series_order: p.series_order ?? "", hidden: !!p.hidden,
     });
   };
   const openNew = () => {
     setEditing({ __new: true });
-    setForm({ title: "", description: "", level: "beginner", style: "Hatha", duration_weeks: 4, price: 0, currency: "eur", price_model: "subscription", access_term: defaultTerm, cover_image: "", benefits: "", demo_video_url: "", main_video_url: "", focus_areas: [], intensity: "moderate", language: "both", related_product_ids: [], drip_enabled: false, drip_interval_days: 7 });
+    setForm({ title: "", description: "", level: "beginner", style: "Hatha", duration_weeks: 4, price: 0, currency: "eur", price_model: "subscription", access_term: defaultTerm, cover_image: "", benefits: "", demo_video_url: "", main_video_url: "", focus_areas: [], intensity: "moderate", language: "both", related_product_ids: [], drip_enabled: false, drip_interval_days: 7, series: "core", series_order: "", hidden: true });
   };
 
   const set = (k, v) => setForm((f) => ({ ...f, [k]: v }));
@@ -362,6 +363,8 @@ function CoursesPane() {
       language: form.language || null,
       related_product_ids: form.related_product_ids || [],
       drip_enabled: !!form.drip_enabled, drip_interval_days: Number(form.drip_interval_days) || 7,
+      series: form.series || "extra", hidden: !!form.hidden,
+      ...(form.series_order !== "" && !Number.isNaN(Number(form.series_order)) ? { series_order: Number(form.series_order) } : {}),
     };
     try {
       if (editing.__new) {
@@ -396,6 +399,21 @@ function CoursesPane() {
             </Field>
             <Field label="Style"><input data-testid="course-style" className={inputCls2} value={form.style} onChange={(e) => set("style", e.target.value)} /></Field>
           </div>
+          <div className="grid grid-cols-2 gap-3">
+            <Field label="Video Library group">
+              <select data-testid="course-series" className={inputCls2} value={form.series} onChange={(e) => set("series", e.target.value)}>
+                <option value="challenge">Yoga Challenge series</option>
+                <option value="core">Core series</option>
+                <option value="pro">Pro series</option>
+                <option value="extra">More programs</option>
+              </select>
+            </Field>
+            <Field label="Order in the group"><input data-testid="course-series-order" type="number" min="0" className={inputCls2} value={form.series_order} onChange={(e) => set("series_order", e.target.value)} placeholder="1, 2, 3…" /></Field>
+          </div>
+          <label className="flex items-center justify-between gap-3 rounded-2xl bg-[#F7F6F1] px-4 py-3 text-[13px]">
+            <span><span className="font-semibold">Hidden</span> — only admins see this course (for example while its video uploads)</span>
+            <input type="checkbox" data-testid="course-hidden" checked={!!form.hidden} onChange={(e) => set("hidden", e.target.checked)} className="h-4 w-4 accent-[#B25A45]" />
+          </label>
           <div className="grid grid-cols-3 gap-3">
             <Field label="Weeks"><input data-testid="course-weeks" type="number" className={inputCls2} value={form.duration_weeks} onChange={(e) => set("duration_weeks", e.target.value)} /></Field>
             <Field label="Price"><input data-testid="course-price" type="number" className={inputCls2} value={form.price} onChange={(e) => set("price", e.target.value)} /></Field>
@@ -505,8 +523,8 @@ function CoursesPane() {
           className="w-full text-left rounded-2xl bg-white border border-[#E5E6DF] p-4 hover:border-[#B25A45] transition flex items-center gap-3">
           {p.cover_image && <img src={p.cover_image} alt="" className="h-14 w-14 rounded-xl object-cover shrink-0" />}
           <div className="min-w-0 flex-1">
-            <div className="text-[14px] font-semibold truncate">{p.title}</div>
-            <div className="text-[11px] text-[#6B7269] mt-0.5 capitalize">{p.level} · {p.duration_weeks} weeks · {p.currency?.toUpperCase()} {Math.round(p.price)}</div>
+            <div className="text-[14px] font-semibold truncate">{p.title}{p.hidden && <span className="ml-2 rounded-full bg-[#F2F2EC] px-2 py-0.5 text-[10px] font-semibold text-[#6B7269]" data-testid={`course-hidden-badge-${p.id}`}>Hidden</span>}</div>
+            <div className="text-[11px] text-[#6B7269] mt-0.5 capitalize">{({ challenge: "Yoga Challenge series", core: "Core series", pro: "Pro series" })[p.series] || "More programs"} · {p.level} · {p.duration_weeks} weeks · {p.currency?.toUpperCase()} {Math.round(p.price)}</div>
           </div>
           <span className="text-xs text-[#B25A45] shrink-0">Edit</span>
         </button>

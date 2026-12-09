@@ -1,4 +1,4 @@
-"""Teacher Hub: Tony-certified teachers run their own classes, courses and students on Tony Yoga.
+"""Teacher Hub: Tony-certified teachers run their own classes, courses and students on TonYoga.
 
 - Teachers apply (/teachers/apply). Tony's team approves them, picks a tier and issues a
   Tony-Certified certificate (ID, level, renewal date) that anyone can verify.
@@ -231,7 +231,7 @@ async def teachers_apply(payload: TeacherApply, request: Request, user: dict = D
         doc["country_code"] = doc["country_code"].upper()
     await db.teachers.update_one({"user_id": user["id"]}, {"$set": doc}, upsert=True)
     from routers.notifications import push_admins
-    await push_admins("New teacher application", f"{payload.display_name} ({payload.city}, {payload.country}) applied to teach on Tony Yoga.", "/admin?tab=teachers")
+    await push_admins("New teacher application", f"{payload.display_name} ({payload.city}, {payload.country}) applied to teach on TonYoga.", "/admin?tab=teachers")
     return {"ok": True, "status": "applied"}
 
 
@@ -718,11 +718,11 @@ async def teacher_add_student(payload: GrantIn, user: dict = Depends(get_current
     student = await db.users.find_one({"email": email}, {"_id": 0, "password_hash": 0})
     if not student:
         student = await create_member(payload.name or email.split("@")[0], email, source="teacher", note=f"Added by teacher {t['display_name']}")
-        await _send_invite(student, await _invite_link(student, hours=24 * 7), f"{t['display_name']} added you as a student on Tony Yoga.")
+        await _send_invite(student, await _invite_link(student, hours=24 * 7), f"{t['display_name']} added you as a student on TonYoga.")
     elif not await db.teacher_students.find_one({"teacher_id": t["id"], "user_id": student["id"]}):
         from notify import notify_member
         await notify_member(student["id"], f"{t['display_name']} added you as a student",
-                            f"You'll see {t['display_name']}'s classes and messages on Tony Yoga. Don't know this teacher? Remove them in My Yoga.",
+                            f"You'll see {t['display_name']}'s classes and messages on TonYoga. Don't know this teacher? Remove them in My Yoga.",
                             "/my-yoga", dedupe_key=f"teacher-add:{t['id']}:{student['id']}")
     invited = True  # same answer whether or not the email already had an account
     await db.teacher_students.update_one({"teacher_id": t["id"], "user_id": student["id"]},
@@ -797,7 +797,7 @@ async def teacher_message(payload: MessageIn, user: dict = Depends(get_current_u
     for uid in ids:
         await notify_member(uid, f"{t['display_name']}: {payload.subject}", payload.body[:300], f"/teachers/{t['slug']}",
                             email_subject=f"{payload.subject} — {t['display_name']}", email_html=_h.escape(payload.body).replace("\n", "<br/>"),
-                            cta_label="Open Tony Yoga", ntype="teacher")
+                            cta_label="Open TonYoga", ntype="teacher")
     await db.teacher_messages.insert_one({"_id": gen_id(), "teacher_id": t["id"], "subject": payload.subject, "recipients": len(ids), "created_at": now_utc().isoformat()})
     return {"ok": True, "sent": len(ids)}
 
@@ -947,7 +947,7 @@ async def teacher_billing_checkout(payload: OriginIn, user: dict = Depends(get_c
     meta = {"teacher_id": t["id"], "kind": "teacher_fee", "tier_id": tier["id"], "user_id": user["id"]}
     line = ({"price": tier["stripe_price_id"], "quantity": 1} if tier.get("stripe_price_id") else
             {"price_data": {"currency": tier.get("currency", "eur"), "unit_amount": _to_minor_units(tier["price"], tier.get("currency", "eur")),
-                            "recurring": {"interval": "month"}, "product_data": {"name": f"Tony Yoga Teacher Hub — {tier['name']}"}}, "quantity": 1})
+                            "recurring": {"interval": "month"}, "product_data": {"name": f"TonYoga Teacher Hub — {tier['name']}"}}, "quantity": 1})
     try:
         session = await asyncio.to_thread(stripe.checkout.Session.create, api_key=await _stripe_key(), mode="subscription", line_items=[line],
                                           customer_email=user.get("email"), metadata=meta, subscription_data={"metadata": meta},
@@ -1141,9 +1141,9 @@ async def admin_update_teacher(teacher_id: str, payload: TeacherAdminIn, request
         await db.teacher_ce_log.update_many({"teacher_id": teacher_id, "id": {"$in": payload.verify_ce_ids}}, {"$set": {"status": "verified", "verified_by": admin.get("email")}})
     from notify import notify_member
     if payload.status and payload.status != t.get("status"):
-        texts = {"approved": ("You're approved to teach on Tony Yoga", "Welcome! Open your Teacher Hub to set up your profile, plan and first class."),
-                 "paused": ("Your teacher profile is paused", "Your profile is hidden for now. Please contact Tony Yoga."),
-                 "removed": ("Your teacher profile was removed", "Please contact Tony Yoga if you have questions."),
+        texts = {"approved": ("You're approved to teach on TonYoga", "Welcome! Open your Teacher Hub to set up your profile, plan and first class."),
+                 "paused": ("Your teacher profile is paused", "Your profile is hidden for now. Please contact TonYoga."),
+                 "removed": ("Your teacher profile was removed", "Please contact TonYoga if you have questions."),
                  "declined": ("About your teacher application", "Thank you for applying. We can't approve your profile right now.")}
         title, body = texts.get(payload.status, ("Teacher profile updated", "Your teacher profile was updated."))
         await notify_member(t["user_id"], title, (payload.message or body), "/teach")

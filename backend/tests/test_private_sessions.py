@@ -1,4 +1,4 @@
-"""Backend tests for the PRIVATE SESSIONS feature (Tony Yoga).
+"""Backend tests for the PRIVATE SESSIONS feature (TonYoga).
 
 Covers: student booking request creation, admin listing (excludes pending_payment),
 sessions_total adjustments, admin scheduling (mock Zoom), student /mine visibility,

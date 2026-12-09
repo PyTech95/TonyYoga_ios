@@ -32,7 +32,7 @@ export default function MagicLink() {
 
   return (
     <div data-testid="magic-link-page">
-      <PageHeader eyebrow="Tony Yoga" title="Signing you in." testId="magic-header" showLogo />
+      <PageHeader eyebrow="TonYoga™" title="Signing you in." testId="magic-header" showLogo />
       <div className="mx-auto max-w-md px-6 mt-4">
         {status === "loading" ? (
           <Spinner label="Verifying your link" />

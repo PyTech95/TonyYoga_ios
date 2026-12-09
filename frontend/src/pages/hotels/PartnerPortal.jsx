@@ -78,7 +78,7 @@ export default function PartnerPortal() {
       )}
       {partner.status === "paused" && (
         <div className="mb-4 rounded-2xl bg-[#FBF6EC] border border-[#E0D3B8] p-4 text-[13px] flex gap-2" data-testid="partner-paused">
-          <AlertTriangle className="h-4 w-4 text-[#B25A45] shrink-0 mt-0.5" />{t("partner.paused", "Your partner account is paused. You can see your stays, but new requests are off. Please contact Tony Yoga.")}
+          <AlertTriangle className="h-4 w-4 text-[#B25A45] shrink-0 mt-0.5" />{t("partner.paused", "Your partner account is paused. You can see your stays, but new requests are off. Please contact TonYoga.")}
         </div>
       )}
       {stayId ? (
@@ -434,7 +434,7 @@ function StayDetail({ stayId, onBack, onChanged, t }) {
           <p className="text-[13px] text-white/70 mt-1">{stay.status === "signed" ? t("partner.deposit_hint", "Paying the deposit confirms your dates and opens the guest page.") : t("partner.balance_hint", "Pay the balance by card or PayPal, or by bank transfer as agreed with us.")}</p>
           <div className="mt-4 max-w-sm">
             {isIOSApp() ? (
-              <p className="text-[13px] text-white/80">{t("partner.pay_web", "Please pay on the Tony Yoga website.")}</p>
+              <p className="text-[13px] text-white/80">{t("partner.pay_web", "Please pay on the TonYoga website.")}</p>
             ) : (
               <PaymentButtons itemType={stay.status === "signed" ? "hotel_deposit" : "hotel_balance"} itemId={stay.id} allowCredit={false}
                 stripeLabel={t("partner.pay_card", "Pay by card")} testIdPrefix={stay.status === "signed" ? "partner-deposit" : "partner-balance"} />
@@ -540,12 +540,12 @@ function StayDetail({ stayId, onBack, onChanged, t }) {
             <button onClick={() => setPoster(false)} className="pill pill-ghost !py-2 !px-4 !text-xs" data-testid="partner-poster-close"><X className="h-3.5 w-3.5" />{t("partner.close", "Close")}</button>
           </div>
           <div className="ty-poster mx-auto max-w-xl px-8 py-10 text-center text-[#1C221F]">
-            <div className="text-[12px] uppercase tracking-[0.3em] text-[#839682] font-semibold">{stay.partner_name} × Tony Yoga</div>
+            <div className="text-[12px] uppercase tracking-[0.3em] text-[#839682] font-semibold">{stay.partner_name} × TonYoga</div>
             <h1 className="serif text-5xl mt-4 leading-tight">{t("partner.poster_title", "Yoga with Tony")}</h1>
             <p className="text-lg mt-3">{stay.package_name} · {fmtRange(stay.start_date, stay.end_date)}</p>
             <img src={qrSrc} alt="" className="mx-auto mt-8 h-72 w-72" />
             <p className="mt-6 text-[17px] font-semibold">{t("partner.poster_scan", "Scan to join the classes")}</p>
-            <p className="mt-2 text-[14px] text-[#545E56]">{t("partner.poster_free", "Register in one minute and get free access to Tony Yoga online.")}</p>
+            <p className="mt-2 text-[14px] text-[#545E56]">{t("partner.poster_free", "Register in one minute and get free access to TonYoga online.")}</p>
             <p className="mt-6 text-[12px] text-[#6B7269] break-all">{stay.guest_page}</p>
           </div>
         </div>

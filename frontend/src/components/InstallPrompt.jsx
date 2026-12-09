@@ -40,7 +40,7 @@ export default function InstallPrompt() {
         <img src="/brand/logo.png" alt="" className="h-full w-full object-cover" />
       </div>
       <div className="flex-1 min-w-0">
-        <div className="text-sm font-semibold">Install Tony Yoga</div>
+        <div className="text-sm font-semibold">Install TonYoga</div>
         <div className="text-[11px] text-white/60">Add to home screen — practice anywhere.</div>
       </div>
       <button

@@ -39,7 +39,7 @@ export default function LocationDetail() {
   const meta = loc ? locationMeta(loc) : null;
   useSeo(loc
     ? { title: meta.title, description: meta.description, jsonLd: locationJsonLd(loc, SITE_URL) }
-    : loadingConfig ? null : { title: "Location not found | Tony Yoga", description: "This location page does not exist.", noindex: true });
+    : loadingConfig ? null : { title: "Location not found | TonYoga™", description: "This location page does not exist.", noindex: true });
 
   const upcoming = useMemo(() => {
     if (!classes || !loc) return [];
@@ -77,7 +77,7 @@ export default function LocationDetail() {
 
   const ways = [
     { to: "/schedule", icon: Video, title: "Live classes on Zoom", text: `Join Tony live from ${loc.city}. Recordings land in your library within a day.` },
-    { to: "/programs", icon: GraduationCap, title: "The Core Series", text: "Core 26+, Core 40 and Core 84 — step-by-step on-demand programs." },
+    { to: "/programs", icon: GraduationCap, title: "Video Library", text: "The Yoga Challenge and Core series — step-by-step on-demand programs." },
     { to: "/private-sessions", icon: User, title: "Private sessions", text: "One-to-one with Tony over Zoom: posture, breath and a plan for your body." },
     { to: "/workshops", icon: MountainSnow, title: "Retreats in Málaga", text: "Small-group retreats of up to sixteen students in Andalusia." },
   ];
@@ -143,8 +143,8 @@ export default function LocationDetail() {
           </div>
           {classes === null ? <Spinner /> : upcoming.length === 0 ? (
             <div className="rounded-3xl border border-dashed border-[#D8D9D0] bg-white px-6 py-10 text-center text-sm text-[#6B7269]">
-              New live classes are added every week. Meanwhile, practise any class on demand from the Core Series.
-              <div className="mt-4"><Link to="/programs" className="pill pill-primary inline-flex">Explore the Core Series</Link></div>
+              New live classes are added every week. Meanwhile, practise any class on demand from the Video Library.
+              <div className="mt-4"><Link to="/programs" className="pill pill-primary inline-flex">Open the Video Library</Link></div>
             </div>
           ) : (
             <ul className="grid gap-3 md:grid-cols-2" data-testid="location-classes">
@@ -184,7 +184,7 @@ export default function LocationDetail() {
             ))}
           </ul>
           <button type="button" onClick={openApp} className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-[#B25A45] hover:underline">
-            <Smartphone className="h-4 w-4" /> Get the Tony Yoga app for iPhone and Android
+            <Smartphone className="h-4 w-4" /> Get the TonYoga app for iPhone and Android
           </button>
         </section>
 

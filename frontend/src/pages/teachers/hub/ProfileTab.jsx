@@ -79,7 +79,7 @@ export default function ProfileTab({ me, reload }) {
       <Section icon={Landmark} title={t("hub.tax", "Tax details (private)")}>
         <form onSubmit={saveTax} className="rounded-3xl bg-white border border-[#E5E6DF] p-5 space-y-4" data-testid="tax-form">
           <p className="text-[12px] text-[#6B7269] leading-relaxed">
-            {t("hub.tax_intro", "EU rules (DAC7) require Tony Yoga to report, once a year, what teachers were paid through the platform. Only Tony Yoga's admins see these details. They are never shown on your profile.")}
+            {t("hub.tax_intro", "EU rules (DAC7) require TonYoga to report, once a year, what teachers were paid through the platform. Only TonYoga's admins see these details. They are never shown on your profile.")}
           </p>
           {me.tax?.updated_at && <p className="text-[12px] text-[#3E7C57] font-semibold" data-testid="tax-saved">{t("hub.tax_on_file", "Details on file.")}</p>}
           <div className="flex flex-wrap gap-1.5">
