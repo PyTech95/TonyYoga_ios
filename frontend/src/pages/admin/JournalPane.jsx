@@ -68,7 +68,7 @@ export default function JournalPane() {
         <div>
           <div className="eyebrow mb-1">Website</div>
           <h2 className="serif text-2xl sm:text-3xl">Journal &amp; news</h2>
-          <p className="text-[13px] text-[#6B7269] mt-1 max-w-2xl">Articles, news and events. Each published post gets its own page — regular articles help Google and AI assistants find Tony Yoga.</p>
+          <p className="text-[13px] text-[#6B7269] mt-1 max-w-2xl">Articles, news and events. Each published post gets its own page — regular articles help Google and AI assistants find TonYoga.</p>
         </div>
         <button onClick={() => setEditing({ ...EMPTY })} className="pill pill-primary" data-testid="journal-new"><Plus className="h-4 w-4" /> New post</button>
       </div>

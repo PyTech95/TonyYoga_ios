@@ -130,7 +130,8 @@ async def seed():
     if admin_user:
         # Seed the Core series programs only if they aren't present yet (idempotent, additive).
         # No destructive deletes: existing content is always preserved on startup/deploy.
-        if not await db.programs.find_one({"title": "Core 26+"}):
+        # Only into an empty database: the admin renames programs (Core 26+ is "Yoga Challenge 1" now).
+        if not await db.programs.find_one({}):
             COVERS = {
                 "core26": "/brand/seed/core26.png",
                 "core40": "/brand/seed/core40.jpg",
@@ -305,7 +306,7 @@ async def seed():
              "type": "physical", "category": "mats", "price": 89.0, "currency": "eur",
              "stock_qty": 50, "images": ["https://images.unsplash.com/photo-1637157216470-d92cd2edb2e8?crop=entropy&cs=srgb&fm=jpg&q=85"],
              "rating": 4.8, "created_at": now_utc().isoformat()},
-            {"id": gen_id(), "title": "Tony Yoga Tee — Sand", "description": "Organic cotton, branded subtly.",
+            {"id": gen_id(), "title": "TonYoga Tee — Sand", "description": "Organic cotton, branded subtly.",
              "type": "physical", "category": "apparel", "price": 34.0, "currency": "eur",
              "stock_qty": 75, "images": ["https://images.pexels.com/photos/8436684/pexels-photo-8436684.jpeg?auto=compress"],
              "variants": [{"size": "S"}, {"size": "M"}, {"size": "L"}, {"size": "XL"}],
@@ -343,7 +344,7 @@ async def seed():
 
     if await db.announcements.count_documents({}) == 0:
         await db.announcements.insert_one({
-            "id": gen_id(), "title": "Welcome to Tony Yoga",
+            "id": gen_id(), "title": "Welcome to TonYoga",
             "body": "We've launched the new home for our community. Browse the new schedule and try a free class.",
             "audience": "all", "created_at": now_utc().isoformat(), "author": "Tony",
         })
@@ -405,7 +406,7 @@ async def seed():
         starter_posts = [
             {
                 "id": gen_id(), "slug": "welcome-to-tony-yoga",
-                "title": "Welcome to Tony Yoga — the new online home",
+                "title": "Welcome to TonYoga — the new online home",
                 "excerpt": "Same practice, same lineage — now with live Zoom classes, on-demand programs, and workshops all under one roof.",
                 "body": "For over 40 years Tony has taught The Ideal Yoga Practice. This platform brings Core 26+, Core 40 and Core 84 to your mat wherever you are. Log in, book a class, and let's practice together.",
                 "cover_image": "https://images.squarespace-cdn.com/content/v1/620bca2d082bbf5542408178/2e0d829f-31b4-44fe-98e5-25e88270dd0f/Untitled+design.jpg",

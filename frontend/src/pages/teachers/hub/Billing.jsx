@@ -30,7 +30,7 @@ export default function Billing({ me, reload }) {
   };
 
   let state;
-  if (b.mode === "comped") state = { icon: Gift, tone: "ok", text: b.paid_until ? t("hub.comped_until", "Tony Yoga waived your monthly fee until {{date}}.", { date: fmtDate(b.paid_until) }) : t("hub.comped", "Tony Yoga waived your monthly fee.") };
+  if (b.mode === "comped") state = { icon: Gift, tone: "ok", text: b.paid_until ? t("hub.comped_until", "TonYoga waived your monthly fee until {{date}}.", { date: fmtDate(b.paid_until) }) : t("hub.comped", "TonYoga waived your monthly fee.") };
   else if (b.mode === "free" || Number(tier.price || 0) <= 0) state = { icon: CheckCircle2, tone: "ok", text: t("hub.free_plan", "You're on a free plan.") };
   else if (b.status === "past_due") state = { icon: AlertTriangle, tone: "warn", text: t("hub.past_due", "Your last card payment failed. Update your card within 7 days to stay listed.") };
   else if (b.mode === "stripe" && ["active", "trialing"].includes(b.status)) state = { icon: CheckCircle2, tone: "ok", text: b.paid_until ? t("hub.active_until", "Active — renews on {{date}}.", { date: fmtDate(b.paid_until) }) : t("hub.active", "Active.") };
@@ -70,7 +70,7 @@ export default function Billing({ me, reload }) {
             );
           })}
         </div>
-        {running && <p className="text-[12px] text-[#6B7269] mt-3">{t("hub.change_plan", "To change plan, cancel the current one in billing or ask Tony Yoga to switch it for you.")}</p>}
+        {running && <p className="text-[12px] text-[#6B7269] mt-3">{t("hub.change_plan", "To change plan, cancel the current one in billing or ask TonYoga to switch it for you.")}</p>}
       </Section>
     </div>
   );

@@ -77,7 +77,7 @@ async def _notify_subscribers(ep: dict):
             for u in users:
                 to = u.get("whatsapp") or u.get("phone")
                 if to:
-                    await send_whatsapp(to, f"New from Tony Yoga 🎧 — {title}. Listen: open the app → Podcast.")
+                    await send_whatsapp(to, f"New from TonYoga 🎧 — {title}. Listen: open the app → Podcast.")
     except Exception as e:
         logger.warning(f"broadcast whatsapp notify failed: {e}")
 

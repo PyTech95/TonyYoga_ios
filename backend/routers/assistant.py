@@ -288,7 +288,7 @@ async def admin_assistant_test(request: Request):
     ai = await provider()
     out = {'provider': ai, 'chat_ok': False, 'voice_ok': False}
     question = [{'role': 'user', 'content': 'Say hello to a yoga student in one short sentence.'}]
-    system = "You are Tony Yoga's friendly assistant. Answer in one short sentence."
+    system = "You are TonYoga's friendly assistant. Answer in one short sentence."
     try:
         reply = ''
         async with asyncio.timeout(60):

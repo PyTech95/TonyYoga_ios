@@ -152,7 +152,7 @@ class TestPWA:
         r = requests.get(f"{ORIGIN}/manifest.json", timeout=15)
         assert r.status_code == 200, r.text
         d = r.json()
-        assert d["name"] == "Tony Yoga"
+        assert d["name"] == "TonYoga"
         assert d["theme_color"] == "#B25A45"
 
     def test_sw(self):

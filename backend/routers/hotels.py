@@ -7,7 +7,7 @@ the balance by card or PayPal. Each stay gets a co-branded guest page (/stay/<sl
 for rooms and reception; guests register there, accept the waiver and get free online access.
 After the stay guests are asked for a rating and the hotel sees attendance, ratings and invoices.
 
-The hotel sells its rooms; Tony Yoga sells only the yoga programme (keeps Tony out of package travel).
+The hotel sells its rooms; TonYoga sells only the yoga programme (keeps Tony out of package travel).
 """
 import hashlib
 import html as _h
@@ -30,11 +30,11 @@ DEFAULT_PACKAGES = [
     {"id": "weekend-reset", "name": "Weekend Reset", "days": 3, "min_guests": 6, "max_guests": 20, "programme_fee": 2400.0, "per_guest_fee": 120.0,
      "currency": "eur", "summary": "Three days to slow down and reset.",
      "daily": ["Morning hot-yoga flow (75 min)", "Evening yin and pranayama (60 min)"],
-     "includes": ["Opening and closing circle", "One workshop", "Free month of Tony Yoga online for every guest"]},
+     "includes": ["Opening and closing circle", "One workshop", "Free month of TonYoga online for every guest"]},
     {"id": "deep-practice", "name": "Deep Practice", "days": 4, "min_guests": 6, "max_guests": 20, "programme_fee": 3200.0, "per_guest_fee": 150.0,
      "currency": "eur", "summary": "Four days for guests who want to go deeper.",
      "daily": ["Morning hot-yoga flow (75 min)", "Evening yin and pranayama (60 min)"],
-     "includes": ["Everything in Weekend Reset", "Ghosh 84-asana workshop", "One meditation walk", "Free month of Tony Yoga online for every guest"]},
+     "includes": ["Everything in Weekend Reset", "Ghosh 84-asana workshop", "One meditation walk", "Free month of TonYoga online for every guest"]},
 ]
 DEFAULT_ADDONS = [
     {"id": "private", "name": "Private session", "price": 120.0, "unit": "per session"},
@@ -157,7 +157,7 @@ async def hotels_apply(payload: HotelApplication, request: Request):
                  f"Contact: {_h.escape(doc['contact_name'])} · {_h.escape(email)} · {_h.escape(doc.get('phone') or '')}<br/>"
                  f"Rooms: {doc.get('rooms') or '—'} · Preferred months: {_h.escape(doc.get('preferred_months') or '—')}<br/><br/>{_h.escape(doc.get('message') or '')}",
                  "Review in admin", _site("/admin?tab=hotels"))
-    await _email([email], "We received your application — Tony Yoga", "Thank you.",
+    await _email([email], "We received your application — TonYoga", "Thank you.",
                  f"Hi {_h.escape(doc['contact_name'].split(' ')[0])},<br/><br/>We received the application for {_h.escape(doc['name'])}. "
                  "Tony's team will reply within a few days with next steps and your partner login.")
     return {"ok": True}
@@ -266,7 +266,7 @@ class StayRequest(BaseModel):
 async def partner_request_stay(payload: StayRequest, user: dict = Depends(get_current_user)):
     partner = await _my_partner(user, payload.partner_id)
     if partner["status"] != "approved":
-        raise HTTPException(409, "Your partner account is paused. Please contact Tony Yoga.")
+        raise HTTPException(409, "Your partner account is paused. Please contact TonYoga.")
     if payload.start_date < now_utc().date() + timedelta(days=14):
         raise HTTPException(422, "Please choose dates at least two weeks from today.")
     pkg = None
@@ -310,9 +310,9 @@ async def partner_sign(stay_id: str, payload: SignIn, request: Request, user: di
         raise HTTPException(422, "Please tick that you accept the agreement.")
     q = stay.get("quote") or {}
     if q.get("valid_until") and q["valid_until"] < now_utc().date().isoformat():
-        raise HTTPException(409, "This quote has expired. Ask Tony Yoga for a new one.")
+        raise HTTPException(409, "This quote has expired. Ask TonYoga for a new one.")
     if not await _dates_free(date.fromisoformat(stay["start_date"]), date.fromisoformat(stay["end_date"]), ignore_stay=stay_id):
-        raise HTTPException(409, "Those dates were just taken. Please contact Tony Yoga.")
+        raise HTTPException(409, "Those dates were just taken. Please contact TonYoga.")
     ip = (request.headers.get("x-forwarded-for") or (request.client.host if request.client else "")).split(",")[0].strip()
     now = now_utc().isoformat()
     claimed = await db.hotel_stays.update_one({"id": stay_id, "status": "quoted"}, {"$set": {
@@ -394,7 +394,7 @@ async def partner_invoice(stay_id: str, kind: str, user: dict = Depends(get_curr
     if kind in ("deposit", "balance"):
         paid = await db.payment_transactions.find_one({"item_type": f"hotel_{kind}", "item_id": stay_id, "payment_status": {"$in": ["paid", "partially_refunded", "refunded"]}}, {"_id": 0})
         if not paid and stay.get(f"{kind}_paid_at"):
-            # Paid by bank transfer and marked paid by Tony Yoga's team.
+            # Paid by bank transfer and marked paid by TonYoga's team.
             paid = {"amount": q.get(kind), "completed_at": stay[f"{kind}_paid_at"], "provider": "bank transfer"}
         if not paid:
             raise HTTPException(409, f"The {kind} hasn't been paid yet.")
@@ -408,7 +408,7 @@ async def partner_invoice(stay_id: str, kind: str, user: dict = Depends(get_curr
     suffix = {"quote": "Q", "deposit": "D", "balance": "B"}[kind]
     number = f"TY-H-{stay['id'][:6].upper()}-{suffix}"
     return {"kind": kind, "number": number, "date": ((paid or {}).get("completed_at") or q.get("issued_at") or now_utc().isoformat())[:10],
-            "seller": {"name": await get_setting("invoice_business_name") or "Tony Yoga", "address": await get_setting("invoice_business_address") or "",
+            "seller": {"name": await get_setting("invoice_business_name") or "TonYoga", "address": await get_setting("invoice_business_address") or "",
                        "tax_id": await get_setting("invoice_tax_id") or "", "footer": await get_setting("invoice_footer") or ""},
             "buyer": {"name": partner.get("billing_name") or partner.get("name"), "address": partner.get("billing_address") or f"{partner.get('city', '')}, {partner.get('country', '')}",
                       "vat_number": partner.get("vat_number") or ""},
@@ -508,12 +508,12 @@ async def stay_register(slug: str, payload: GuestIn, request: Request):
     hotel = page["hotel"]["name"]
     if created:
         url = await _invite_link(user, hours=24 * 14)
-        intro = (f"Welcome to Yoga with Tony at {hotel}." + (f" You also have {days} days of Tony Yoga online, free." if free else ""))
+        intro = (f"Welcome to Yoga with Tony at {hotel}." + (f" You also have {days} days of TonYoga online, free." if free else ""))
         await _send_invite(user, url, intro)
     else:
         from notify import notify_member
         await notify_member(user["id"], f"Welcome to Yoga with Tony at {hotel}",
-                            (f"Your {days} free days of Tony Yoga online have started." if free else "You're on the guest list for the classes."), "/my-yoga")
+                            (f"Your {days} free days of TonYoga online have started." if free else "You're on the guest list for the classes."), "/my-yoga")
     return {"ok": True, "account_created": created, "free_access": free, "signed_in": bool(viewer and viewer["id"] == user["id"])}
 
 
@@ -588,7 +588,7 @@ async def _link_partner_user(partner: dict, email: str, admin: dict) -> dict:
         await _send_invite(user, url, f"Your partner login for {partner['name']} is ready. After setting your password, open Partner portal from the menu.")
     else:
         await _email([user["email"]], f"Partner portal for {partner['name']}", "Your partner portal is ready.",
-                     f"Your Tony Yoga account now opens the partner portal for {_h.escape(partner['name'])}.", "Open the partner portal", url)
+                     f"Your TonYoga account now opens the partner portal for {_h.escape(partner['name'])}.", "Open the partner portal", url)
     return user
 
 
@@ -628,7 +628,7 @@ async def admin_update_partner(partner_id: str, payload: PartnerAdminIn, request
         await db.hotel_partners.update_one({"id": partner_id}, {"$set": {"approved_at": now_utc().isoformat(), "approved_by": admin.get("email")}})
         await _link_partner_user(partner, partner["email"], admin)
     if payload.status == "declined":
-        await _email([partner["email"]], "About your application — Tony Yoga", "Thank you for your interest.",
+        await _email([partner["email"]], "About your application — TonYoga", "Thank you for your interest.",
                      _h.escape(payload.message or "We can't offer a programme at your hotel right now. We'll keep your details for the future."))
     if payload.add_user_email:
         await _link_partner_user(partner, payload.add_user_email, admin)
@@ -737,13 +737,13 @@ def compute_quote(pkg: dict, payload: QuoteIn, addons_catalog: dict) -> dict:
 
 def agreement_text(stay: dict, partner: dict, q: dict, seller: str) -> str:
     cur = q["currency"].upper()
-    lines = [f"Agreement between {seller} (\"Tony Yoga\") and {partner.get('billing_name') or partner['name']} (\"the Hotel\").",
+    lines = [f"Agreement between {seller} (\"TonYoga\") and {partner.get('billing_name') or partner['name']} (\"the Hotel\").",
              f"Programme: {stay['package_name']}, {stay['days']} days, {stay['start_date']} to {stay['end_date']}, for about {q['guests']} guests.",
              f"Teacher: {q.get('teacher_name') or 'Tony Sanchez'}.",
              f"Price: {q['total']:.2f} {cur} for the yoga programme only. Rooms, meals and transfers are sold by the Hotel to its guests.",
              f"Deposit: {q['deposit']:.2f} {cur} ({q['deposit_percent']}%) paid online to confirm the dates. Balance: {q['balance']:.2f} {cur} due by {q['balance_due']}.",
              "The Hotel provides a suitable practice space, mats or towels when agreed, and tells guests about the programme.",
-             "Every registered guest accepts Tony Yoga's waiver and receives free online access as described on the guest page.",
+             "Every registered guest accepts TonYoga's waiver and receives free online access as described on the guest page.",
              f"Cancellation: {q.get('cancellation_terms') or ''}"]
     return "\n".join(lines)
 
@@ -780,7 +780,7 @@ async def admin_quote(stay_id: str, payload: QuoteIn, request: Request):
     q["note"] = payload.note
     q["issued_at"] = now_utc().isoformat()
     q["issued_by"] = admin.get("email")
-    text = agreement_text(stay, partner, q, await get_setting("invoice_business_name") or "Tony Yoga")
+    text = agreement_text(stay, partner, q, await get_setting("invoice_business_name") or "TonYoga")
     slug = stay.get("slug") or f"{partner.get('slug', 'hotel')}-{stay['start_date']}-{secrets.token_hex(3)}"
     now = now_utc().isoformat()
     await db.hotel_stays.update_one({"id": stay_id}, {"$set": {"status": "quoted", "quote": q, "agreement_text": text, "slug": slug,
@@ -790,7 +790,7 @@ async def admin_quote(stay_id: str, payload: QuoteIn, request: Request):
                                                                            for x in payload.schedule[:40]]},
                                                      "$push": {"history": {"status": "quoted", "at": now, "by": admin.get("email")}}})
     emails = [u["email"] for u in await db.users.find({"id": {"$in": partner.get("user_ids") or []}}, {"_id": 0, "email": 1}).to_list(10)] or [partner.get("email")]
-    await _email([e for e in emails if e], f"Your quote: {stay['package_name']} — Tony Yoga", "Your quote is ready.",
+    await _email([e for e in emails if e], f"Your quote: {stay['package_name']} — TonYoga", "Your quote is ready.",
                  f"{_h.escape(stay['package_name'])} at {_h.escape(partner.get('name', ''))}, {stay['start_date']} – {stay['end_date']}.<br/>"
                  f"Total {q['total']:.2f} {q['currency'].upper()} · deposit {q['deposit']:.2f} ({pct}%). Valid until {q['valid_until']}.<br/><br/>"
                  "Open the partner portal to read and sign the agreement and pay the deposit.", "Review and sign", _site(f"/partner?stay={stay_id}"))

@@ -259,7 +259,7 @@ def test_zz_restore_defaults(admin_client):
         "smtp_port": 587,
         "smtp_user": "",
         "sender_email": "",
-        "sender_name": "Tony Yoga",
+        "sender_name": "TonYoga",
     })
     assert r.status_code == 200
     g = admin_client.get(f"{API}/admin/settings").json()

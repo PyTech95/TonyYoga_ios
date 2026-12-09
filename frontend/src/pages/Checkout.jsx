@@ -42,7 +42,7 @@ export function CheckoutSuccess() {
           if (cancelled) return;
           if (data.status === "captured" || data.status === "already_captured") {
             setStatus("paid");
-            toast.success("Welcome to Tony Yoga.");
+            toast.success("Welcome to TonYoga.");
             done();
           } else {
             setStatus("error");
@@ -62,7 +62,7 @@ export function CheckoutSuccess() {
         if (cancelled) return;
         if (data.payment_status === "paid") {
           setStatus("paid");
-          toast.success("Welcome to Tony Yoga.");
+          toast.success("Welcome to TonYoga.");
           done(data.return_path);
           return;
         }
@@ -91,7 +91,7 @@ export function CheckoutSuccess() {
                 <p className="text-xs mt-3">You can also reopen TonYoga manually. The app checks the payment with our server.</p>
               </>
             ) : fromApp ? (
-              <p className="text-sm text-[#6B7269] mt-2" data-testid="checkout-return-to-app">Payment complete. You can close this page and go back to the Tony Yoga app — your purchase is ready there.</p>
+              <p className="text-sm text-[#6B7269] mt-2" data-testid="checkout-return-to-app">Payment complete. You can close this page and go back to the TonYoga app — your purchase is ready there.</p>
             ) : (
               <p className="text-sm text-[#6B7269] mt-2">Taking you to your purchase…</p>
             )}
@@ -133,7 +133,7 @@ export function CheckoutCancel() {
       <PageHeader eyebrow="Checkout" title="Payment cancelled." testId="checkout-cancel-header" />
       <div className="mx-auto max-w-md px-6 py-4 text-center">
         <XCircle className="h-14 w-14 text-[#B25A45] mx-auto mb-4" />
-        <p className="text-sm text-[#6B7269] mb-3">No charge was made. {params.get("app") === "1" && !isNativeApp() ? "You can close this page and go back to the Tony Yoga app." : "Come back anytime."}</p>
+        <p className="text-sm text-[#6B7269] mb-3">No charge was made. {params.get("app") === "1" && !isNativeApp() ? "You can close this page and go back to the TonYoga app." : "Come back anytime."}</p>
         {released != null && (
           <p className="text-sm text-[#3E5B3E] mb-6" data-testid="checkout-credit-restored">
             Your €{released.toFixed(2)} gift-card credit has been returned to your account.

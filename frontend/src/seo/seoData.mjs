@@ -8,7 +8,7 @@
 // This file must stay dependency-free (no imports) so Node can load it directly.
 
 export const SITE = {
-  name: "Tony Yoga",
+  name: "TonYoga",
   alternateName: "TonYoga",
   url: "https://tonyoga.com",
   email: "tonyoga.online@gmail.com",
@@ -25,7 +25,7 @@ export const SITE = {
   baseLon: -4.4214,
   tagline: "Slow down. Breathe in. Begin again.",
   description:
-    "Live online yoga classes on Zoom, on-demand Core Series programs and small-group retreats in Málaga, Spain with Tony Sanchez — Ghosh lineage hatha yoga, taught since 1986.",
+    "Live online yoga classes on Zoom, the on-demand Video Library (Yoga Challenge and Core series) and small-group retreats in Málaga, Spain with Tony Sanchez — Ghosh lineage hatha yoga, taught since 1986.",
   sameAs: [
     "https://www.instagram.com/tonyoga_school/",
     "https://www.facebook.com/TonYoga.online/",
@@ -40,23 +40,23 @@ export const FOUNDER = {
   name: "Tony Sanchez",
   jobTitle: "Founder & lead instructor",
   description:
-    "Tony Sanchez has practised yoga for over five decades. A direct student of Bikram Choudhury in the 1970s and a keeper of the Ghosh lineage from Kolkata, he trained at Ghosh's College of Physical Education in Kolkata (1983) and created The Ideal Yoga Practice — Core 26+, Core 40 and Core 84 — refined over thousands of teaching hours in California, Mexico and Spain.",
-  knowsAbout: ["Hatha yoga", "Ghosh lineage yoga", "Core 26+", "Core 40", "Core 84", "84 asanas", "Pranayama", "Yoga teacher training"],
+    "Tony Sanchez has practised yoga for over five decades. A direct student of Bikram Choudhury in the 1970s and a keeper of the Ghosh lineage from Kolkata, he trained at Ghosh's College of Physical Education in Kolkata (1983) and created The Ideal Yoga Practice — the Yoga Challenge series and the Core series — refined over thousands of teaching hours in California, Mexico and Spain.",
+  knowsAbout: ["Hatha yoga", "Ghosh lineage yoga", "Yoga Challenge", "Core 26", "Core 40", "84 asanas", "Pranayama"],
 };
 
 // The same answers students see on the home page (Marketing → FAQ).
 export const SITE_FAQ = [
   {
-    q: "I'm a total beginner — is Tony Yoga for me?",
-    a: "Yes. The beginner has an advantage — no habits to unlearn. Start with Core 26+ and come to a live class; Tony meets you where you are and gives you the modifications you need.",
+    q: "I'm a total beginner — is TonYoga for me?",
+    a: "Yes. The beginner has an advantage — no habits to unlearn. Start with Core 26 or Yoga Challenge 1 and come to a live class; Tony meets you where you are and gives you the modifications you need.",
   },
   {
     q: "Do I need to attend the Zoom classes live?",
     a: "No. Live is warmer — you can ask questions and be corrected — but every class is added to your library within a day, so you can practise it as often as you like.",
   },
   {
-    q: "What's the difference between Core 26+, Core 40 and Core 84?",
-    a: "Core 26+ is the foundation Bikram gave the world, with the two postures he later removed. Core 40 refines what 26+ builds — deeper breath, slower entry, more precise alignment. Core 84 is the full Ghosh system, for practitioners with at least three years on the mat.",
+    q: "What's the difference between the Yoga Challenge and Core series?",
+    a: "The Yoga Challenge series are Tony's original videos, filmed in San Francisco: Yoga Challenge 1 (26 postures), 2 (40 postures) and 3 (84 asanas). The Core series are the same practice filmed again in 2026, as Tony teaches it today: Core 26 and Core 40.",
   },
   {
     q: "Can I cancel my membership at any time?",
@@ -71,11 +71,11 @@ export const SITE_FAQ = [
 // Static public pages. `h1` + `intro` + `links` become the pre-rendered HTML body.
 export const PAGES = {
   "/": {
-    title: "Tony Yoga — Online Yoga Classes with Tony Sanchez | Ghosh Lineage",
+    title: "TonYoga™ — Online Yoga Classes with Tony Sanchez | Ghosh Lineage",
     description: SITE.description,
-    h1: "Tony Yoga — live online yoga, on-demand programs and retreats with Tony Sanchez",
+    h1: "TonYoga™ — live online yoga, on-demand programs and retreats with Tony Sanchez",
     intro: [
-      "Fifty years on the mat with Tony Sanchez. Live classes on Zoom, the on-demand Core Series (Core 26+, Core 40 and Core 84), private one-to-one sessions and small-group retreats in Málaga, Spain.",
+      "Fifty years on the mat with Tony Sanchez. Live classes on Zoom, the on-demand Video Library (Yoga Challenge and Core series), private one-to-one sessions and small-group retreats in Málaga, Spain.",
       "Tony teaches hatha yoga as it was taught to him in the Ghosh lineage of Kolkata: slowly, precisely, and with reverence for the breath. Classes are open to complete beginners and experienced teachers alike.",
     ],
     faq: true,
@@ -83,18 +83,18 @@ export const PAGES = {
     changefreq: "weekly",
   },
   "/programs": {
-    title: "The Core Series — On-Demand Yoga Programs | Tony Yoga",
-    description: "Core 26+, Core 40 and Core 84 — Tony Sanchez's on-demand hatha yoga programs from the Ghosh lineage. Step-by-step video lessons you can follow at home, anywhere.",
-    h1: "The Core Series — three on-demand yoga programs, one lineage",
+    title: "Video Library — Yoga Challenge & Core Series | TonYoga™",
+    description: "Tony Sanchez's on-demand hatha yoga videos: the original Yoga Challenge series and the new Core series (Core 26, Core 40). Follow along at home, anywhere.",
+    h1: "Video Library — the Yoga Challenge and Core series",
     intro: [
-      "Core 26+ is the beginner-friendly foundation. Core 40 deepens breath and alignment. Core 84 is the complete Ghosh system of 84 classical asanas for experienced practitioners.",
-      "Every program is taught by Tony Sanchez in detailed video lessons you can watch on the website or in the Tony Yoga app for iPhone and Android.",
+      "The Yoga Challenge series are Tony's original videos, filmed in San Francisco: 26, 40 and 84 postures. The Core series are his new 2026 videos: Core 26 and Core 40.",
+      "Every program is taught by Tony Sanchez in detailed video lessons you can watch on the website or in the TonYoga app for iPhone and Android.",
     ],
     priority: 0.9,
     changefreq: "weekly",
   },
   "/schedule": {
-    title: "Live Online Yoga Class Schedule (Zoom) | Tony Yoga",
+    title: "Live Online Yoga Class Schedule (Zoom) | TonYoga™",
     description: "Book live yoga classes with Tony Sanchez on Zoom, streamed from Málaga, Spain. See this week's schedule in your own time zone and practise from anywhere.",
     h1: "Live yoga class schedule",
     intro: [
@@ -105,15 +105,15 @@ export const PAGES = {
     changefreq: "daily",
   },
   "/memberships": {
-    title: "Yoga Membership — Live Classes & On-Demand Library | Tony Yoga",
-    description: "One membership for live Zoom classes, the full on-demand library and the Core Series programs. Cancel anytime from your profile.",
+    title: "Yoga Membership — Live Classes & On-Demand Library | TonYoga™",
+    description: "One membership for live Zoom classes, the full Video Library (Yoga Challenge and Core series). Cancel anytime from your profile.",
     h1: "One membership. Every practice.",
     intro: ["Live classes, the full on-demand library and workshops with Tony Sanchez — cancel anytime."],
     priority: 0.8,
     changefreq: "monthly",
   },
   "/passes": {
-    title: "Yoga Class Passes — Drop-in & 5-Class Packs | Tony Yoga",
+    title: "Yoga Class Passes — Drop-in & 5-Class Packs | TonYoga™",
     description: "Pay per class with no commitment: a drop-in class or a 5-class pack for Tony Sanchez's live online yoga classes.",
     h1: "Class passes — pay as you go",
     intro: ["Buy a single drop-in class or a 5-class pack. Credits are used when you join a live class."],
@@ -121,7 +121,7 @@ export const PAGES = {
     changefreq: "monthly",
   },
   "/workshops": {
-    title: "Yoga Retreats in Málaga, Spain | Tony Yoga",
+    title: "Yoga Retreats in Málaga, Spain | TonYoga™",
     description: "Small-group yoga retreats with Tony Sanchez in Málaga, Andalusia — sixteen students, twice-daily practice and deep instruction in the Ghosh 84.",
     h1: "Yoga retreats in Málaga, Spain",
     intro: ["Small-group retreats in Andalusia: sixteen students, two practices a day and deep instruction in the Ghosh 84. Reserve a seat with a deposit."],
@@ -129,7 +129,7 @@ export const PAGES = {
     changefreq: "weekly",
   },
   "/teacher-training": {
-    title: "Yoga Teacher Training (200 · 300 · 500 hour) | Tony Yoga",
+    title: "Yoga Teacher Training (200 · 300 · 500 hour) | TonYoga™",
     description: "Yoga teacher training with Tony Sanchez in Málaga, Spain — yoga philosophy, history, principles of practice and movement in the planes. 200, 300 and 500-hour paths.",
     h1: "Yoga teacher training with Tony Sanchez",
     intro: ["For advanced students and teachers: yoga philosophy, history, principles of practice and movement in the planes, taught live in Málaga, Spain. 200, 300 and 500-hour certified paths."],
@@ -137,7 +137,7 @@ export const PAGES = {
     changefreq: "monthly",
   },
   "/private-sessions": {
-    title: "Private Yoga Sessions with Tony Sanchez on Zoom | Tony Yoga",
+    title: "Private Yoga Sessions with Tony Sanchez on Zoom | TonYoga™",
     description: "One-to-one yoga with Tony Sanchez over Zoom — posture refinement, breath and a plan for your body. Book single sessions or packages from Tony's openings.",
     h1: "Private yoga sessions with Tony Sanchez",
     intro: ["Work directly with Tony over Zoom — posture refinement, breath and a plan for your body. Choose a single session or a package, with times reserved from Tony's available openings."],
@@ -145,39 +145,39 @@ export const PAGES = {
     changefreq: "weekly",
   },
   "/meditations": {
-    title: "Guided Meditation, Breathwork & Yoga Nidra | Tony Yoga",
-    description: "Guided meditations, breathwork and yoga nidra to steady the mind, calm the nervous system and rest deeply — free to explore with Tony Yoga.",
+    title: "Guided Meditation, Breathwork & Yoga Nidra | TonYoga™",
+    description: "Guided meditations, breathwork and yoga nidra to steady the mind, calm the nervous system and rest deeply — free to explore with TonYoga.",
     h1: "Meditation & breathwork",
     intro: ["Guided meditations, breathwork and yoga nidra to steady the mind, calm the nervous system and rest deeply."],
     priority: 0.7,
     changefreq: "weekly",
   },
   "/asanas": {
-    title: "Asana Index — Yoga Poses, Sanskrit Names & Benefits | Tony Yoga",
-    description: "Every posture across the Core programs — English name, Sanskrit, benefits and a short video clip. Search a pose or browse by family.",
+    title: "Asana Index — Yoga Poses, Sanskrit Names & Benefits | TonYoga™",
+    description: "Every posture across the Yoga Challenge and Core series — English name, Sanskrit, benefits and a short video clip. Search a pose or browse by family.",
     h1: "Asana index — yoga poses with Sanskrit names and benefits",
-    intro: ["Every posture across the Core programs with its English and Sanskrit name, benefits and a short clip."],
+    intro: ["Every posture across the Yoga Challenge and Core series with its English and Sanskrit name, benefits and a short clip."],
     priority: 0.7,
     changefreq: "weekly",
   },
   "/discover": {
-    title: "Discover Online Yoga Classes & Programs | Tony Yoga",
-    description: "Browse every Tony Yoga program and on-demand class. Filter by focus, level, style or the minutes you have today.",
+    title: "Discover Online Yoga Classes & Programs | TonYoga™",
+    description: "Browse every TonYoga program and on-demand class. Filter by focus, level, style or the minutes you have today.",
     h1: "Discover classes and programs",
     intro: ["Browse every program and on-demand class. Filter by what you need today — a focus, a level, or the minutes you have."],
     priority: 0.6,
     changefreq: "weekly",
   },
   "/shop": {
-    title: "Yoga Shop — Books, Mats & Props | Tony Yoga",
-    description: "Books by Tony Sanchez, cork mats, blocks and apparel — objects for practice from Tony Yoga.",
+    title: "Yoga Shop — Books, Mats & Props | TonYoga™",
+    description: "Books by Tony Sanchez, cork mats, blocks and apparel — objects for practice from TonYoga.",
     h1: "Shop — objects for practice",
     intro: ["Books by Tony Sanchez, cork mats, blocks and apparel."],
     priority: 0.6,
     changefreq: "weekly",
   },
   "/news": {
-    title: "Journal — Writing on Yoga Practice | Tony Yoga",
+    title: "Journal — Writing on Yoga Practice | TonYoga™",
     description: "Notes from Tony Sanchez on practice, breath and the Ghosh lineage.",
     h1: "Journal",
     intro: ["Notes on practice, breath and the Ghosh lineage."],
@@ -185,7 +185,7 @@ export const PAGES = {
     changefreq: "weekly",
   },
   "/broadcasts": {
-    title: "Podcast & Talks with Tony Sanchez | Tony Yoga",
+    title: "Podcast & Talks with Tony Sanchez | TonYoga™",
     description: "Audio and video talks with Tony Sanchez on pranayama, the Ghosh lineage and the 84-asana system.",
     h1: "Podcast & talks",
     intro: ["Audio and video talks on pranayama, the Ghosh lineage and the 84-asana system."],
@@ -193,34 +193,34 @@ export const PAGES = {
     changefreq: "weekly",
   },
   "/find-your-path": {
-    title: "Find Your Yoga Path — 1-Minute Quiz | Tony Yoga",
-    description: "Answer five quick questions and get a personal recommendation: the right Core Series program and membership for your goal and level.",
+    title: "Find Your Yoga Path — 1-Minute Quiz | TonYoga™",
+    description: "Answer five quick questions and get a personal recommendation: the right program from the Video Library and the membership for your goal and level.",
     h1: "Find your yoga path",
     intro: ["Five quick questions about your goal, level and time — and a personal recommendation for where to begin."],
     priority: 0.6,
     changefreq: "monthly",
   },
   "/challenges": {
-    title: "30-Day Yoga Practice Challenge | Tony Yoga",
-    description: "Thirty days of showing up: a short daily practice with Tony Yoga. A little practice, a little more presence.",
+    title: "30-Day Yoga Practice Challenge | TonYoga™",
+    description: "Thirty days of showing up: a short daily practice with TonYoga. A little practice, a little more presence.",
     h1: "30-day practice challenge",
     intro: ["A little practice. A little more presence. Your next thirty days start here."],
     priority: 0.5,
     changefreq: "monthly",
   },
   "/support": {
-    title: "Support & Contact | Tony Yoga",
-    description: "Questions about classes, memberships or your account? Contact the Tony Yoga team.",
+    title: "Support & Contact | TonYoga™",
+    description: "Questions about classes, memberships or your account? Contact the TonYoga team.",
     h1: "Support & contact",
     intro: [`Email ${SITE.email} — we reply within 1–2 business days.`],
     priority: 0.3,
     changefreq: "yearly",
   },
-  "/privacy": { title: "Privacy Policy | Tony Yoga", description: "How Tony Yoga collects, uses and protects your personal data.", h1: "Privacy policy", intro: [], priority: 0.2, changefreq: "yearly" },
-  "/terms": { title: "Terms of Service | Tony Yoga", description: "The terms for using Tony Yoga classes, programs, memberships and the app.", h1: "Terms of service", intro: [], priority: 0.2, changefreq: "yearly" },
-  "/account-deletion": { title: "Delete Your Account | Tony Yoga", description: "How to delete your Tony Yoga account and personal data.", h1: "Delete your account", intro: [], priority: 0.1, changefreq: "yearly" },
+  "/privacy": { title: "Privacy Policy | TonYoga™", description: "How TonYoga collects, uses and protects your personal data.", h1: "Privacy policy", intro: [], priority: 0.2, changefreq: "yearly" },
+  "/terms": { title: "Terms of Service | TonYoga™", description: "The terms for using TonYoga classes, programs, memberships and the app.", h1: "Terms of service", intro: [], priority: 0.2, changefreq: "yearly" },
+  "/account-deletion": { title: "Delete Your Account | TonYoga™", description: "How to delete your TonYoga account and personal data.", h1: "Delete your account", intro: [], priority: 0.1, changefreq: "yearly" },
   "/locations": {
-    title: "Online Yoga Classes in Europe & the USA — Locations | Tony Yoga",
+    title: "Online Yoga Classes in Europe & the USA — Locations | TonYoga™",
     description: "Join Tony Sanchez's live online yoga classes from cities across Europe and the United States. Pick your city to see class times in your local time zone.",
     h1: "Online yoga classes in Europe and the United States",
     intro: [
@@ -449,8 +449,8 @@ export function nearbyLocations(loc, count = 6, list = LOCATIONS) {
 export function locationMeta(loc) {
   const where = loc.state && loc.state !== loc.city ? `${loc.city}, ${loc.state}` : `${loc.city}, ${loc.country}`;
   return {
-    title: `Online Yoga Classes in ${loc.city} — Live with Tony Sanchez | Tony Yoga`,
-    description: `Join Tony Sanchez's live online yoga classes from ${where}. See class times in ${loc.city} time, practise the on-demand Core Series and book private Zoom sessions.`,
+    title: `Online Yoga Classes in ${loc.city} — Live with Tony Sanchez | TonYoga™`,
+    description: `Join Tony Sanchez's live online yoga classes from ${where}. See class times in ${loc.city} time, practise from the on-demand Video Library and book private Zoom sessions.`,
     h1: `Online yoga classes in ${loc.city}`,
   };
 }
@@ -475,10 +475,10 @@ export function locationIntro(loc) {
     out.push(`Málaga is about ${km.toLocaleString("en-US")} km from ${loc.city}, so most students here practise online — live when the time works, on demand when it doesn't — and some travel to Spain for a retreat.`);
   }
   if (loc.state === "California") {
-    out.push("Tony refined the Core Series over thousands of teaching hours in California and Mexico before moving to Spain — the practice comes back to California online.");
+    out.push("Tony refined his practice over thousands of teaching hours in California and Mexico before moving to Spain — the practice comes back to California online.");
   }
   if (loc.appLanguage) {
-    out.push(`The Tony Yoga website and app are available in ${loc.appLanguage} as well as English.`);
+    out.push(`The TonYoga website and app are available in ${loc.appLanguage} as well as English.`);
   }
   return out;
 }
@@ -495,15 +495,15 @@ export function locationFaq(loc) {
     },
     {
       q: "Is it suitable for beginners?",
-      a: "Yes. Start with Core 26+ and come to a live class — Tony gives you the modifications you need. Core 40 and Core 84 are there when you are ready to go deeper.",
+      a: "Yes. Start with Core 26 or Yoga Challenge 1 and come to a live class — Tony gives you the modifications you need. Core 40 and the Yoga Challenge 2 and 3 videos are there when you are ready to go deeper.",
     },
     {
       q: `What do I need to practise at home in ${loc.city}?`,
-      a: "A yoga mat, a quiet space and a device for Zoom or the Tony Yoga app (iPhone and Android). Blocks help but are optional.",
+      a: "A yoga mat, a quiet space and a device for Zoom or the TonYoga app (iPhone and Android). Blocks help but are optional.",
     },
   ];
   if (loc.countryCode === "ES") {
-    faqs.push({ q: "Is Tony Yoga available in Spanish?", a: "Yes. The website and app are fully available in Spanish (Español), alongside English and other languages." });
+    faqs.push({ q: "Is TonYoga available in Spanish?", a: "Yes. The website and app are fully available in Spanish (Español), alongside English and other languages." });
   }
   faqs.push({
     q: "Can I practise with Tony in person?",
@@ -646,14 +646,14 @@ export function eventJsonLd(c, base = SITE.url) {
     "@context": "https://schema.org",
     "@type": "Event",
     name: c.title,
-    description: `${c.title} — ${c.style || "yoga"} class (${c.level || "all levels"}) with Tony Yoga, ${c.duration_minutes || 60} minutes.`,
+    description: `${c.title} — ${c.style || "yoga"} class (${c.level || "all levels"}) with TonYoga, ${c.duration_minutes || 60} minutes.`,
     startDate: c.start_time,
     ...(c.end_time ? { endDate: c.end_time } : {}),
     eventStatus: c.status === "cancelled" ? "https://schema.org/EventCancelled" : "https://schema.org/EventScheduled",
     eventAttendanceMode: online ? "https://schema.org/OnlineEventAttendanceMode" : "https://schema.org/OfflineEventAttendanceMode",
     location: online
       ? { "@type": "VirtualLocation", url: `${base}/schedule/${c.id}` }
-      : { "@type": "Place", name: c.location_detail || "Tony Yoga studio", address: { "@type": "PostalAddress", addressLocality: SITE.baseCity, addressCountry: SITE.baseCountryCode } },
+      : { "@type": "Place", name: c.location_detail || "TonYoga studio", address: { "@type": "PostalAddress", addressLocality: SITE.baseCity, addressCountry: SITE.baseCountryCode } },
     organizer: { "@type": "Organization", name: SITE.name, url: `${base}/` },
     performer: { "@type": "Person", name: c.instructor?.name || FOUNDER.name },
     url: `${base}/schedule/${c.id}`,

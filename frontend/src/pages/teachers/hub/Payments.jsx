@@ -52,7 +52,7 @@ export default function Payments({ me, reload }) {
     <div className="space-y-6" data-testid="hub-payments">
       <Section icon={CreditCard} title={t("hub.payouts", "Card payments and payouts")}>
         <div className="rounded-3xl bg-white border border-[#E5E6DF] p-5 space-y-3" data-testid="stripe-card">
-          <p className="text-[13px] text-[#545E56]">{t("hub.stripe_intro", "Students pay you directly through your own Stripe account and Stripe pays out to your bank. You are the seller; Tony Yoga never holds your money.")}</p>
+          <p className="text-[13px] text-[#545E56]">{t("hub.stripe_intro", "Students pay you directly through your own Stripe account and Stripe pays out to your bank. You are the seller; TonYoga never holds your money.")}</p>
           {status === null ? <div className="h-8 rounded-xl bg-[#F2F2EC] animate-pulse" /> : ready ? (
             <div className="flex items-center gap-2 text-[14px] font-semibold text-[#3E7C57]" data-testid="stripe-ready"><CheckCircle2 className="h-5 w-5" />{t("hub.stripe_ok", "Stripe connected — card payments on")}</div>
           ) : status.connected ? (

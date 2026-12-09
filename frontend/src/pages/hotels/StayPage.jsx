@@ -50,7 +50,7 @@ export default function StayPage() {
           <Leaf className="h-8 w-8 text-[#839682] mx-auto" />
           <div className="serif text-3xl mt-3">{t("stay.missing_title", "This page isn't available")}</div>
           <p className="text-[14px] text-[#6B7269] mt-2">{t("stay.missing_body", "The link may be old or the programme isn't confirmed yet. Please ask at the reception.")}</p>
-          <Link to="/" className="pill pill-ghost mt-5 inline-flex">Tony Yoga</Link>
+          <Link to="/" className="pill pill-ghost mt-5 inline-flex">TonYoga</Link>
         </div>
       </div>
     );
@@ -68,7 +68,7 @@ export default function StayPage() {
           <div className="flex items-center gap-3" data-testid="stay-cobrand">
             {hotel.logo ? <img src={hotel.logo} alt={hotel.name} className="h-12 w-12 rounded-2xl object-cover bg-white" /> : <span className="h-12 w-12 rounded-2xl bg-white/15 flex items-center justify-center serif text-xl">{(hotel.name || "H").slice(0, 1)}</span>}
             <span className="text-white/60 text-xl">×</span>
-            <Logo className="h-12 w-12 ring-2 ring-white/60" />
+            <Logo onDark className="h-12 w-12" />
           </div>
           <p className="mt-6 text-[11px] uppercase tracking-[0.3em] text-[#F3C9BB] font-semibold">{hotel.name}{hotel.city ? ` · ${hotel.city}` : ""}</p>
           <h1 className="serif text-[38px] sm:text-5xl leading-[1.05] mt-2" data-testid="stay-title">{t("stay.title", "Yoga with Tony")}</h1>
@@ -126,7 +126,7 @@ export default function StayPage() {
                 <CheckCircle2 className="h-8 w-8 text-[#9FD0B0]" />
                 <div className="serif text-3xl mt-3">{done.already ? t("stay.already", "You're already on the list") : t("stay.welcome", "You're in. Welcome!")}</div>
                 <ul className="mt-4 space-y-2 text-[14px] text-white/80">
-                  {done.free_access && <li className="flex gap-2"><Sparkles className="h-4 w-4 text-[#E8B8A8] shrink-0 mt-0.5" />{t("stay.free_active", "Your free {{n}} days of Tony Yoga online are active.", { n: page.free_days })}</li>}
+                  {done.free_access && <li className="flex gap-2"><Sparkles className="h-4 w-4 text-[#E8B8A8] shrink-0 mt-0.5" />{t("stay.free_active", "Your free {{n}} days of TonYoga online are active.", { n: page.free_days })}</li>}
                   {done.account_created && <li className="flex gap-2" data-testid="stay-check-email"><Mail className="h-4 w-4 text-[#E8B8A8] shrink-0 mt-0.5" />{t("stay.check_email", "Check your email to set your password and open the app.")}</li>}
                   <li className="flex gap-2"><CalendarDays className="h-4 w-4 text-[#E8B8A8] shrink-0 mt-0.5" />{t("stay.see_you", "See you on the mat — the times are above.")}</li>
                 </ul>
@@ -138,7 +138,7 @@ export default function StayPage() {
               <>
                 <div className="eyebrow !text-[#E8B8A8]">{t("stay.join_eyebrow", "Join the classes")}</div>
                 <h2 className="serif text-3xl mt-2">{t("stay.join_title", "Register in one minute")}</h2>
-                {page.free_days > 0 && <p className="text-[14px] text-white/75 mt-2">{t("stay.join_body", "Guests practise free, and you get {{n}} days of Tony Yoga online to keep going at home.", { n: page.free_days })}</p>}
+                {page.free_days > 0 && <p className="text-[14px] text-white/75 mt-2">{t("stay.join_body", "Guests practise free, and you get {{n}} days of TonYoga online to keep going at home.", { n: page.free_days })}</p>}
                 <form onSubmit={register} className="mt-5 space-y-4 text-[#1C221F]" data-testid="stay-register-form">
                   <Label text={t("stay.name", "Your name")}><input required value={form.name} onChange={set("name")} className={fieldCls} data-testid="stay-name" autoComplete="name" /></Label>
                   <Label text={t("stay.email", "Email")}><input required type="email" value={form.email} onChange={set("email")} className={fieldCls} data-testid="stay-email" autoComplete="email" /></Label>

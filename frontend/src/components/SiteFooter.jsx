@@ -41,7 +41,7 @@ export default function SiteFooter() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6 grid md:grid-cols-2 gap-8 md:gap-10">
         <div>
           <div className="mb-4">
-            <Logo className="h-20 w-20 sm:h-24 sm:w-24" />
+            <Logo onDark className="h-20 w-20 sm:h-24 sm:w-24" />
           </div>
           <p className="text-white/60 text-sm leading-relaxed max-w-sm">{t("mkt.footer_tagline")}</p>
           <a href={`mailto:${contactEmail}`} className="text-sm text-[#B25A45] hover:underline mt-4 inline-block break-all">{contactEmail}</a>
@@ -100,7 +100,7 @@ export default function SiteFooter() {
 
       <div className="mx-auto max-w-6xl px-4 sm:px-6 mt-8 sm:mt-12 pt-6 border-t border-white/10 flex flex-wrap items-center justify-between gap-4">
         <div className="dev-credit" data-testid="footer-dev-credit">
-          <span>© {new Date().getFullYear()} Tony Yoga. {t("mkt.rights")}</span>
+          <span>© {new Date().getFullYear()} TonYoga™. {t("mkt.rights")}</span>
           <span className="text-white/25">·</span>
           <span>Developed by</span>
           <a

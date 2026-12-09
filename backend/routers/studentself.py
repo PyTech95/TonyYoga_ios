@@ -38,7 +38,7 @@ async def my_receipt(txn_id: str, user: dict = Depends(get_current_user)):
     from routers.payments import _receipt_description
     buyer = await db.users.find_one({"id": t["user_id"]}, {"_id": 0, "name": 1, "email": 1}) or {}
     return {"number": f"TY-{str(t['id'])[:8].upper()}", "date": (t.get("completed_at") or t.get("created_at") or "")[:10],
-            "seller": {"name": await get_setting("invoice_business_name") or "Tony Yoga", "address": await get_setting("invoice_business_address") or "",
+            "seller": {"name": await get_setting("invoice_business_name") or "TonYoga", "address": await get_setting("invoice_business_address") or "",
                        "tax_id": await get_setting("invoice_tax_id") or "", "footer": await get_setting("invoice_footer") or ""},
             "buyer": {"name": buyer.get("name"), "email": buyer.get("email")},
             "description": await _receipt_description(t), "quantity": t.get("quantity") or 1, "amount": t.get("amount"), "currency": t.get("currency"),

@@ -238,7 +238,7 @@ function AddStudent({ onClose, onCreated, onOpen }) {
   };
 
   if (result) {
-    const lines = [`Tony Yoga sign-in`, `Email: ${result.login?.email || result.user.email}`];
+    const lines = [`TonYoga sign-in`, `Email: ${result.login?.email || result.user.email}`];
     if (result.password) lines.push(`Password: ${result.password}`);
     if (result.invite_url) lines.push(`Set your password: ${result.invite_url}`);
     lines.push(`Sign in: ${result.login?.sign_in_url || ""}`);

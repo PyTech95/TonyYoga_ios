@@ -10,7 +10,7 @@ import { SITE_URL } from "@/lib/seo";
 import { invalidateSiteData } from "@/lib/siteData";
 
 const PAGE_LABELS = {
-  "/": "Homepage", "/programs": "Programs (Core Series)", "/schedule": "Live class schedule", "/memberships": "Memberships",
+  "/": "Homepage", "/programs": "Video Library", "/schedule": "Live class schedule", "/memberships": "Memberships",
   "/passes": "Class passes", "/workshops": "Retreats", "/teacher-training": "Teacher training", "/private-sessions": "Private sessions",
   "/meditations": "Meditation & breath", "/asanas": "Asana index", "/discover": "Discover", "/shop": "Shop", "/news": "Journal",
   "/broadcasts": "Podcast", "/find-your-path": "Find your path quiz", "/challenges": "30-day challenge", "/support": "Support",
@@ -165,7 +165,7 @@ export default function SeoPane() {
             <input className={inputCls} value={g.bing_verification || ""} onChange={(e) => setGlobal("bing_verification", e.target.value)} data-testid="seo-bing-code" />
           </Field>
         </div>
-        <Field label="Social profiles (one link per line)" hint="Helps Google connect Instagram, Facebook, YouTube… to Tony Yoga.">
+        <Field label="Social profiles (one link per line)" hint="Helps Google connect Instagram, Facebook, YouTube… to TonYoga.">
           <textarea rows={3} className={inputCls} value={g.same_as_text ?? (g.same_as?.length ? g.same_as : SITE.sameAs).join("\n")} onChange={(e) => setGlobal("same_as_text", e.target.value)} />
         </Field>
       </section>

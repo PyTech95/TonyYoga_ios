@@ -379,10 +379,10 @@ def _default_pages() -> List[dict]:
             "cover_image": "", "seo_image": "", "created_at": now, "updated_at": now}
     T = "/brand/tony"  # Tony's photos shipped with the website (public/brand/tony)
     about = {
-        **base, "id": gen_id(), "slug": "about", "title": "About Tony Yoga", "menu_label": "About", "eyebrow": "Our story",
+        **base, "id": gen_id(), "slug": "about", "title": "About TonYoga", "menu_label": "About", "eyebrow": "Our story",
         "order_index": 1, "cover_image": f"{T}/tony-portrait.jpg", "seo_image": f"{T}/tony-portrait.jpg",
         "intro": "Tony Sanchez has practised yoga for over five decades and has taught The Ideal Yoga Practice since 1986 — slowly, precisely, and with reverence for the breath.",
-        "seo_title": "About Tony Sanchez & Tony Yoga — Ghosh Lineage Hatha Yoga",
+        "seo_title": "About Tony Sanchez & TonYoga — Ghosh Lineage Hatha Yoga",
         "seo_description": "Meet Tony Sanchez: five decades of practice, trained at Ghosh's College in Kolkata, creator of the Core 26+, Core 40 and Core 84 yoga programs.",
         "blocks": [
             {"id": gen_id(), "type": "heading", "text": "A lifetime on the mat", "level": 2},
@@ -391,7 +391,7 @@ def _default_pages() -> List[dict]:
             {"id": gen_id(), "type": "image", "src": f"{T}/pose-kneel-back.jpg", "alt": "Tony Sanchez in a kneeling backbend", "caption": ""},
             {"id": gen_id(), "type": "quote", "text": "Yoga is not something you do. It is something you become.", "author": "Tony Sanchez"},
             {"id": gen_id(), "type": "heading", "text": "The Ghosh lineage", "level": 2},
-            {"id": gen_id(), "type": "text", "text": "Tony trained at Ghosh's College of Physical Education in Kolkata (1983). The 84-asana system taught there remains the deepest practical body of work in hatha yoga — and the root of everything taught at Tony Yoga."},
+            {"id": gen_id(), "type": "text", "text": "Tony trained at Ghosh's College of Physical Education in Kolkata (1983). The 84-asana system taught there remains the deepest practical body of work in hatha yoga — and the root of everything taught at TonYoga."},
             {"id": gen_id(), "type": "heading", "text": "Inside the studio", "level": 2},
             {"id": gen_id(), "type": "text", "text": "Tony still teaches in the hot room every week — adjusting, explaining and watching every breath. A few moments from recent classes:"},
             {"id": gen_id(), "type": "video", "url": f"{T}/studio-class-1.mp4", "poster": f"{T}/studio-class-1.jpg", "caption": "Tony guiding a student through the posture"},
@@ -405,7 +405,7 @@ def _default_pages() -> List[dict]:
         **base, "id": gen_id(), "slug": "services", "title": "Services", "menu_label": "Services", "eyebrow": "Ways to practise",
         "order_index": 2, "cover_image": "", "seo_image": f"{T}/private-session.jpg",
         "intro": "Practise with Tony live, on demand, one-to-one or in person in Málaga, Spain.",
-        "seo_title": "Yoga Services — Live Classes, Courses, Private Sessions & Retreats | Tony Yoga",
+        "seo_title": "Yoga Services — Live Classes, Courses, Private Sessions & Retreats | TonYoga",
         "seo_description": "Live online yoga classes on Zoom, the on-demand Core Series, private one-to-one sessions, retreats and teacher training in Málaga with Tony Sanchez.",
         "blocks": [
             {"id": gen_id(), "type": "cards", "items": [

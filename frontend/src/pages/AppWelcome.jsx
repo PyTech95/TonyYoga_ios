@@ -37,8 +37,8 @@ export default function AppWelcome() {
 
       <div className="relative z-10 flex items-center justify-between px-5" style={{ paddingTop: "calc(var(--sat, 0px) + 14px)" }}>
         <div className="flex items-center gap-3">
-          <Logo className="h-12 w-12 ring-2 ring-white/70" />
-          <div className="text-[11px] uppercase tracking-[0.28em] font-semibold text-white/85">Tony Yoga</div>
+          <Logo onDark className="h-14 w-14" />
+          <div className="text-[11px] uppercase tracking-[0.28em] font-semibold text-white/85">TonYoga™</div>
         </div>
         <LanguageToggle />
       </div>

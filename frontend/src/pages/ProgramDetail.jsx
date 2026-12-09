@@ -61,11 +61,11 @@ export default function ProgramDetail() {
   }, [user, id, p]);
 
   useSeo(p ? {
-    title: `${p.title} — Online Yoga Program with Tony Sanchez | Tony Yoga`,
+    title: `${p.title} — Online Yoga Program with Tony Sanchez | TonYoga™`,
     description: (p.description || `${p.title}: an on-demand yoga program by Tony Sanchez.`).slice(0, 158),
     image: p.cover_image,
     jsonLd: courseJsonLd(p, SITE_URL),
-  } : p === false ? { title: "Program not found | Tony Yoga", noindex: true } : null);
+  } : p === false ? { title: "Program not found | TonYoga™", noindex: true } : null);
 
   if (p === null) return <><PageHeader back /><Spinner /></>;
   if (p === false) return <><PageHeader back title="Not found" /></>;

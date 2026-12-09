@@ -95,7 +95,7 @@ export const AppDownloads = () => {
   if (offerExpired) return null;
   const demo = !settings.app_store_url && !settings.google_play_url;
   const eyebrow = mode === 'custom' ? (settings.download_popup_eyebrow || 'SPECIAL OFFER') : 'YOUR PRACTICE. YOUR PACE.';
-  const title = mode === 'custom' ? (settings.download_popup_title || 'A gift for you.') : 'Take Tony Yoga with you.';
+  const title = mode === 'custom' ? (settings.download_popup_title || 'A gift for you.') : 'Take TonYoga with you.';
   const description = mode === 'custom'
     ? (settings.download_popup_description || 'A little something from Tony to deepen your practice.')
     : 'Join us on the app. Your next moment on the mat is closer than you think.';
@@ -103,13 +103,13 @@ export const AppDownloads = () => {
   const ctaUrl = settings.download_popup_cta_url || '';
   const popupImg = (mode === 'custom' && settings.download_popup_image_url) ? settings.download_popup_image_url : '/brand/logo.png';
   return <>
-    {mode === 'app' && <aside aria-label="Download the Tony Yoga application" className={`ty-download-dock ${pathname === '/' ? '' : 'ty-download-dock-above-nav'}`} data-testid="app-download-dock"><StoreButtons settings={settings} prefix="floating-download" /></aside>}
+    {mode === 'app' && <aside aria-label="Download the TonYoga application" className={`ty-download-dock ${pathname === '/' ? '' : 'ty-download-dock-above-nav'}`} data-testid="app-download-dock"><StoreButtons settings={settings} prefix="floating-download" /></aside>}
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogPortal>
         <DialogPrimitive.Overlay className="ty-download-overlay" data-testid="app-download-overlay" />
         <DialogPrimitive.Content className="ty-download-dialog" data-testid="app-download-popup" data-mode={mode}>
           <DialogPrimitive.Close className="ty-download-close" aria-label="Close invitation" data-testid="app-download-close"><X size={21} /></DialogPrimitive.Close>
-          <img src={popupImg} alt="Tony Yoga" className="ty-download-logo" data-testid="app-download-logo" />
+          <img src={popupImg} alt="TonYoga" className="ty-download-logo" data-testid="app-download-logo" />
           <span className="ty-download-eyebrow" data-testid="app-download-eyebrow">{eyebrow}</span>
           <DialogTitle className="ty-download-title serif" data-testid="app-download-title">{title}</DialogTitle>
           <DialogDescription className="ty-download-description" data-testid="app-download-description">{description}</DialogDescription>
@@ -118,7 +118,7 @@ export const AppDownloads = () => {
             {ctaUrl && <a href={ctaUrl} target="_blank" rel="noopener noreferrer" className="ty-store-button ty-download-custom-cta" data-testid="app-download-custom-cta" onClick={() => setOpen(false)}><span><strong>{ctaLabel}</strong></span></a>}
           </> : <>
             <StoreButtons settings={settings} prefix="popup-download" />
-            {demo && <p className="ty-download-demo-note" data-testid="app-download-demo-note">App downloads are coming soon. You can enjoy Tony Yoga here in the meantime.</p>}
+            {demo && <p className="ty-download-demo-note" data-testid="app-download-demo-note">App downloads are coming soon. You can enjoy TonYoga here in the meantime.</p>}
           </>}
           <DialogPrimitive.Close className="ty-download-continue" data-testid="app-download-continue">Continue on the website</DialogPrimitive.Close>
         </DialogPrimitive.Content>

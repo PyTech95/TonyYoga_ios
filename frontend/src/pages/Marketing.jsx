@@ -51,7 +51,7 @@ function Nav({ onOpenApp }) {
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 py-3 sm:py-4 flex items-center justify-between">
         <a href="#top" className="flex items-center" data-testid="marketing-logo">
-          <Logo className="h-[60px] w-[60px] sm:h-[79px] sm:w-[79px]" />
+          <Logo onDark={!scrolled} className="h-[60px] w-[60px] sm:h-[79px] sm:w-[79px]" />
         </a>
         <nav className={`hidden ${bp === "xl" ? "xl:flex gap-6" : "lg:flex gap-8"} items-center`} data-testid="marketing-nav-links">
           {items.map((i) => (

@@ -128,11 +128,11 @@ export default function WorkshopDetail() {
   };
 
   useSeo(w ? {
-    title: `${w.title} — Yoga Retreat in Málaga, Spain | Tony Yoga`,
+    title: `${w.title} — Yoga Retreat in Málaga, Spain | TonYoga™`,
     description: ([w.subtitle, w.description].filter(Boolean).join(" ") || w.title).slice(0, 158),
     image: w.cover_image,
     jsonLd: retreatJsonLd(w, SITE_URL),
-  } : w === false ? { title: "Retreat not found | Tony Yoga", noindex: true } : null);
+  } : w === false ? { title: "Retreat not found | TonYoga™", noindex: true } : null);
 
   if (w === null) return <><PageHeader back /><Spinner /></>;
   if (w === false) return <><PageHeader back title="Not found" /></>;

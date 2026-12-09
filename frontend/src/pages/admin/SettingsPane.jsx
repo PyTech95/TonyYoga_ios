@@ -48,7 +48,7 @@ function SettingsPane() {
         smtp_user: data.smtp_user || "",
         smtp_password: "",
         sender_email: data.sender_email || "",
-        sender_name: data.sender_name || "Tony Yoga",
+        sender_name: data.sender_name || "TonYoga",
         push_enabled: !!data.push_enabled,
         vapid_claim_email: data.vapid_claim_email || "",
         reminder_lead_minutes: data.reminder_lead_minutes ?? 30,
@@ -433,7 +433,7 @@ function SettingsPane() {
         </Field>
         <div className="grid grid-cols-2 gap-3">
           <Field label="Sender email"><input data-testid="settings-sender-email" className={inputCls} value={form.sender_email} onChange={(e) => set("sender_email", e.target.value)} placeholder="tony@tonysanchezyoga.com" /></Field>
-          <Field label="Sender name"><input data-testid="settings-sender-name" className={inputCls} value={form.sender_name} onChange={(e) => set("sender_name", e.target.value)} placeholder="Tony Yoga" /></Field>
+          <Field label="Sender name"><input data-testid="settings-sender-name" className={inputCls} value={form.sender_name} onChange={(e) => set("sender_name", e.target.value)} placeholder="TonYoga" /></Field>
         </div>
         <div className="flex flex-col sm:flex-row gap-2 pt-1">
           <input data-testid="settings-test-email-to" className={inputCls} value={testTo} onChange={(e) => setTestTo(e.target.value)} placeholder="Send test to (defaults to your email)" />

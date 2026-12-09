@@ -449,7 +449,7 @@ function ProfileTab({ d, run, busy, userId }) {
         <div className="flex flex-wrap items-center gap-2">
           <button className={primaryBtn} disabled={busy || pw.value.length < 8} onClick={savePassword} data-testid="member-password-save"><KeyRound className="h-3.5 w-3.5" />Set password</button>
           {pw.saved && (
-            <button className={smallBtn} onClick={() => copyText(`Tony Yoga sign-in\nEmail: ${u.email}\nPassword: ${pw.saved}\nSign in: ${window.location.origin}/login`).then((ok) => ok && toast.success("Copied"))} data-testid="member-password-copy">
+            <button className={smallBtn} onClick={() => copyText(`TonYoga sign-in\nEmail: ${u.email}\nPassword: ${pw.saved}\nSign in: ${window.location.origin}/login`).then((ok) => ok && toast.success("Copied"))} data-testid="member-password-copy">
               <Copy className="h-3.5 w-3.5" />Copy sign-in details
             </button>
           )}

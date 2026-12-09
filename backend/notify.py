@@ -59,7 +59,7 @@ def _plain(body_html: str) -> str:
 
 async def notify_member(user_id: str, title: str, body: str, url: str = "/", *,
                         email: bool = True, push: bool = True, email_subject: Optional[str] = None,
-                        email_html: Optional[str] = None, cta_label: Optional[str] = "Open Tony Yoga",
+                        email_html: Optional[str] = None, cta_label: Optional[str] = "Open TonYoga",
                         dedupe_key: Optional[str] = None, ntype: str = "personal", wait: bool = False) -> bool:
     """In-app notification + push + email. Returns False when `dedupe_key` was already used."""
     if not user_id:

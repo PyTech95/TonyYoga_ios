@@ -55,10 +55,10 @@ export default function ClassDetail() {
   };
 
   useSeo(c ? {
-    title: `${c.title} — Live ${c.location_type === "online" ? "Online " : ""}Yoga Class | Tony Yoga`,
-    description: `${c.title} with Tony Yoga: ${c.style || "yoga"} · ${c.level || "all levels"} · ${c.duration_minutes || 60} min${c.location_type === "online" ? " on Zoom" : " in Málaga"}. Book your place.`,
+    title: `${c.title} — Live ${c.location_type === "online" ? "Online " : ""}Yoga Class | TonYoga™`,
+    description: `${c.title} with TonYoga: ${c.style || "yoga"} · ${c.level || "all levels"} · ${c.duration_minutes || 60} min${c.location_type === "online" ? " on Zoom" : " in Málaga"}. Book your place.`,
     jsonLd: eventJsonLd(c, SITE_URL),
-  } : c === false ? { title: "Class not found | Tony Yoga", noindex: true } : null);
+  } : c === false ? { title: "Class not found | TonYoga™", noindex: true } : null);
 
   if (c === null) return <><PageHeader back /><Spinner /></>;
   if (c === false) return <><PageHeader back title="Not found" /></>;

@@ -180,12 +180,12 @@ async def paypal_create_order(payload: CheckoutRequest, user: dict = Depends(get
             "reference_id": payload.item_id,
             "description": (meta.get("product_name") or meta.get("plan_name") or meta.get("program_title")
                             or meta.get("training_name") or meta.get("bundle_title") or meta.get("description")
-                            or "Tony Yoga purchase")[:127],
+                            or "TonYoga purchase")[:127],
             "amount": {"currency_code": currency.upper(), "value": value},
             "custom_id": user["id"],
         }],
         "application_context": {
-            "brand_name": "Tony Yoga",
+            "brand_name": "TonYoga",
             "user_action": "PAY_NOW",
             "return_url": f"{return_base}/checkout/success?paypal=1{return_query}{mobile_return_q}",
             "cancel_url": f"{return_base}/checkout/cancel?paypal=1{return_query}{mobile_return_q}",

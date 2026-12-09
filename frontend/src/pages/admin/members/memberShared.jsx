@@ -171,7 +171,7 @@ export function CourseMultiSelect({ programs, value, onChange, testId = "course-
       <label className="flex items-center gap-2 rounded-lg bg-[#F7F2EC] px-2.5 py-2 text-[13px] font-semibold cursor-pointer">
         <input type="checkbox" className="h-4 w-4 accent-[#B25A45]" checked={!!value.all} onChange={(e) => onChange({ all: e.target.checked, ids: [] })} data-testid={`${testId}-all`} />
         Select all courses{programs?.length ? ` (${programs.length})` : ""}
-        <span className="font-normal text-[11px] text-[#6B7269]">every course on Tony Yoga today</span>
+        <span className="font-normal text-[11px] text-[#6B7269]">every course on TonYoga today</span>
       </label>
       {!value.all && (
         <ul className="max-h-56 overflow-y-auto divide-y divide-[#F0F0EA]">

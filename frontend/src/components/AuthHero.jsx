@@ -29,12 +29,12 @@ export default function AuthHero({ eyebrow, title, testId }) {
             className="flex h-10 w-10 items-center justify-center rounded-full bg-black/25 backdrop-blur-sm">
             <ArrowLeft className="h-5 w-5" strokeWidth={1.8} />
           </button>
-        ) : <Link to={home} aria-label="Tony Yoga"><Logo className="h-11 w-11 ring-2 ring-white/70" /></Link>}
+        ) : <Link to={home} aria-label="TonYoga"><Logo onDark className="h-12 w-12" /></Link>}
         <LanguageToggle />
       </div>
       <div className="absolute inset-x-0 bottom-0 z-10 px-6 pb-6">
         <div className="mx-auto max-w-md flex items-end gap-3">
-          <Logo className="h-12 w-12 ring-2 ring-white/70 hidden sm:block" />
+          <Logo onDark className="h-14 w-14 hidden sm:block" />
           <div>
             {eyebrow && <div className="text-[11px] uppercase tracking-[0.26em] font-semibold text-[#E8B8A8]">{eyebrow}</div>}
             <h1 className="serif text-[32px] leading-tight mt-1">{title}</h1>

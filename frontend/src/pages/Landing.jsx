@@ -18,7 +18,7 @@ export default function Landing() {
           <div className="absolute inset-0 bg-gradient-to-b from-[#1C221F]/10 via-[#1C221F]/30 to-[#1C221F]/80" />
           <div className="grain absolute inset-0" />
           <div className="absolute top-4 sm:top-6 left-4 sm:left-6 z-10">
-            <Logo className="h-16 w-16 sm:h-20 sm:w-20" />
+            <Logo onDark className="h-16 w-16 sm:h-20 sm:w-20" />
           </div>
           <div className="absolute inset-x-0 bottom-0 p-6 sm:p-10 text-[#FAFAF7]">
             <div className="mx-auto max-w-2xl">

@@ -1,5 +1,5 @@
-/* Tony Yoga service worker — network-first for app code + API, cache-first for media, web push handler */
-const CACHE_VERSION = "tony-yoga-v5";
+/* TonYoga service worker — network-first for app code + API, cache-first for media, web push handler */
+const CACHE_VERSION = "tonyoga-v7";   // v7: TonYoga logo (9 Dec 2026, final file)
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 const RUNTIME_CACHE = `${CACHE_VERSION}-runtime`;
 const OFFLINE_URL = "/offline.html";
@@ -88,9 +88,9 @@ self.addEventListener("push", (event) => {
   try {
     data = event.data ? event.data.json() : {};
   } catch {
-    data = { title: "Tony Yoga", body: event.data ? event.data.text() : "" };
+    data = { title: "TonYoga", body: event.data ? event.data.text() : "" };
   }
-  const title = data.title || "Tony Yoga";
+  const title = data.title || "TonYoga";
   const options = {
     body: data.body || "",
     icon: "/icons/icon-192.png",

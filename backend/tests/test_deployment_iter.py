@@ -1,5 +1,5 @@
 """
-Deployment smoke tests for Tony Yoga.
+Deployment smoke tests for TonYoga.
 Covers: health, public content endpoints, admin login, user register/login,
 booking flow, Stripe checkout session creation.
 """

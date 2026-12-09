@@ -97,7 +97,7 @@ export default function Hotels() {
         {ready && photo && <img src={photo} alt="" className="absolute inset-0 h-full w-full object-cover opacity-45" />}
         <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/30 to-[#1C221F]" />
         <div className="relative mx-auto max-w-5xl px-5 pb-12" style={{ paddingTop: "calc(var(--page-top, 0px) + 28px)" }}>
-          <Link to="/" className="text-xs font-semibold text-white/70">← Tony Yoga</Link>
+          <Link to="/" className="text-xs font-semibold text-white/70">← TonYoga</Link>
           <p className="mt-8 text-[11px] uppercase tracking-[0.3em] text-[#F3C9BB] font-semibold">{t("hotels.eyebrow", "Hotels & resorts")}</p>
           <h1 className="serif text-[40px] sm:text-6xl leading-[1.05] mt-3 max-w-3xl" data-testid="hotels-title">{t("hotels.title", "Yoga with Tony, at your hotel.")}</h1>
           <p className="text-[16px] sm:text-lg text-white/80 mt-4 max-w-2xl leading-relaxed">
@@ -119,9 +119,9 @@ export default function Hotels() {
       <div className="mx-auto max-w-5xl px-5">
         <section className="grid grid-cols-1 sm:grid-cols-3 gap-3 -mt-6 relative z-10" data-testid="hotels-why">
           {[
-            { icon: Sparkles, title: t("hotels.w1", "A free month for every guest"), body: t("hotels.w1b", "Each guest who registers gets {{n}} days of Tony Yoga online, so the practice continues at home.", { n: freeDays }) },
+            { icon: Sparkles, title: t("hotels.w1", "A free month for every guest"), body: t("hotels.w1b", "Each guest who registers gets {{n}} days of TonYoga online, so the practice continues at home.", { n: freeDays }) },
             { icon: Sun, title: t("hotels.w2", "Ready-made programme"), body: t("hotels.w2b", "Morning hot-yoga flow, evening yin and breath, workshops and circles — planned and taught for you.") },
-            { icon: Hotel, title: t("hotels.w3", "You keep the rooms"), body: t("hotels.w3b", "The hotel sells rooms and meals as usual. Tony Yoga sells only the yoga programme to the hotel.") },
+            { icon: Hotel, title: t("hotels.w3", "You keep the rooms"), body: t("hotels.w3b", "The hotel sells rooms and meals as usual. TonYoga sells only the yoga programme to the hotel.") },
           ].map(({ icon: Icon, title, body }) => (
             <div key={title} className="rounded-3xl bg-white border border-[#E5E6DF] p-5 shadow-sm">
               <Icon className="h-5 w-5 text-[#B25A45]" />
@@ -225,7 +225,7 @@ export default function Hotels() {
 
         <section id="apply" ref={applyRef} className="mt-14 scroll-mt-24" data-testid="hotels-apply">
           <div className="rounded-[2rem] bg-[#1C221F] text-[#FAFAF7] p-6 sm:p-10">
-            <div className="eyebrow !text-[#E8B8A8]">{t("hotels.apply_eyebrow", "Partner with Tony Yoga")}</div>
+            <div className="eyebrow !text-[#E8B8A8]">{t("hotels.apply_eyebrow", "Partner with TonYoga")}</div>
             <h2 className="serif text-3xl sm:text-4xl mt-2">{t("hotels.apply_title", "Apply to host Yoga with Tony")}</h2>
             {roles?.partner_pending && !sent && (
               <p className="mt-3 text-[14px] text-white/80" data-testid="hotels-pending">{t("hotels.pending", "We already have your application and will reply soon.")}</p>

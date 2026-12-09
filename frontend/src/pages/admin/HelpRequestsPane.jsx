@@ -113,7 +113,7 @@ function HelpDetail({ id, onBack }) {
         {(d.updates || []).map((u, i) => <p key={i} className="text-[13px] text-[#545E56] border-l-2 border-[#E5E6DF] pl-3">Later: {u.text} <span className="text-[#9AA096]">({when(u.at)})</span></p>)}
         <div className="flex flex-wrap gap-3 text-[13px] text-[#545E56]">
           <span className="inline-flex items-center gap-1.5"><UserRound className="h-3.5 w-3.5" />{d.name || "Visitor"}</span>
-          <a href={`mailto:${encodeURIComponent(d.email || "")}?subject=${encodeURIComponent(`Tony Yoga — ${d.ref}`)}`} className="inline-flex items-center gap-1.5 text-[#B25A45] hover:underline"><Mail className="h-3.5 w-3.5" />{d.email}</a>
+          <a href={`mailto:${encodeURIComponent(d.email || "")}?subject=${encodeURIComponent(`TonYoga — ${d.ref}`)}`} className="inline-flex items-center gap-1.5 text-[#B25A45] hover:underline"><Mail className="h-3.5 w-3.5" />{d.email}</a>
           {d.member?.id ? <Link to={`/admin?tab=students&member=${d.member.id}`} data-testid="help-open-student" className="inline-flex items-center gap-1.5 font-semibold text-[#B25A45] hover:underline">Open student (access, payments, give course) →</Link>
             : <span className="text-[#9AA096]">Not signed in</span>}
         </div>

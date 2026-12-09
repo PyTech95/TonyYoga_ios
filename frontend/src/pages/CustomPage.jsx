@@ -20,7 +20,7 @@ const absUrl = (u) => {
 export function pageSeo(page) {
   const path = `/${page.slug}`;
   const firstText = (page.blocks || []).find((b) => b.type === "text")?.text || "";
-  const title = page.seo_title || `${page.title} | Tony Yoga`;
+  const title = page.seo_title || `${page.title} | TonYoga™`;
   const description = page.seo_description || plainText(page.intro || firstText, 300);
   const image = absUrl(page.seo_image || page.cover_image);
   const faqs = pageFaqs(page.blocks);

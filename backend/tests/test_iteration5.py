@@ -1,4 +1,4 @@
-"""Tony Yoga - Iteration 5: Web Push (VAPID) + Orders endpoints.
+"""TonYoga - Iteration 5: Web Push (VAPID) + Orders endpoints.
 
 Tests:
 - GET /api/push/public-key

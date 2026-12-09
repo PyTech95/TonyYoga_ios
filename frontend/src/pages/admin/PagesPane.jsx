@@ -187,7 +187,7 @@ function Editor({ page, onBack, onSaved }) {
 
       <div className="rounded-2xl bg-white border border-[#E5E6DF] p-5 space-y-3">
         <div className="text-[11px] uppercase tracking-widest font-semibold text-[#839682]">Google (SEO)</div>
-        <Field label={`Title in Google (${(form.seo_title || form.title).length}/60)`}><input className={inputCls} value={form.seo_title} onChange={(e) => set("seo_title", e.target.value)} placeholder={`${form.title || "Page title"} | Tony Yoga`} data-testid="page-seo-title" /></Field>
+        <Field label={`Title in Google (${(form.seo_title || form.title).length}/60)`}><input className={inputCls} value={form.seo_title} onChange={(e) => set("seo_title", e.target.value)} placeholder={`${form.title || "Page title"} | TonYoga™`} data-testid="page-seo-title" /></Field>
         <Field label={`Description in Google (${(form.seo_description || form.intro).length}/160)`}><textarea rows={2} className={inputCls} value={form.seo_description} onChange={(e) => set("seo_description", e.target.value)} placeholder={form.intro || "What this page is about, in one or two sentences."} /></Field>
         <ContentImageInput absolute label="Share image (optional)" tid="page-seo-image" value={form.seo_image} onChange={(v) => set("seo_image", v)} />
         <label className="flex items-center justify-between gap-3 text-sm"><span>Hide from Google</span><Toggle checked={!!form.noindex} onChange={(v) => set("noindex", v)} /></label>

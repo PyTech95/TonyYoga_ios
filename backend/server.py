@@ -1,4 +1,4 @@
-"""Tony Yoga API — thin application entrypoint.
+"""TonYoga API — thin application entrypoint.
 
 Routers are registered via side-effect import: each router module attaches
 endpoints to the shared `api` APIRouter imported from `core`.
@@ -115,7 +115,7 @@ async def admin_reseed(request: Request):
             "created": {c: after[c] - before[c] for c in before}}
 
 
-app = FastAPI(title="Tony Yoga API")
+app = FastAPI(title="TonYoga API")
 app.include_router(api)
 trusted_origins = [origin.strip() for origin in os.environ["CORS_ORIGINS"].split(",") if origin.strip()]
 if not trusted_origins or "*" in trusted_origins:
@@ -148,10 +148,17 @@ async def on_startup():
     try:
         await seed()
         _seed_ran = True
-        logger.info("Seed complete — Tony Yoga API ready")
+        logger.info("Seed complete — TonYoga API ready")
     except Exception as e:
         _seed_error = f"Seed exception: {e}"
         logger.exception(f"Seed failed (app will still start): {e}")
+
+    # Video Library: series for every program, Core 26 / Core 40 added hidden (once).
+    try:
+        from routers.content import ensure_video_library
+        await ensure_video_library()
+    except Exception as e:
+        logger.error(f"Video Library setup skipped: {e}")
 
     # Every site picture comes from the database: fill empty Site images slots once.
     try:

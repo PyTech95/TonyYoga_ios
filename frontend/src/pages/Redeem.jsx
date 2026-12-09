@@ -84,7 +84,7 @@ export default function Redeem() {
                 <div data-testid="redeem-info" className="rounded-2xl bg-[#E4F0E8] border border-[#CFE3D6] p-4">
                   <div className="text-[11px] uppercase tracking-widest font-semibold text-[#3E7C57]">{t("redeem.valid", "Valid gift")}</div>
                   <div className="serif text-2xl mt-1">{info.plan_name}</div>
-                  <div className="text-[13px] text-[#545E56]">{t("redeem.days", "{{n}} days of Tony Yoga, starting when you open it.", { n: info.days })}</div>
+                  <div className="text-[13px] text-[#545E56]">{t("redeem.days", "{{n}} days of TonYoga, starting when you open it.", { n: info.days })}</div>
                 </div>
               )}
             </div>
@@ -96,7 +96,7 @@ export default function Redeem() {
                 </button>
               ) : (
                 <div className="rounded-3xl bg-[#FBF6EC] border border-[#E0D3B8] p-5 space-y-3" data-testid="redeem-signin">
-                  <p className="text-[14px] text-[#5C5346]">{t("redeem.signin_body", "Create a free account (or sign in) to open your gift. Use the email you want for Tony Yoga.")}</p>
+                  <p className="text-[14px] text-[#5C5346]">{t("redeem.signin_body", "Create a free account (or sign in) to open your gift. Use the email you want for TonYoga.")}</p>
                   <div className="flex flex-wrap gap-2">
                     <Link to={loginPath(back, "register")} className="pill pill-primary" data-testid="redeem-register">{t("redeem.create", "Create free account")}</Link>
                     <Link to={loginPath(back)} className="pill pill-ghost" data-testid="redeem-login">{t("redeem.sign_in", "Sign in")}</Link>

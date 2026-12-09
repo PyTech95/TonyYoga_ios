@@ -28,7 +28,7 @@ export default function ResetPassword() {
       if (data?.token) {
         tokenStore.set(data.token);
         await refresh();
-        toast.success(welcome ? "Welcome to Tony Yoga!" : "Password updated — you're signed in.");
+        toast.success(welcome ? "Welcome to TonYoga!" : "Password updated — you're signed in.");
         nav(data.user?.role === "student" || !data.user ? "/my-yoga" : getAuthDestination(data.user), { replace: true });
       } else {
         toast.success("Password updated. You can sign in now.");
@@ -41,9 +41,9 @@ export default function ResetPassword() {
 
   return (
     <div data-testid="reset-password-page">
-      <AuthHero eyebrow="Tony Yoga" title={welcome ? "Choose your password." : "Reset password."} testId="reset-header" />
+      <AuthHero eyebrow="TonYoga™" title={welcome ? "Choose your password." : "Reset password."} testId="reset-header" />
       <div className="mx-auto max-w-md px-6 mt-6">
-        {welcome && token && !done && <p className="text-sm text-[#545E56] mb-4">Your Tony Yoga account is ready. Choose a password and you'll go straight to your classes and courses.</p>}
+        {welcome && token && !done && <p className="text-sm text-[#545E56] mb-4">Your TonYoga account is ready. Choose a password and you'll go straight to your classes and courses.</p>}
         {!token ? (
           <p className="text-sm text-[#6B7269]">This reset link is missing its token. Request a new one from the <Link to="/login" className="underline text-[#1C221F]">sign-in page</Link>.</p>
         ) : done ? (

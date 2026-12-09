@@ -28,7 +28,7 @@ export default function Referrals() {
     if (navigator.share) {
       try {
         await navigator.share({
-          title: "Tony Yoga",
+          title: "TonYoga",
           text: "Come practice with Tony — your first class is free.",
           url: stats.share_url,
         });

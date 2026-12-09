@@ -1,4 +1,4 @@
-"""Pydantic request/response models for Tony Yoga API."""
+"""Pydantic request/response models for TonYoga API."""
 from typing import List, Optional, Dict, Any
 from datetime import datetime
 from pydantic import BaseModel, EmailStr
@@ -102,6 +102,10 @@ class ProgramCreate(BaseModel):
     bundle_discount_pct: Optional[int] = None
     drip_enabled: bool = False
     drip_interval_days: int = 7
+    # Video Library group: "challenge" (Yoga Challenge series), "core" (Core series), "pro", "extra".
+    series: Optional[str] = None
+    series_order: Optional[int] = None
+    hidden: bool = False          # hidden programs are only shown to staff (e.g. waiting for their video)
 
 class ProgramUpdate(BaseModel):
     access_term: Optional[AccessTerm] = None
@@ -126,6 +130,9 @@ class ProgramUpdate(BaseModel):
     bundle_discount_pct: Optional[int] = None
     drip_enabled: Optional[bool] = None
     drip_interval_days: Optional[int] = None
+    series: Optional[str] = None
+    series_order: Optional[int] = None
+    hidden: Optional[bool] = None
 
 class VideoUpdate(BaseModel):
     title: Optional[str] = None

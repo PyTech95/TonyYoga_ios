@@ -58,7 +58,7 @@ def test_settings_patch_updates_and_masked_secret_preserved():
     payload = {
         "default_currency": "eur",
         "tax_rate_percent": 7.5,
-        "video_watermark_text": "Tony Yoga • test",
+        "video_watermark_text": "TonYoga • test",
         "stripe_secret_key": masked,
     }
     r = requests.patch(f"{BASE}/api/admin/settings", headers=headers, json=payload, timeout=10)
@@ -71,7 +71,7 @@ def test_settings_patch_updates_and_masked_secret_preserved():
     after = requests.get(f"{BASE}/api/admin/settings", headers=headers).json()
     assert after["default_currency"] == "eur"
     assert after["tax_rate_percent"] == 7.5
-    assert after["video_watermark_text"] == "Tony Yoga • test"
+    assert after["video_watermark_text"] == "TonYoga • test"
     # Stripe secret still set (mask unchanged in shape)
     assert after["stripe_secret_key_set"] is True
 

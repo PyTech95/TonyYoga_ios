@@ -165,7 +165,7 @@ export default function TeacherProfile() {
           </div>
         )}
         {ios && (p.offerings || []).length > 0 && (
-          <p className="text-[13px] text-[#6B7269]">{t("teachers.ios_note", "Bookings with independent teachers are made on the Tony Yoga website.")}</p>
+          <p className="text-[13px] text-[#6B7269]">{t("teachers.ios_note", "Bookings with independent teachers are made on the TonYoga website.")}</p>
         )}
 
         {classes.length > 0 && (

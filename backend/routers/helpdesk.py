@@ -113,7 +113,7 @@ async def _alert_team(doc: dict):
                       f"<strong>Summary:</strong> {html.escape(doc['summary'])}</p>"
                       f"<p>Reference {html.escape(doc['ref'])}. Open it in Admin → Help requests to read the conversation and reply.</p>")
         for a in admins:
-            await notify_member(a["id"], title, body[:300], url, email_subject=f"[Tony Yoga] {title}", email_html=email_html,
+            await notify_member(a["id"], title, body[:300], url, email_subject=f"[TonYoga] {title}", email_html=email_html,
                                 cta_label="Open help request", dedupe_key=f"help:{doc['id']}:{a['id']}", ntype="admin")
         extra = [e.strip() for e in str(await get_setting("help_alert_emails") or "").split(",") if EMAIL_RE.match(e.strip())]
         admin_emails = {a.get("email") for a in admins}
@@ -121,13 +121,13 @@ async def _alert_team(doc: dict):
             from email_service import send_email, _wrap
             for e in extra:
                 if e not in admin_emails:
-                    await send_email(e, f"[Tony Yoga] {title}", _wrap(html.escape(title), email_html, "Open help request", site_url(url)),
+                    await send_email(e, f"[TonYoga] {title}", _wrap(html.escape(title), email_html, "Open help request", site_url(url)),
                                      f"{title}\n\n{body}\n\n{site_url(url)}")
         to = (await get_setting("help_alert_whatsapp") or await get_setting("lead_alert_whatsapp")
               or await get_setting("social_whatsapp") or "")
         if to:
             from whatsapp_service import send_whatsapp
-            await send_whatsapp(to, f"Tony Yoga — help request {doc['ref']}\nFrom: {who}\nTopic: "
+            await send_whatsapp(to, f"TonYoga — help request {doc['ref']}\nFrom: {who}\nTopic: "
                                     f"{CATEGORIES.get(doc['category'], 'Other')}\n{doc['summary'][:600]}\nReply: {site_url(url)}")
     except Exception as exc:
         logger.warning("help request alert failed (%s)", type(exc).__name__)
@@ -146,11 +146,11 @@ async def _ack_student(doc: dict):
         else:
             # A visitor who isn't signed in typed this address: send a fixed text only (no visitor
             # words), so the form can't be used to send messages to other people.
-            body = (f"<p>Hello,</p><p>Tony's team received a message through the Tony Yoga assistant with this "
+            body = (f"<p>Hello,</p><p>Tony's team received a message through the TonYoga assistant with this "
                     f"email address and will answer soon. Reference <strong>{html.escape(doc['ref'])}</strong>.</p>"
                     f"<p>If you didn't write to us, you can ignore this email.</p>")
             text = f"Tony's team received a message with this email address ({doc['ref']}) and will answer soon. If you didn't write to us, ignore this email."
-        await send_email(doc["email"], f"We got your message ({doc['ref']})", _wrap("We got your message", body, "Visit Tony Yoga", site_url("/")), text)
+        await send_email(doc["email"], f"We got your message ({doc['ref']})", _wrap("We got your message", body, "Visit TonYoga", site_url("/")), text)
     except Exception as exc:
         logger.info("help request acknowledgement skipped (%s)", type(exc).__name__)
 
@@ -254,7 +254,7 @@ async def admin_reply_help_request(rid: str, payload: HelpReply, request: Reques
     else:
         from email_service import send_email, _wrap
         from notify import site_url
-        delivered = await send_email(d["email"], title, _wrap(html.escape(title), body_html, "Visit Tony Yoga", site_url("/")),
+        delivered = await send_email(d["email"], title, _wrap(html.escape(title), body_html, "Visit TonYoga", site_url("/")),
                                      f"{title}\n\n{text}")
     return {"ok": True, "status": status, "delivered": bool(delivered), "request": await admin_help_request(rid, request)}
 
