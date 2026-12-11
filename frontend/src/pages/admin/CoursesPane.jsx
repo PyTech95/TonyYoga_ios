@@ -429,12 +429,7 @@ function CoursesPane() {
           </Field>
           {form.price_model === "subscription" && <AccessTermFields value={form.access_term} onChange={(term) => set("access_term", term)} prefix="course" />}
           <ContentImageInput absolute label="Course cover photo (upload or paste a link)" tid="course-cover" value={form.cover_image} onChange={(v) => set("cover_image", v)} hint="Shown on the course card, the course page and in the app." />
-          <Field label="Demo / intro video (YouTube)" hint="Plays at the top of the course page for everyone — enrolled or not. Leave blank to auto-use the first lesson clip.">
-            <input data-testid="course-demo-video" className={inputCls2} value={form.demo_video_url} onChange={(e) => set("demo_video_url", e.target.value)} placeholder="https://www.youtube.com/watch?v=…" />
-            {form.demo_video_url && !parseYouTubeId(form.demo_video_url) && <div className="text-xs text-[#B25A45] mt-1">Not a recognized YouTube link.</div>}
-          </Field>
-
-          <Field label="Full course video (YouTube)" hint="The complete guided course. Shows right below the demo — LOCKED for logged-in visitors without access and HIDDEN entirely for logged-out visitors. Only subscribed / enrolled students (and staff) can play it. On YouTube set the video to Unlisted (not Private) and allow embedding; it plays inside the site and never links out to YouTube.">
+          <Field label="Full course video (YouTube)" hint="The complete guided course, at the top of the course page — LOCKED for logged-in visitors without access and HIDDEN entirely for logged-out visitors. Only subscribed / enrolled students (and staff) can play it. On YouTube set the video to Unlisted (not Private) and allow embedding; it plays inside the site and never links out to YouTube.">
             <input data-testid="course-main-video" className={inputCls2} value={form.main_video_url} onChange={(e) => set("main_video_url", e.target.value)} placeholder="https://www.youtube.com/watch?v=…" />
             {form.main_video_url && !parseYouTubeId(form.main_video_url) && <div className="text-xs text-[#B25A45] mt-1">Not a recognized YouTube link.</div>}
           </Field>

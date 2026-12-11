@@ -3,7 +3,7 @@ import IOSPrice from "@/components/IOSPrice";
 import { useCommerceRefresh } from "@/lib/useCommerceRefresh";
 import { useEffect, useState } from "react";
 import { useParams, Link, useNavigate } from "react-router-dom";
-import { Lock, Play, CheckCircle2, RotateCcw, Clock, Award, ShieldCheck, Sparkles, ClipboardCheck, PlayCircle, ShoppingBag, Tag, HelpCircle, FileText, ArrowRight } from "lucide-react";
+import { Lock, Play, CheckCircle2, RotateCcw, Clock, Award, ShieldCheck, Sparkles, ClipboardCheck, ShoppingBag, Tag, HelpCircle, FileText, ArrowRight } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import { api } from "@/lib/api";
@@ -118,7 +118,6 @@ export default function ProgramDetail() {
       <PageHeader eyebrow={`${p.level} · ${p.duration_weeks} weeks`} title={p.title} back testId="programdetail-header" action={<HeartButton targetType="program" targetId={p.id} />} />
 
       <div className="mx-auto max-w-2xl px-5 space-y-6">
-        <DemoVideo demo={p.demo_video} hasAccess={hasAccess} />
         <MainCourseVideo video={p.main_video} locked={p.main_video_locked} />
 
         <p className="text-[15px] text-[#545E56] leading-relaxed">{p.description}</p>
@@ -261,27 +260,6 @@ export default function ProgramDetail() {
         <BundleOffer programId={p.id} programTitle={p.title} products={p.related_products} pct={p.bundle_discount_pct} currency={p.related_products?.[0]?.currency} />
         <RelatedProducts products={p.related_products} />
       </div>
-    </div>
-  );
-}
-
-function DemoVideo({ demo, hasAccess }) {
-  const yid = demo?.youtube_id;
-  const start = demo?.start_seconds || 0;
-
-  if (!yid) {
-    return (
-      <div data-testid="demo-video-empty" className="rounded-3xl bg-[#1C221F] text-white/80 aspect-video flex flex-col items-center justify-center gap-2">
-        <PlayCircle className="h-10 w-10 text-white/40" />
-        <div className="text-sm">Demo video coming soon</div>
-      </div>
-    );
-  }
-
-  return (
-    <div data-testid="demo-video" className="space-y-2">
-      <SafeYouTube videoId={yid} start={start} title="Course demo" badge={hasAccess ? "Course intro" : "Watch the free demo"}
-        testId="demo-video-player" className="shadow-lg" />
     </div>
   );
 }
