@@ -563,6 +563,12 @@ deploy() {
     say  "      try_files \$uri \$uri/index.html /index.html;"
     say  "    then: sudo nginx -t && sudo systemctl reload nginx"
   fi
+  if site_get / -o /dev/null -D - | grep -qi '^cache-control:.*no-cache'; then ok "pages are sent with Cache-Control: no-cache (browsers see each new deploy at once)"
+  else
+    warn "pages are sent without Cache-Control, so browsers can keep showing the old page for days after a deploy. In your nginx site config, inside the location / { … } block, add the line:"
+    say  "      expires -1;"
+    say  "    then: sudo nginx -t && sudo systemctl reload nginx"
+  fi
   site_get /api/pages | grep -q '"slug"' && ok "API reachable through the website (/api/pages)" || warn "couldn't reach /api/pages through the website from the server (check after DNS/SSL)"
   if site_get /api/health | grep -q '"visitor_ip_header": *false'; then
     warn "nginx doesn't pass the visitor's IP to the backend (per-visitor limits fall back to site-wide ones). In the location /api block add:"

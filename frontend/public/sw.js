@@ -1,5 +1,5 @@
 /* TonYoga service worker — network-first for app code + API, cache-first for media, web push handler */
-const CACHE_VERSION = "tonyoga-v7";   // v7: TonYoga logo (9 Dec 2026, final file)
+const CACHE_VERSION = "tonyoga-v8";   // v8: pages always re-checked with the server (13 Dec 2026)
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 const RUNTIME_CACHE = `${CACHE_VERSION}-runtime`;
 const OFFLINE_URL = "/offline.html";
@@ -8,7 +8,11 @@ const PRECACHE = ["/", "/offline.html", "/manifest.json"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(STATIC_CACHE).then((cache) => cache.addAll(PRECACHE)).catch(() => null),
+    // "reload": take the files from the server, not from a copy the browser cached earlier.
+    caches
+      .open(STATIC_CACHE)
+      .then((cache) => cache.addAll(PRECACHE.map((u) => new Request(u, { cache: "reload" }))))
+      .catch(() => null),
   );
   self.skipWaiting();
 });
@@ -48,17 +52,27 @@ self.addEventListener("fetch", (event) => {
     dest === "worker";
 
   if (isAppCode) {
+    // Pages are re-checked with the server on every visit (a cheap 304 when nothing changed).
+    // The server sends no Cache-Control for HTML, so without this a browser may keep showing
+    // a page it stored days earlier — after a deploy people kept seeing the old home page.
+    // Scripts and styles have hashed names, so the normal browser cache is right for them.
+    const isPage = request.mode === "navigate" || dest === "document";
     event.respondWith(
-      fetch(request)
+      fetch(request, isPage ? { cache: "no-cache" } : undefined)
         .then((res) => {
           const clone = res.clone();
           caches.open(RUNTIME_CACHE).then((cache) => cache.put(request, clone)).catch(() => null);
           return res;
         })
         .catch(() =>
-          caches.match(request).then((cached) =>
-            cached || (request.mode === "navigate" ? caches.match(OFFLINE_URL) : undefined),
-          ),
+          // Offline: the latest copy first (runtime), then the install-time copy.
+          caches
+            .open(RUNTIME_CACHE)
+            .then((c) => c.match(request))
+            .then((hit) => hit || caches.match(request))
+            .then((cached) =>
+              cached || (request.mode === "navigate" ? caches.match(OFFLINE_URL) : undefined),
+            ),
         ),
     );
     return;
