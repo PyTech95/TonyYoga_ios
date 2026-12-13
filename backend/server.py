@@ -34,6 +34,7 @@ from routers import classmgmt  # noqa: F401  (class manager: series, rosters, at
 from routers import lms  # noqa: F401  (sections, resources, quizzes, notes, Q&A, certificates, learning reports)
 from routers import studentself  # noqa: F401  (payments & receipts, practice stats)
 from routers import admininbox  # noqa: F401  (admin "needs attention" inbox)
+from routers import setupcheck  # noqa: F401  (admin "Setup check": email, payments, default logins, content gaps)
 from routers import helpdesk  # noqa: F401  (help requests from the AI assistant → admin, email, WhatsApp)
 import native_push  # noqa: F401  (phone notifications for the Android/iPhone apps)
 from routers import ios_commerce  # noqa: F401 — additive, same API and database

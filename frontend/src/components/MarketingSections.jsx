@@ -2,6 +2,7 @@ import { Video, GraduationCap, Mountain, ShoppingBag, ChevronDown } from "lucide
 import { Link } from "react-router-dom";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { useSiteFacts } from "@/lib/siteFacts";
 
 // -------- Feature Strip (4 tiles: Live · Programs · Retreats · Shop) --------
 export function FeatureStrip() {
@@ -32,17 +33,19 @@ export function FeatureStrip() {
 // -------- Stats Bar --------
 export function StatsBar() {
   const { t } = useTranslation();
+  // Courses and weekly live classes are counted from what is really on the site.
+  const facts = useSiteFacts();
   const stats = [
     ["50+", t("sb.years")],
     ["84", t("sb.postures")],
-    ["3", t("sb.programs")],
-    ["6 / week", t("sb.live")],
+    ...(facts.programs > 0 ? [[String(facts.programs), t("mkt.stat_programs")]] : []),
+    ...(facts.perWeek > 0 ? [[`${facts.perWeek} / week`, t("sb.live")]] : []),
   ];
   return (
     <section className="border-y border-[#E5E6DF] bg-[#FAFAF7]" data-testid="stats-bar">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 py-8 sm:py-10 grid grid-cols-2 md:grid-cols-4 gap-6">
         {stats.map(([n, l]) => (
-          <div key={l} className="text-center md:text-left">
+          <div key={l} className="text-center md:text-left" data-testid={`stats-bar-${l}`}>
             <div className="serif text-3xl sm:text-4xl leading-none">{n}</div>
             <div className="eyebrow mt-2 !text-[10px]">{l}</div>
           </div>

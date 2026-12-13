@@ -7,6 +7,7 @@ import PageHeader from "@/components/PageHeader";
 import Spinner from "@/components/Spinner";
 import FadeImg from "@/components/FadeImg";
 import { useSiteImages, siteImage } from "@/lib/siteData";
+import { currencySign } from "@/lib/money";
 
 const PILLARS = [
   { icon: Leaf, title: "Philosophy & history", body: "The roots of the Ghosh lineage, texts and the why behind the practice." },
@@ -110,7 +111,7 @@ export default function TeacherTraining() {
                 <div className="eyebrow !text-[#839682]">{t.hours}-hour path</div>
                 <h3 className="serif text-2xl mt-1 text-[#1C221F]">{t.name.split(" · ")[0]}</h3>
                 <div className="mt-3 flex items-end gap-1">
-                  <span className="serif text-4xl text-[#1C221F]">€{Number(t.price).toLocaleString()}</span>
+                  <span className="serif text-4xl text-[#1C221F]">{currencySign(t.currency)}{Number(t.price).toLocaleString()}</span>
                 </div>
                 <div className="text-sm font-semibold text-[#B25A45] mt-1">{t.dates}</div>
                 <ul className="mt-4 space-y-2 flex-1">

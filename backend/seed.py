@@ -1,15 +1,65 @@
 """Seed initial data on first startup (idempotent)."""
 import os
+import secrets
 from datetime import timedelta, datetime
 from core import db, logger, now_utc, gen_id, gen_referral_code, hash_password, verify_password
 
 
+# ---------------------------------------------------------------------------------------------
+# Default sign-ins. The passwords below are in the public source code, so on a real server
+# they must never open an account:
+#   * the admin is created once (ADMIN_EMAIL / ADMIN_PASSWORD); its password is never put back
+#     on later starts, and the public default is never used for it;
+#   * the demo student / demo instructor are only created for local development and automated
+#     tests (ALLOW_DEFAULT_LOGINS=1);
+#   * demo accounts left over from earlier versions that still open with the public password
+#     are blocked on start.
+DEFAULT_ADMIN_PASSWORD = "TonyYoga2026!"
+DEMO_LOGINS = {"student@demo.com": "Student2026!", "instructor@demo.com": "Instructor2026!"}
+
+
+def default_logins_allowed() -> bool:
+    """True only on a developer machine / in automated tests."""
+    return os.environ.get("ALLOW_DEFAULT_LOGINS", "").strip().lower() in ("1", "true", "yes")
+
+
+async def lock_default_logins() -> list:
+    """Block demo accounts that still open with the password published in the source code."""
+    locked = []
+    for email, public_pw in DEMO_LOGINS.items():
+        user = await db.users.find_one({"email": email})
+        if not user or user.get("active") is False:
+            continue
+        if not verify_password(public_pw, user.get("password_hash", "")):
+            continue   # someone gave it a private password: leave it alone
+        await db.users.update_one({"id": user["id"]}, {"$set": {
+            "active": False,
+            "password_hash": hash_password(secrets.token_urlsafe(24)),
+            "password_changed_at": now_utc().isoformat(),
+            "admin_note": "Demo account from the first setup. Blocked automatically: its password was the public default. "
+                          "To use it again, set a new password in Admin → Students and unblock it.",
+        }})
+        locked.append(email)
+        logger.warning("Blocked demo account %s: it still used the public default password.", email)
+    return locked
+
+
 async def seed():
+    dev = default_logins_allowed()
     # Admin
-    admin_email = os.environ.get("ADMIN_EMAIL", "tony@tonyyoga.com")
-    admin_password = os.environ.get("ADMIN_PASSWORD", "TonyYoga2026!")
+    admin_email = os.environ.get("ADMIN_EMAIL", "tony@tonyyoga.com").strip().lower()
+    env_password = os.environ.get("ADMIN_PASSWORD", "")
+    usable_env = bool(env_password) and (dev or env_password != DEFAULT_ADMIN_PASSWORD)
     existing = await db.users.find_one({"email": admin_email})
     if not existing:
+        if usable_env:
+            admin_password = env_password
+        elif dev:
+            admin_password = DEFAULT_ADMIN_PASSWORD
+        else:
+            admin_password = secrets.token_urlsafe(14)
+            logger.warning("ADMIN_PASSWORD is not set (or is the public default). Created admin %s with this one-time "
+                           "password: %s  — sign in and change it in Profile.", admin_email, admin_password)
         await db.users.insert_one({
             "id": gen_id(), "email": admin_email, "name": "Tony Sanchez",
             "password_hash": hash_password(admin_password),
@@ -19,28 +69,38 @@ async def seed():
             "years_experience": 50, "styles": ["Core 26+", "Core 40", "Core 84", "Tree of Yoga"],
             "source": "seed", "created_at": now_utc().isoformat(),
         })
-    elif not verify_password(admin_password, existing.get("password_hash", "")):
-        await db.users.update_one({"email": admin_email}, {"$set": {"password_hash": hash_password(admin_password)}})
+    elif dev and not verify_password(env_password or DEFAULT_ADMIN_PASSWORD, existing.get("password_hash", "")):
+        # Developer machines / tests keep the old behaviour: the admin always opens with the configured password.
+        await db.users.update_one({"email": admin_email}, {"$set": {"password_hash": hash_password(env_password or DEFAULT_ADMIN_PASSWORD)}})
+    elif (os.environ.get("ADMIN_PASSWORD_RESET", "").strip().lower() in ("1", "true", "yes") and usable_env
+          and not verify_password(env_password, existing.get("password_hash", ""))):
+        # Locked out? Set ADMIN_PASSWORD and ADMIN_PASSWORD_RESET=1, restart once, then remove ADMIN_PASSWORD_RESET.
+        await db.users.update_one({"email": admin_email}, {"$set": {
+            "password_hash": hash_password(env_password), "password_changed_at": now_utc().isoformat()}})
+        logger.warning("Admin password for %s was reset from ADMIN_PASSWORD (ADMIN_PASSWORD_RESET is on). Remove ADMIN_PASSWORD_RESET now.", admin_email)
 
-    if not await db.users.find_one({"email": "student@demo.com"}):
-        await db.users.insert_one({
-            "id": gen_id(), "email": "student@demo.com", "name": "Demo Student",
-            "password_hash": hash_password("Student2026!"),
-            "role": "student", "level": "intermediate",
-            "goals": ["flexibility", "stress relief"], "timezone": "UTC",
-            "active": True, "source": "seed", "created_at": now_utc().isoformat(),
-        })
+    if dev:
+        if not await db.users.find_one({"email": "student@demo.com"}):
+            await db.users.insert_one({
+                "id": gen_id(), "email": "student@demo.com", "name": "Demo Student",
+                "password_hash": hash_password(DEMO_LOGINS["student@demo.com"]),
+                "role": "student", "level": "intermediate",
+                "goals": ["flexibility", "stress relief"], "timezone": "UTC",
+                "active": True, "source": "seed", "created_at": now_utc().isoformat(),
+            })
 
-    # Seed a dedicated instructor so the Instructor Dashboard has an owner + data.
-    if not await db.users.find_one({"email": "instructor@demo.com"}):
-        await db.users.insert_one({
-            "id": gen_id(), "email": "instructor@demo.com", "name": "Ana Ruiz",
-            "password_hash": hash_password("Instructor2026!"),
-            "role": "instructor", "level": "advanced", "timezone": "UTC",
-            "bio": "Certified Ghosh-lineage instructor. Leads Vinyasa and Power classes.",
-            "tax_nif": "X1234567Z", "iban": "ES9121000418450200051332",
-            "active": True, "source": "seed", "created_at": now_utc().isoformat(),
-        })
+        # A dedicated instructor so the Instructor Dashboard has an owner + data (development only).
+        if not await db.users.find_one({"email": "instructor@demo.com"}):
+            await db.users.insert_one({
+                "id": gen_id(), "email": "instructor@demo.com", "name": "Ana Ruiz",
+                "password_hash": hash_password(DEMO_LOGINS["instructor@demo.com"]),
+                "role": "instructor", "level": "advanced", "timezone": "UTC",
+                "bio": "Certified Ghosh-lineage instructor. Leads Vinyasa and Power classes.",
+                "tax_nif": "X1234567Z", "iban": "ES9121000418450200051332",
+                "active": True, "source": "seed", "created_at": now_utc().isoformat(),
+            })
+    else:
+        await lock_default_logins()
 
     if await db.membership_plans.count_documents({}) == 0:
         await db.membership_plans.insert_many([

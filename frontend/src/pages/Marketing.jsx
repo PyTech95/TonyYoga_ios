@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
-import { ArrowRight, Play, Download, Menu, X, Check, Compass, Wind, Moon, GraduationCap, Flame, User, Flower2, BookOpen, ExternalLink, Star, Truck, Sparkles, Video, Clock, CalendarCheck } from "lucide-react";
+import { ArrowRight, Play, Download, Menu, X, Check, Compass, Wind, Moon, GraduationCap, User, Flower2, BookOpen, ExternalLink, Star, Truck, Sparkles, Video, Clock, CalendarCheck } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { api } from "@/lib/api";
 import InstagramReels from "@/components/InstagramReels";
@@ -19,6 +19,8 @@ import { SITE_FAQ, faqJsonLd } from "@/seo/seoData.mjs";
 import { preferStill } from "@/lib/brandMedia";
 import FadeImg from "@/components/FadeImg";
 import { siteImage, useCmsPages } from "@/lib/siteData";
+import { currencySign } from "@/lib/money";
+import { useSiteFacts } from "@/lib/siteFacts";
 
 function isStandalone() {
   return typeof window !== "undefined" && (window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true);
@@ -120,7 +122,16 @@ function HeroMedia({ ready, heroImg, heroVideo }) {
 }
 
 function Hero({ onOpenApp, ready, heroImg, heroVideo }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  // Real numbers and the real next class — nothing here is typed in by hand.
+  const facts = useSiteFacts();
+  const stats = [["50+", t("mkt.stat_years")]];
+  if (facts.programs > 0) stats.push([String(facts.programs), t("mkt.stat_programs")]);
+  if (facts.retreats > 0) stats.push([String(facts.retreats), t("mkt.stat_retreats")]);
+  const nextWhen = facts.next ? new Date(facts.next.start_time) : null;
+  const nextLabel = nextWhen && !Number.isNaN(nextWhen.getTime())
+    ? nextWhen.toLocaleString(i18n.language || undefined, { weekday: "short", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" })
+    : "";
   return (
     <section id="top" className="relative overflow-hidden pt-[7.5rem] sm:pt-[9.75rem] lg:pt-32">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 grid lg:grid-cols-2 gap-8 lg:gap-16 items-center lg:min-h-[80vh]">
@@ -141,8 +152,8 @@ function Hero({ onOpenApp, ready, heroImg, heroVideo }) {
             </button>
           </div>
           <div className="mt-8 sm:mt-10 flex items-center gap-6 sm:gap-8">
-            {[["50+", t("mkt.stat_years")], ["3", t("mkt.stat_programs")], ["4", t("mkt.stat_retreats")]].map(([n, l]) => (
-              <div key={l}>
+            {stats.map(([n, l]) => (
+              <div key={l} data-testid={`hero-stat-${l}`}>
                 <div className="serif text-2xl sm:text-3xl leading-none">{n}</div>
                 <div className="eyebrow mt-1 !text-[10px]">{l}</div>
               </div>
@@ -151,11 +162,13 @@ function Hero({ onOpenApp, ready, heroImg, heroVideo }) {
         </div>
         <div className="relative animate-fade-up animate-delay-2 order-1 lg:order-2 max-w-md mx-auto lg:max-w-none w-full">
           <HeroMedia ready={ready} heroImg={heroImg} heroVideo={heroVideo} />
-          <div className="hidden lg:block absolute -left-6 -bottom-6 w-52 rounded-2xl bg-[#1C221F] text-[#FAFAF7] p-5 shadow-2xl">
-            <div className="eyebrow !text-[#B25A45]">{t("mkt.live_now")}</div>
-            <div className="text-sm mt-1 font-semibold">{t("mkt.hero_card_title")}</div>
-            <div className="text-xs text-white/60 mt-1">{t("mkt.hero_card_time")}</div>
-          </div>
+          {facts.next && nextLabel && (
+            <Link to={`/schedule/${facts.next.id}`} data-testid="hero-next-class" className="hidden lg:block absolute -left-6 -bottom-6 w-56 rounded-2xl bg-[#1C221F] text-[#FAFAF7] p-5 shadow-2xl hover:bg-[#262D29] transition">
+              <div className="eyebrow !text-[#B25A45]">{t("mkt.next_live", "Next live class")}</div>
+              <div className="text-sm mt-1 font-semibold" data-testid="hero-next-class-title">{facts.next.title}</div>
+              <div className="text-xs text-white/60 mt-1" data-testid="hero-next-class-time">{nextLabel}</div>
+            </Link>
+          )}
         </div>
       </div>
     </section>
@@ -225,7 +238,7 @@ function Programs() {
                 <div className="p-6">
                   <div className="eyebrow !text-[#B25A45]">{p.level}</div>
                   <div className="serif text-2xl mt-1">{p.title}</div>
-                  <div className="text-xs text-white/60 mt-2">{p.duration_weeks} {t("mkt.weeks")} · €{Math.round(p.price)}</div>
+                  <div className="text-xs text-white/60 mt-2">{p.duration_weeks} {t("mkt.weeks")} · {currencySign(p.currency)}{Math.round(p.price)}</div>
                   <p className="text-sm text-white/70 mt-4 clamp-3 leading-relaxed">{p.description}</p>
                   <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-[#B25A45]">
                     {t("mkt.view_program")} <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
@@ -504,9 +517,9 @@ function DiscoverStrip({ images }) {
   );
 }
 
-const COMING_SOON = [
-  { icon: Flame, title: "Challenges", desc: "30-day practice streaks" },
-];
+// Features announced before they are open. Empty = the section is not shown.
+// (The 30-day challenge is live now: it has its own page and menu entry.)
+const COMING_SOON = [];
 
 function PrivateSessionsBanner({ img, tonyImg, price, durationMin }) {
   const priceLabel = price ? `€${Math.round(price)}` : "€120";
@@ -616,6 +629,7 @@ function PrivateSessionsBanner({ img, tonyImg, price, durationMin }) {
 }
 
 function ComingSoon() {
+  if (!COMING_SOON.length) return null;
   return (
     <section id="coming-soon" className="mx-auto max-w-6xl px-4 sm:px-6 pb-14 sm:pb-20">
       <div className="mb-6">

@@ -16,7 +16,7 @@ import { courseJsonLd } from "@/seo/seoData.mjs";
 // Video Library groups, in Tony's order: the original Yoga Challenge videos first, then the new
 // Core series, then later programs and extras (program.series from the API).
 const SERIES = [
-  { key: "challenge", title: ["lib.challenge", "Yoga Challenge series"], intro: ["lib.challenge_intro", "Tony's original videos, filmed in San Francisco — where the practice began."] },
+  { key: "challenge", title: ["lib.challenge", "Yoga Challenge series"], intro: ["lib.challenge_intro", "Tony's complete guided practices — from the 26-posture foundation to the 84 asanas."] },
   { key: "core", title: ["lib.core", "Core series"], intro: ["lib.core_intro", "Tony's new videos, filmed in 2026 — the practice as he teaches it today."] },
   { key: "pro", title: ["lib.pro", "Pro series"], intro: ["lib.pro_intro", "Programs in three levels."] },
   { key: "extra", title: ["lib.extra", "More programs"], intro: null },

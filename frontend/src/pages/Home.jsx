@@ -11,6 +11,7 @@ import TodayCard from "@/components/TodayCard";
 import Logo from "@/components/Logo";
 import FadeImg from "@/components/FadeImg";
 import { useSiteImages, siteImage } from "@/lib/siteData";
+import { currencySign } from "@/lib/money";
 
 function formatWhen(iso, locale) {
   try {
@@ -152,7 +153,7 @@ export default function HomePage() {
                   <div className="p-4">
                     <div className="eyebrow">{p.level}</div>
                     <div className="serif text-lg mt-1 leading-tight">{p.title}</div>
-                    <div className="text-xs text-[#6B7269] mt-2">{p.duration_weeks} {t("home.weeks")} · €{Math.round(p.price)}</div>
+                    <div className="text-xs text-[#6B7269] mt-2">{p.duration_weeks} {t("home.weeks")} · {currencySign(p.currency)}{Math.round(p.price)}</div>
                   </div>
                 </Link>
               ))}

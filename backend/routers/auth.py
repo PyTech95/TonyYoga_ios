@@ -48,7 +48,19 @@ async def _register_failed_attempt(identifier: str):
 @api.post("/auth/register")
 async def register(payload: UserCreate, response: Response):
     email = payload.email.lower()
-    if await db.users.find_one({"email": email}):
+    existing = await db.users.find_one({"email": email})
+    if existing and existing.get("requires_password_reset") and existing.get("active") is not False:
+        # The visitor claimed the free class with this email before choosing a password
+        # (a placeholder account). Signing up finishes that same account, so the credit stays.
+        fields = {"name": payload.name, "password_hash": hash_password(payload.password)}
+        if not existing.get("referral_code"):
+            fields["referral_code"] = gen_referral_code(payload.name)
+        await db.users.update_one({"id": existing["id"]}, {"$set": fields, "$unset": {"requires_password_reset": ""}})
+        user = await db.users.find_one({"id": existing["id"]}, {"_id": 0, "password_hash": 0})
+        token = create_access_token(user["id"], email, user["role"])
+        response.set_cookie("access_token", token, httponly=True, samesite="lax", max_age=7 * 86400, path="/")
+        return {"user": user, "token": token}
+    if existing:
         raise HTTPException(400, "Email already registered")
     referred_by_user = None
     if payload.referral_code:
@@ -79,6 +91,12 @@ async def register(payload: UserCreate, response: Response):
             "reward_granted": False,
             "created_at": now_utc().isoformat(),
         })
+    # "Your first class is on us. One credit is added the moment you sign up" (once per email).
+    try:
+        from routers.marketing import grant_intro_class
+        await grant_intro_class(user, "signup")
+    except Exception as e:
+        logger.warning(f"free first class credit failed for {email}: {e}")
     token = create_access_token(user["id"], email, user["role"])
     response.set_cookie("access_token", token, httponly=True, samesite="lax", max_age=7 * 86400, path="/")
     # Best-effort welcome email to the new member (no-op if SMTP disabled).
@@ -186,9 +204,26 @@ async def magic_link_consume(payload: MagicLinkConsume, response: Response):
     return {"user": user, "token": token, "link_type": matched["type"]}
 
 
+EMAIL_OFF_MESSAGE = ("We can't send emails at the moment, so no reset link was sent. "
+                     "Please write to us from the Support page and we'll help you sign in.")
+
+
 @api.post("/auth/forgot-password")
-async def forgot_password(payload: ForgotPassword):
+async def forgot_password(payload: ForgotPassword, request: Request):
     user = await db.users.find_one({"email": payload.email.lower()})
+    from routers.setupcheck import email_ready
+    if not await email_ready():
+        # No mailbox is connected, so a link can't arrive. Say so instead of "a link is on its way"
+        # (the same answer for every address, so it tells nothing about who has an account), and
+        # pass real accounts to the team: Admin → Students → the account → Sign-in link.
+        if user and user.get("active") is not False:
+            from core import client_ip
+            from routers.helpdesk import create_help_request
+            await create_help_request(
+                category="login", user=user, source="password_reset", session_id=f"password-reset:{user['id']}", ip=client_ip(request),
+                summary="Asked for a password-reset link, but the site can't send email. "
+                        "Send them a sign-in link from Students → their account → Sign-in link.")
+        raise HTTPException(503, EMAIL_OFF_MESSAGE)
     if not user:
         return {"ok": True}
     token_plain = secrets.token_urlsafe(32)

@@ -59,15 +59,24 @@ export function applySeo({ path, title, description, image, type = "website", no
   }
 }
 
-/** Screen-level SEO. Pass `null` fields to keep route defaults. Skipped inside the native app. */
-export function useSeo(opts) {
+const cleanPath = (p) => (p.length > 1 ? p.replace(/\/+$/, "") : p);
+const SEO_RESET = "ty-seo-reset";
+
+/** Screen-level SEO. Pass `null` fields to keep route defaults. Skipped inside the native app.
+ *  `forPath`: only apply while the address is this page's own (a page that is still on screen
+ *  for a moment after a link was tapped must not put its title on the next page). */
+export function useSeo(opts, forPath = null) {
   const loc = useLocation();
   const key = JSON.stringify(opts || {});
   useEffect(() => {
     if (!opts || isNativeApp()) return;
+    if (forPath && cleanPath(loc.pathname) !== forPath) return;
     applySeo({ path: loc.pathname, ...opts });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [key, loc.pathname]);
+  }, [key, loc.pathname, forPath]);
+  // When this screen goes away, hand the tags back to the route defaults; the next screen's own
+  // tags (if it sets any) are applied right after.
+  useEffect(() => () => { if (!isNativeApp()) window.dispatchEvent(new Event(SEO_RESET)); }, []);
 }
 
 /** Route defaults: static public pages get their entry from PAGES (with Admin → SEO
@@ -98,6 +107,21 @@ export function RouteSeo() {
       applySeo({ path: clean, title: meta.title, description: meta.description, image: meta.image, noindex });
     }
   }, [pathname, config]);
+  // A screen with its own tags was closed: put this route's defaults back (see useSeo).
+  const current = useRef({ pathname, config });
+  current.current = { pathname, config };
+  useEffect(() => {
+    if (isNativeApp()) return undefined;
+    const reset = () => {
+      const path = cleanPath(window.location.pathname);
+      const cfg = current.current.config;
+      const meta = pageMeta(path, cfg);
+      const noindex = NOINDEX_PREFIXES.some((p) => path === p || path.startsWith(`${p}/`));
+      applySeo({ path, title: meta.title, description: meta.description, image: meta.image, noindex: noindex || meta.noindex });
+    };
+    window.addEventListener(SEO_RESET, reset);
+    return () => window.removeEventListener(SEO_RESET, reset);
+  }, []);
   return null;
 }
 
@@ -107,7 +131,7 @@ export function usePageSeo(path, { jsonLd = null, ready = true } = {}) {
   const config = useSeoConfig();
   const meta = pageMeta(path, config);
   const noindex = meta.noindex || NOINDEX_PREFIXES.some((p) => path === p || path.startsWith(`${p}/`));
-  useSeo(ready ? { title: meta.title, description: meta.description, image: meta.image, noindex, jsonLd } : null);
+  useSeo(ready ? { title: meta.title, description: meta.description, image: meta.image, noindex, jsonLd } : null, path);
 }
 
 export { SITE };

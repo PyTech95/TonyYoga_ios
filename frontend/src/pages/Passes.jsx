@@ -10,6 +10,7 @@ import { useAuth } from "@/lib/auth";
 import PageHeader from "@/components/PageHeader";
 import Spinner from "@/components/Spinner";
 import PaymentButtons from "@/components/PaymentButtons";
+import { currencySign } from "@/lib/money";
 
 export default function Passes() {
   const nav = useNavigate();
@@ -71,8 +72,8 @@ export default function Passes() {
                     <div className="eyebrow">{c.credits} credit{c.credits === 1 ? "" : "s"}</div>
                     <div className="serif text-2xl mt-1">{c.title}</div>
                     <div className="mt-2 flex items-baseline gap-1">
-                      <span className="serif text-3xl"><IOSPrice itemType={c.id} itemId={c.id} fallback={<>€{Math.round(c.price)}</>} /></span>
-                      {!isIOSApp() && isPack && <span className="text-xs text-[#B25A45] font-semibold ml-2">save €11</span>}
+                      <span className="serif text-3xl"><IOSPrice itemType={c.id} itemId={c.id} fallback={<>{currencySign(c.currency)}{Math.round(c.price)}</>} /></span>
+                      {!isIOSApp() && isPack && <span className="text-xs text-[#B25A45] font-semibold ml-2">save {currencySign(c.currency)}11</span>}
                     </div>
                     <p className="text-sm text-[#545E56] mt-3 leading-relaxed">{isIOSApp() ? `${c.credits} class credit(s). No automatic renewal.` : c.description}</p>
                     <div className="mt-5">

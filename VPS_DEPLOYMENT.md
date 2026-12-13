@@ -30,7 +30,8 @@ The app seeds initial content on first boot (idempotent). Health: `GET /api/heal
 | `DB_NAME` | Database name |
 | `JWT_SECRET` | Long random string (rotate the current one for production) |
 | `CREDENTIALS_MASTER_KEY` | Fernet key for encrypting saved admin secrets — generate with `python -c "from cryptography.fernet import Fernet;print(Fernet.generate_key().decode())"` and NEVER change it after data is saved |
-| `ADMIN_EMAIL`, `ADMIN_PASSWORD` | Seeded admin login — change before real users |
+| `ADMIN_EMAIL`, `ADMIN_PASSWORD` | The first admin login, created once on the first start. Use a strong password of your own — the old default from the source code is refused. After that the password is only changed in the app (Profile, or Admin → Students → Set password); a restart never puts it back. Locked out? Set `ADMIN_PASSWORD` to a new strong value **and** `ADMIN_PASSWORD_RESET=1`, restart once, then remove `ADMIN_PASSWORD_RESET`. |
+| `ALLOW_DEFAULT_LOGINS` | **Never set on a real server.** `1` only on a developer machine or in automated tests: creates the demo student / demo instructor and keeps the well-known test passwords. Without it, demo accounts are not created, and demo accounts left by earlier versions that still open with the public password are blocked on start. |
 | `CORS_ORIGINS` | Comma-separated list of your real frontend origins, e.g. `https://tonyoga.com,https://www.tonyoga.com`. Add `https://localhost,capacitor://localhost` so the Android and iOS apps can reach the API. Wildcard `*` is rejected by design. |
 | `STRIPE_API_KEY` | Optional; your real Stripe secret key (`sk_live_...`). Leave unset to keep card checkout off. |
 | `FRONTEND_URL` | Your public website, e.g. `https://tonyoga.com`. Used in emails, referral links and — important for the iOS/Android app — as the page buyers return to after paying in the phone's browser. |
