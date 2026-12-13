@@ -7,6 +7,7 @@ import { getAuthDestination } from "@/lib/authRouting";
 import { UsageTracker } from "@/components/UsageTracker";
 import AppShell from "@/components/AppShell";
 import Marketing from "@/pages/Marketing";
+import NotFound from "@/pages/NotFound";
 import Landing from "@/pages/Landing";
 import Login from "@/pages/Login";
 import Register from "@/pages/Register";
@@ -218,7 +219,7 @@ export default function App() {
             <Route path="/checkout/cancel" element={<CheckoutCancel />} />
             {NATIVE && <Route path="/news/:slug" element={<NewsArticle />} />}
             {NATIVE && <Route path="/:slug" element={<CustomPage />} />}
-            <Route path="*" element={<Navigate to="/" replace />} />
+            <Route path="*" element={NATIVE ? <Navigate to="/" replace /> : <NotFound />} />
           </Route>
         </Routes>
         {/* Floating extras must never take the whole app down with them. */}

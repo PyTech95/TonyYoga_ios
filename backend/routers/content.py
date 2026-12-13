@@ -4,7 +4,7 @@ import re
 from datetime import datetime, timedelta, timezone
 from typing import Optional, Dict, Any, List
 from fastapi import Depends, HTTPException, Request
-from core import api, db, now_utc, gen_id, get_current_user, get_optional_user, require_role
+from core import api, db, logger, now_utc, gen_id, get_current_user, get_optional_user, require_role
 from access_terms import program_access, active_membership
 from models import (
     ProgramCreate, ProgramUpdate, VideoCreate, VideoUpdate,
@@ -233,7 +233,7 @@ def _validate_course_pricing(doc):
     price = float(doc.get("price", 0))
     if not math.isfinite(price) or price < 0 or (model in ("subscription", "one_time") and price <= 0):
         raise HTTPException(422, "Set a positive subscription price.")
-    if doc.get("currency", "usd") not in ("usd", "eur", "gbp"):
+    if doc.get("currency", "eur") not in ("usd", "eur", "gbp"):
         raise HTTPException(422, "Currency must be usd, eur, or gbp.")
     if model == "one_time":
         doc["price_model"] = "subscription"
@@ -246,6 +246,11 @@ def _video_minutes(v: dict):
     if s is not None and e:
         return max(1, round((e - s) / 60))
     return None
+
+
+async def hidden_program_ids() -> set:
+    """Courses hidden in Admin → Courses; their lesson videos are hidden with them."""
+    return {p["id"] for p in await db.programs.find({"hidden": True}, {"_id": 0, "id": 1}).to_list(500)}
 
 
 @api.get("/discover")
@@ -271,7 +276,10 @@ async def discover(
                 "url": f'/programs/{p["id"]}',
             })
     if want in ("all", "class"):
+        hidden = await hidden_program_ids()
         for v in await db.videos.find({"visibility": {"$ne": "unlisted"}}, {"_id": 0}).to_list(2000):
+            if v.get("program_id") in hidden:
+                continue   # lessons of a hidden course are hidden with it
             m = _video_minutes(v)
             items.append({
                 "kind": "class", "id": v["id"], "title": v.get("title"),
@@ -502,6 +510,9 @@ async def list_videos(visibility: Optional[str] = None, style: Optional[str] = N
     rows = await db.videos.find(query, {"_id": 0}).to_list(500)
     # Catalog lists must not bypass the per-video course gate.
     if not user or user.get("role") not in ("admin", "instructor"):
+        # Private (unlisted) videos and the lessons of hidden courses are not part of the public library.
+        hidden = await hidden_program_ids()
+        rows = [v for v in rows if v.get("visibility") != "unlisted" and v.get("program_id") not in hidden]
         for v in rows:
             if v.get("visibility") != "free":
                 for key in ("video_url", "source_url", "youtube_id"):
@@ -517,6 +528,8 @@ async def get_video(video_id: str, user: Optional[dict] = Depends(get_optional_u
     lesson = None
     if v.get("program_id"):
         program = await db.programs.find_one({"id": v["program_id"]}, {"_id": 0})
+        if program and program.get("hidden") and not _is_staff(user):
+            raise HTTPException(404, "Video not found")   # the course is hidden: so are its lessons
         lesson = await db.program_lessons.find_one({"program_id": v["program_id"], "video_id": video_id}, {"_id": 0})
     unlocked = await _can_play(user, v, lesson, program)
     if not unlocked:
@@ -1140,6 +1153,26 @@ NEW_CORE_PROGRAMS = [
      "Tony's new Core 40, filmed in 2026: the 40-posture practice as he teaches it today, standing and floor series with breathing.",
      ["40 postures", "New 2026 videos", "Standing & floor series", "Breathing techniques"]),
 ]
+
+
+async def ensure_euro_prices():
+    """One time (Dec 2026, Rajeev: "prices in euro everywhere"): prices stored in dollars or
+    without a currency become euros, same amounts. Later edits in Admin are left alone."""
+    if await db.migrations.find_one({"id": "euro_prices_2026_12"}):
+        return
+    not_eur = {"$or": [{"currency": {"$exists": False}}, {"currency": None}, {"currency": ""}, {"currency": {"$regex": "^usd$", "$options": "i"}}]}
+    changed = {}
+    for name in ("membership_plans", "programs", "products"):
+        res = await db[name].update_many(not_eur, {"$set": {"currency": "eur"}})
+        changed[name] = res.modified_count
+    res = await db.class_templates.update_many({"purchase_options.currency": {"$regex": "^usd$", "$options": "i"}}, {"$set": {"purchase_options.currency": "eur"}})
+    changed["class_templates"] = res.modified_count
+    from routers.settings import SETTINGS_DOC_ID
+    res = await db.app_settings.update_one({"_id": SETTINGS_DOC_ID, "default_currency": {"$regex": "^usd$", "$options": "i"}}, {"$set": {"default_currency": "eur"}})
+    changed["default_currency"] = res.modified_count
+    await db.migrations.insert_one({"id": "euro_prices_2026_12", "at": now_utc().isoformat(), "changed": changed})
+    if any(changed.values()):
+        logger.info("Prices set to euros: %s", changed)
 
 
 async def ensure_video_library():

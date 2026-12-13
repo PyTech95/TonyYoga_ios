@@ -37,7 +37,7 @@ def _slim_program(p: dict) -> dict:
 def _slim_plan(p: dict) -> dict:
     return {
         "id": p.get("id"), "name": p.get("name"), "tier": p.get("tier"),
-        "price": p.get("price"), "currency": p.get("currency", "usd"),
+        "price": p.get("price"), "currency": p.get("currency") or "eur",
         "billing_cycle": p.get("billing_cycle"), "features": p.get("features") or [],
     }
 

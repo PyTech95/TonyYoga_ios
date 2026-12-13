@@ -90,7 +90,7 @@ async def create_order(payload: OrderCreate, user: dict = Depends(get_current_us
     """Create an order draft with shipping address. Caller must follow with /checkout/session for payment."""
     if not payload.items:
         raise HTTPException(400, "No items in cart")
-    total = 0.0; currency = "usd"
+    total = 0.0; currency = "eur"
     enriched_items = []
     for it in payload.items:
         product = await db.products.find_one({"id": it["product_id"]})
@@ -106,7 +106,7 @@ async def create_order(payload: OrderCreate, user: dict = Depends(get_current_us
                 raise HTTPException(400, f"'{product['title']}' is out of stock (only {stock} left)")
         line_total = product["price"] * qty
         total += line_total
-        currency = product.get("currency", "usd")
+        currency = product.get("currency") or "eur"
         enriched_items.append({
             "product_id": product["id"], "title": product["title"],
             "quantity": qty, "unit_price": product["price"],

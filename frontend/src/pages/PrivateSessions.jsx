@@ -20,6 +20,49 @@ const STATUS_LABEL = {
   pending_payment: "Awaiting payment",
 };
 
+/** No time is open to choose: the visitor can still ask Tony for one (lands in Admin → Enquiries). */
+function PrivateTimeRequest({ user, sessions, focus }) {
+  const [email, setEmail] = useState(user?.email || "");
+  const [name, setName] = useState(user?.name || "");
+  const [when, setWhen] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [sent, setSent] = useState(false);
+  useEffect(() => { if (user?.email) { setEmail(user.email); setName(user.name || ""); } }, [user]);
+  const send = async () => {
+    if (busy) return;
+    if (!/^\S+@\S+\.\S+$/.test(email.trim())) { toast.error("Please enter your email so Tony can answer."); return; }
+    if (when.trim().length < 3) { toast.error("Tell Tony which days and times suit you."); return; }
+    setBusy(true);
+    try {
+      await api.post("/enquiries", {
+        name: name.trim() || email.trim().split("@")[0], email: email.trim(), source: "private_session",
+        interest: `Private session request (${sessions} session${sessions > 1 ? "s" : ""})`,
+        message: `Preferred days / times: ${when.trim()}${focus ? `\nFocus: ${focus}` : ""}`,
+      });
+      setSent(true);
+    } catch (err) {
+      toast.error(err?.response?.data?.detail || "Could not send your request. Please try again.");
+    } finally { setBusy(false); }
+  };
+  if (sent) {
+    return <p data-testid="private-request-sent" role="status" className="rounded-2xl bg-[#EEF4EC] border border-[#D5E3D0] px-4 py-3 text-sm text-[#3E5B3E]">Request sent. Tony will write to you with possible times.</p>;
+  }
+  return (
+    <div data-testid="private-time-request" className="rounded-2xl bg-[#F2F2EC] border border-[#E5E6DF] p-4 space-y-3">
+      <p className="text-sm text-[#545E56]">No time is listed at the moment. Tell Tony when you could practise and he will propose a time.</p>
+      {!user && <>
+        <input data-testid="private-request-name" value={name} onChange={(e) => setName(e.target.value)} placeholder="Your name" autoComplete="name"
+          className="w-full rounded-2xl border border-[#E5E6DF] bg-white px-4 py-3 text-[15px] focus:outline-none focus:ring-2 focus:ring-[#B25A45]" />
+        <input type="email" data-testid="private-request-email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Your email" autoComplete="email"
+          className="w-full rounded-2xl border border-[#E5E6DF] bg-white px-4 py-3 text-[15px] focus:outline-none focus:ring-2 focus:ring-[#B25A45]" />
+      </>}
+      <input data-testid="private-request-when" value={when} onChange={(e) => setWhen(e.target.value)} placeholder="e.g. weekday mornings, Málaga time" maxLength={300}
+        className="w-full rounded-2xl border border-[#E5E6DF] bg-white px-4 py-3 text-[15px] focus:outline-none focus:ring-2 focus:ring-[#B25A45]" />
+      <button type="button" onClick={send} disabled={busy} data-testid="private-request-send" className="pill pill-ghost w-full">{busy ? "Sending…" : "Ask Tony for a time"}</button>
+    </div>
+  );
+}
+
 export default function PrivateSessions() {
   const { user } = useAuth();
   const nav = useNavigate();
@@ -32,6 +75,7 @@ export default function PrivateSessions() {
   const [heroImg, setHeroImg] = useState("");
   const [packages, setPackages] = useState([]);
   const [selectedSlots, setSelectedSlots] = useState([]);
+  const [noOpenings, setNoOpenings] = useState(false);
   const [slotRefresh, setSlotRefresh] = useState(0);
   const [busy, setBusy] = useState(false);
   const [hold, setHold] = useState(null);
@@ -146,7 +190,8 @@ export default function PrivateSessions() {
                 className="mt-1.5 w-full rounded-2xl border border-[#E5E6DF] px-4 py-3 text-[15px] focus:outline-none focus:ring-2 focus:ring-[#B25A45]" />
             </label>
 
-            <PrivateSlotPicker selected={selectedSlots} onChange={setSelectedSlots} count={form.sessions} refreshKey={slotRefresh} />
+            <PrivateSlotPicker selected={selectedSlots} onChange={setSelectedSlots} count={form.sessions} refreshKey={slotRefresh} onEmpty={setNoOpenings} />
+            {noOpenings && <PrivateTimeRequest user={user} sessions={form.sessions} focus={form.focus_area} />}
 
             <label className="block">
               <span className="eyebrow">Anything else for Tony? (optional)</span>

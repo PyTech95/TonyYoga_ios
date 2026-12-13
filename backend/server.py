@@ -156,8 +156,9 @@ async def on_startup():
 
     # Video Library: series for every program, Core 26 / Core 40 added hidden (once).
     try:
-        from routers.content import ensure_video_library
+        from routers.content import ensure_video_library, ensure_euro_prices
         await ensure_video_library()
+        await ensure_euro_prices()
     except Exception as e:
         logger.error(f"Video Library setup skipped: {e}")
 

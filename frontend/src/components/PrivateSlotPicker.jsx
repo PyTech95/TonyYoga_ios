@@ -2,7 +2,7 @@ import { useEffect, useState, useCallback } from "react";
 import { RefreshCw, Check } from "lucide-react";
 import { api } from "@/lib/api";
 
-export const PrivateSlotPicker = ({ selected, onChange, count, refreshKey }) => {
+export const PrivateSlotPicker = ({ selected, onChange, count, refreshKey, onEmpty }) => {
   const [slots, setSlots] = useState(null);
   const [error, setError] = useState("");
   const [day, setDay] = useState("");
@@ -10,7 +10,8 @@ export const PrivateSlotPicker = ({ selected, onChange, count, refreshKey }) => 
   const dayKey = (slot) => new Date(slot.start_time).toLocaleDateString("en-CA", { timeZone: zone });
   const load = useCallback(() => {
     setError("");
-    api.get("/private-sessions/availability").then(({ data }) => { setSlots(data); }).catch(() => setError("Could not load Tony’s openings. Please try again."));
+    api.get("/private-sessions/availability").then(({ data }) => { setSlots(data); onEmpty?.(!(data || []).length); }).catch(() => setError("Could not load Tony’s openings. Please try again."));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   useEffect(() => { load(); }, [load, refreshKey]);
   const days = [...new Set((slots || []).map(dayKey))];

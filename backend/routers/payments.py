@@ -46,7 +46,7 @@ async def _create_onetime_session(*, amount, currency, success_url, cancel_url, 
             customer_email=customer_email,
             line_items=[{
                 "price_data": {
-                    "currency": (currency or "usd").lower(),
+                    "currency": (currency or "eur").lower(),
                     "unit_amount": _to_minor_units(amount, currency),
                     "product_data": {"name": product_name or "TonYoga"},
                 },
@@ -105,7 +105,7 @@ async def _create_subscription_session(*, user: dict, plan: dict, origin_url: st
     await _require_stripe_key()
     cycle = plan.get("billing_cycle", "monthly")
     recurring = _BILLING_CYCLE_TO_STRIPE.get(cycle, _BILLING_CYCLE_TO_STRIPE["monthly"])
-    currency = (plan.get("currency") or "usd").lower()
+    currency = (plan.get("currency") or "eur").lower()
     unit_amount = int(round(float(plan["price"]) * 100))  # Stripe wants integer cents
     trial_days = int(plan.get("trial_days") or 0)
 
@@ -203,7 +203,7 @@ async def _resolve_price(item_type: str, item_id: str, quantity: int, user_id: s
             raise HTTPException(422, "A course subscription requires one item and a positive price.")
         grant = await make_grant("program", item_id, program["title"], program.get("access_term"), user_id)
         grant["return_path"] = f"/programs/{item_id}"
-        return program["price"], program.get("currency", "usd"), {"program_title": program["title"], "product_name": f"{program['title']} — fixed-term subscription", "_access_snapshot": {"version": 1, "grants": [grant]}}
+        return program["price"], program.get("currency") or "eur", {"program_title": program["title"], "product_name": f"{program['title']} — fixed-term subscription", "_access_snapshot": {"version": 1, "grants": [grant]}}
     if item_type in ("class_one_time", "class_subscription"):
         if quantity != 1:
             raise HTTPException(422, "Choose one class purchase at a time.")
@@ -239,7 +239,7 @@ async def _resolve_price(item_type: str, item_id: str, quantity: int, user_id: s
         order = await db.orders.find_one({"id": item_id})
         if not order: raise HTTPException(404, "Order not found")
         titles = ", ".join(i["title"] for i in order.get("items", []))[:400]
-        return order["total"], order.get("currency", "usd"), {"order_id": item_id, "item_titles": titles}
+        return order["total"], order.get("currency") or "eur", {"order_id": item_id, "item_titles": titles}
     if item_type == "workshop_deposit":
         reg = await db.workshop_registrations.find_one({"id": item_id})
         if not reg: raise HTTPException(404, "Reservation not found")

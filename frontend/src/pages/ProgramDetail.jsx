@@ -19,6 +19,7 @@ import SafeYouTube from "@/components/SafeYouTube";
 import { AccessTermSummary } from "@/components/AccessTerm";
 import { useSeo, SITE_URL } from "@/lib/seo";
 import { courseJsonLd } from "@/seo/seoData.mjs";
+import { currencySign } from "@/lib/money";
 
 export default function ProgramDetail() {
   const { id } = useParams();
@@ -301,7 +302,7 @@ function BundleUpsell({ p }) {
   const products = (p.related_products || []).filter((x) => x && (x.type ? x.type === "physical" : true));
   if (products.length < 2) return null;
   const pct = p.bundle_discount_pct || 15;
-  const cur = (products[0]?.currency || "eur").toLowerCase() === "usd" ? "$" : "€";
+  const cur = currencySign(products[0]?.currency);
   const full = products.reduce((n, x) => n + (Number(x.price) || 0), 0);
   const savings = Math.round((full * pct) / 100 * 100) / 100;
   const bundlePrice = Math.round((full - savings) * 100) / 100;
@@ -424,7 +425,7 @@ function EnrollCard({ p, user }) {
   const model = p.price_model || "subscription";
   const access = viewer.access;
   const hasAccess = viewer.is_staff || viewer.owns_program || (model === "membership" && viewer.has_active_membership);
-  const cur = (p.currency || "eur").toLowerCase() === "usd" ? "$" : "€";
+  const cur = currencySign(p.currency);
 
   // Already has access — enrolled / member / staff
   if (hasAccess) {

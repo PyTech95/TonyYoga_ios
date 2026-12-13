@@ -21,6 +21,7 @@ export const ADMIN_PANES = {
   retreats: lazy(() => import("./RetreatsPane")),
   students: lazy(() => import("./members/MembersPane")),
   help: lazy(() => import("./HelpRequestsPane")),
+  enquiries: lazy(() => import("./EnquiriesPane")),
   classmgr: lazy(() => import("./classes/ClassManager")),
   learning: lazy(() => import("./lms/LearningPane")),
   hotels: lazy(() => import("./HotelsPane")),
