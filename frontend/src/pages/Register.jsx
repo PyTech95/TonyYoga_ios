@@ -1,6 +1,6 @@
 import { isIOSApp } from "@/lib/iosPlatform";
 import { useState, useEffect } from "react";
-import { Link, useNavigate, useSearchParams } from "react-router-dom";
+import { Link, useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { toast } from "sonner";
 import { useTranslation } from "react-i18next";
 import { useAuth } from "@/lib/auth";
@@ -15,8 +15,11 @@ export default function Register() {
   const [params] = useSearchParams();
   const refCode = params.get("ref") || "";
   const next = safeNext(params.get("next"));
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
+  // Arriving from the free-class offer (the page passes the details along) or from its email link.
+  const { state: from } = useLocation();
+  const welcome = !!from?.welcome || params.get("welcome") === "1";
+  const [name, setName] = useState(from?.name || "");
+  const [email, setEmail] = useState(from?.email || params.get("email") || "");
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
   const [accepted, setAccepted] = useState(false);
@@ -53,6 +56,11 @@ export default function Register() {
     <div data-testid="register-page">
       <AuthHero eyebrow={refCode ? t("register.eyebrow_invited") : t("register.eyebrow")} title={t("register.title")} testId="register-header" />
       <form onSubmit={submit} className="mx-auto max-w-md px-6 mt-6 space-y-4" style={{ paddingBottom: "calc(var(--sab) + 2.5rem)" }}>
+        {welcome && (
+          <p data-testid="register-free-class-note" className="rounded-2xl bg-[#FBF1EE] border border-[#F0D9D2] px-4 py-3 text-[13px] text-[#7A3D2E] leading-relaxed">
+            {t("register.free_class_note", "Your free class is waiting. Choose a password to finish your account, then book any live class.")}
+          </p>
+        )}
         <label className="block">
           <span className="eyebrow">{t("register.name")}</span>
           <input

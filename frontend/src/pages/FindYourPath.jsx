@@ -108,7 +108,7 @@ export default function FindYourPath() {
         answers,
         origin_url: publicOrigin(),
       });
-      setEmailSent(true);
+      setEmailSent(data.emailed ? "emailed" : "saved");
       toast.success(data.emailed ? "Sent — check your inbox for your plan." : "Saved — we'll be in touch with your plan.");
     } catch (err) {
       toast.error(err?.response?.data?.detail || "Couldn't send — please try again.");
@@ -332,9 +332,9 @@ export default function FindYourPath() {
                   <div className="flex items-start gap-3" data-testid="quiz-email-sent">
                     <Check className="h-5 w-5 text-[#839682] mt-0.5 shrink-0" />
                     <div>
-                      <div className="serif text-lg">Your plan is on its way.</div>
+                      <div className="serif text-lg">{emailSent === "emailed" ? "Your plan is on its way." : "Your plan is saved."}</div>
                       <p className="text-sm text-[#6B7269] mt-1">Create your free account to save it and start practising.</p>
-                      <button onClick={() => nav(`/register?email=${encodeURIComponent(email)}`)} data-testid="quiz-signup-cta" className="pill pill-primary mt-3">
+                      <button onClick={() => nav("/register", { state: { email } })} data-testid="quiz-signup-cta" className="pill pill-primary mt-3">
                         Create free account <ArrowRight className="h-4 w-4" />
                       </button>
                     </div>

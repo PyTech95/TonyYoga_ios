@@ -56,7 +56,7 @@ export const SITE_FAQ = [
   },
   {
     q: "What's the difference between the Yoga Challenge and Core series?",
-    a: "The Yoga Challenge series are Tony's original videos, filmed in San Francisco: Yoga Challenge 1 (26 postures), 2 (40 postures) and 3 (84 asanas). The Core series are the same practice filmed again in 2026, as Tony teaches it today: Core 26 and Core 40.",
+    a: "The Yoga Challenge series is Tony's complete practice in four videos: Yoga Challenge 1 (26 postures), 2 (40 postures), 3 (a longer class of almost two hours) and 4 (the 84 asanas). The Core series is the same practice filmed again in 2026, as Tony teaches it today: Core 26 and Core 40.",
   },
   {
     q: "Can I cancel my membership at any time?",
@@ -84,10 +84,10 @@ export const PAGES = {
   },
   "/programs": {
     title: "Video Library — Yoga Challenge & Core Series | TonYoga™",
-    description: "Tony Sanchez's on-demand hatha yoga videos: the original Yoga Challenge series and the new Core series (Core 26, Core 40). Follow along at home, anywhere.",
+    description: "Tony Sanchez's on-demand hatha yoga videos: the Yoga Challenge series (1 to 4) and the new Core series (Core 26, Core 40). Follow along at home, anywhere.",
     h1: "Video Library — the Yoga Challenge and Core series",
     intro: [
-      "The Yoga Challenge series are Tony's original videos, filmed in San Francisco: 26, 40 and 84 postures. The Core series are his new 2026 videos: Core 26 and Core 40.",
+      "The Yoga Challenge series is Tony's complete practice in four videos: 26 postures, 40 postures, a longer class of almost two hours and the 84 asanas. The Core series are his new 2026 videos: Core 26 and Core 40.",
       "Every program is taught by Tony Sanchez in detailed video lessons you can watch on the website or in the TonYoga app for iPhone and Android.",
     ],
     priority: 0.9,

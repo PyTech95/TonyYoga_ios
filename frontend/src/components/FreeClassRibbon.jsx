@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { toast } from "sonner";
 import { X, Gift, ArrowRight } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { useNavigate } from "react-router-dom";
 import { api } from "@/lib/api";
 
 const RIBBON_VARIANTS = ["free", "try", "meet"];
@@ -21,6 +22,7 @@ function pickVariant() {
 /** Sticky ribbon at the top of the marketing site offering a free class. */
 export default function FreeClassRibbon() {
   const { t } = useTranslation();
+  const nav = useNavigate();
   const [dismissed, setDismissed] = useState(false);
   const [expanded, setExpanded] = useState(false);
   const [email, setEmail] = useState("");
@@ -54,7 +56,14 @@ export default function FreeClassRibbon() {
       try { localStorage.setItem("ty_free_class_claimed", "1"); } catch {}
       setClaimed(true);
       setExpanded(false);
-      toast.success(data.already_granted ? t("fc.toast_claimed") : t("fc.toast_added"));
+      if (data.needs_account) {
+        // The credit is on a new account without a password yet: finish it now on the sign-up
+        // page (name and email carried over), instead of waiting for an email.
+        toast.success(t("fc.toast_finish", "Free class added. Choose a password to finish your account."));
+        nav("/register", { state: { email: email.trim(), name: name.trim(), welcome: true } });
+      } else {
+        toast.success(data.already_granted ? t("fc.toast_claimed") : t("fc.toast_added"));
+      }
     } catch (e) {
       toast.error(e?.response?.data?.detail || t("fc.toast_fail"));
     } finally { setBusy(false); }

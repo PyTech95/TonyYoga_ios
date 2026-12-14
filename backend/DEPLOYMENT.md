@@ -29,7 +29,7 @@ Keep secrets in environment variables or a non-committed `backend/.env`:
 | `DB_NAME` | Existing database name; do not rename |
 | `JWT_SECRET` | Existing JWT signing secret |
 | `CREDENTIALS_MASTER_KEY` | Existing Fernet key for encrypted Admin secrets; preserve it |
-| `ADMIN_EMAIL`, `ADMIN_PASSWORD` | Existing idempotent seed credentials |
+| `ADMIN_EMAIL`, `ADMIN_PASSWORD` | First admin login (created once; never reset on restart unless `ADMIN_PASSWORD_RESET=1`; the public default password is refused). Do not set `ALLOW_DEFAULT_LOGINS` on a real server. |
 | `CORS_ORIGINS` | Comma-separated allowed frontend origins |
 | `OPENAI_API_KEY` | Optional direct OpenAI project API key |
 | `GEMINI_API_KEY` | Optional Google Gemini API key (Google AI Studio) |

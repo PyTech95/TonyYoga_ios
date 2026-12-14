@@ -148,6 +148,33 @@ async def subscribe_newsletter(payload: NewsletterIn):
     return NewsletterOut(ok=True)
 
 
+async def grant_intro_class(user: dict, source: str):
+    """The free first class: one class credit per email address, ever.
+
+    Returns the new pass, or None when this email already had its free class. The email is
+    claimed with one atomic write, so two requests at the same moment cannot both get a credit."""
+    email = str(user["email"]).lower().strip()
+    claim = await db.free_class_grants.update_one(
+        {"email": email},
+        {"$setOnInsert": {"id": gen_id(), "email": email, "user_id": user["id"], "source": source, "created_at": now_utc().isoformat()}},
+        upsert=True)
+    if claim.upserted_id is None:
+        return None
+    pack = {
+        "id": gen_id(),
+        "user_id": user["id"],
+        "type": "free_intro",
+        "remaining": 1,
+        "credits_initial": 1,
+        "active": True,
+        "source": source,
+        "created_at": now_utc().isoformat(),
+    }
+    await db.class_passes.insert_one(dict(pack))
+    await db.free_class_grants.update_one({"email": email}, {"$set": {"pass_id": pack["id"]}})
+    return pack
+
+
 @api.post("/marketing/free-class-signup")
 async def free_class_signup(payload: FreeClassSignup):
     """Capture an email on the marketing site → grant one drop-in class pass.
@@ -156,52 +183,39 @@ async def free_class_signup(payload: FreeClassSignup):
     granting a second one.
     """
     email = str(payload.email).lower().strip()
-    # Simple abuse guard: check if we've granted a free pass to this email already
-    existing_grant = await db.free_class_grants.find_one({"email": email})
-    if existing_grant:
+    user = await db.users.find_one({"email": email})
+    if await db.free_class_grants.find_one({"email": email}):
         return {
             "ok": True,
             "already_granted": True,
+            # The account still has no password (claimed here, never finished): the page sends them to finish it.
+            "needs_account": bool(user and user.get("requires_password_reset")),
             "message": "You've already claimed your free class. Sign in and book it!",
         }
 
     # Find or create a user account. If the email exists, just credit their pass.
-    user = await db.users.find_one({"email": email})
+    created = False
     if not user:
-        # Create a lightweight placeholder user; they'll set a password via
-        # magic-link when they claim the pass in the app.
-        placeholder_password_hash = "$2b$12$" + secrets.token_urlsafe(24)[:53]  # unusable — forces reset
+        # A placeholder without a usable password: the visitor finishes it on the sign-up page
+        # (same email → /auth/register completes this account and keeps the credit).
+        placeholder_password_hash = "$2b$12$" + secrets.token_urlsafe(24)[:53]  # unusable
         user = {
             "id": gen_id(),
             "email": email,
             "name": (payload.name or email.split("@")[0]).strip(),
             "password_hash": placeholder_password_hash,
             "role": "student",
+            "timezone": "UTC", "level": "beginner", "goals": [], "active": True,
             "created_at": now_utc().isoformat(),
             "source": payload.source or "marketing_ribbon",
             "requires_password_reset": True,
         }
-        await db.users.insert_one(user)
+        await db.users.insert_one(dict(user))
+        created = True
 
-    # Grant a single-credit class pass
-    pack = {
-        "id": gen_id(),
-        "user_id": user["id"],
-        "type": "free_intro",
-        "remaining": 1,
-        "credits_initial": 1,
-        "active": True,
-        "source": payload.source or "marketing_ribbon",
-        "created_at": now_utc().isoformat(),
-    }
-    await db.class_passes.insert_one(pack)
-    await db.free_class_grants.insert_one({
-        "id": gen_id(),
-        "email": email,
-        "user_id": user["id"],
-        "pass_id": pack["id"],
-        "created_at": now_utc().isoformat(),
-    })
+    if not await grant_intro_class(user, payload.source or "marketing_ribbon"):
+        return {"ok": True, "already_granted": True, "needs_account": bool(user.get("requires_password_reset")),
+                "message": "You've already claimed your free class. Sign in and book it!"}
 
     # Send welcome email with magic-link (best-effort)
     try:
@@ -232,5 +246,6 @@ async def free_class_signup(payload: FreeClassSignup):
         "ok": True,
         "already_granted": False,
         "email": email,
-        "message": "One class credit added. Sign in to book.",
+        "needs_account": bool(created or user.get("requires_password_reset")),
+        "message": "One class credit added. " + ("Choose a password to finish your account." if created else "Sign in to book."),
     }

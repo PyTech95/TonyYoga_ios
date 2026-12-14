@@ -70,7 +70,7 @@ ENV_FALLBACK = {
 
 DEFAULT_SETTINGS: Dict[str, Any] = {
     # ---- Payments ----
-    "default_currency": "usd",            # usd | eur | gbp
+    "default_currency": "eur",            # eur | usd | gbp (TonYoga charges in euros)
     "tax_rate_percent": 0.0,
     "min_order_amount": 0.0,
     "stripe_enabled": False,

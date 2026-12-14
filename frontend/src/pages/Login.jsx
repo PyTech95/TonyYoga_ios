@@ -38,7 +38,10 @@ export default function Login() {
     try {
       await api.post("/auth/forgot-password", { email: email.trim() });
       toast.success("If that email exists, a reset link is on its way.");
-    } catch { toast.error("Could not start password reset."); }
+    } catch (err) {
+      // 503 = the site can't send email right now: show the server's explanation (and what to do instead).
+      toast.error(err?.response?.status === 503 && err.response.data?.detail ? err.response.data.detail : "Could not start password reset.", { duration: 9000 });
+    }
   };
 
   const magicLink = async () => {
@@ -52,7 +55,7 @@ export default function Login() {
       } else {
         toast.success("Check your inbox for a sign-in link.");
       }
-    } catch { toast.error("Could not send magic link."); }
+    } catch (err) { toast.error(err?.response?.status === 503 && err.response.data?.detail ? err.response.data.detail : "Could not send magic link.", { duration: 9000 }); }
   };
 
   if (!ready) return <p data-testid="login-session-loading" className="p-6 text-sm">Checking session…</p>;

@@ -11,6 +11,7 @@ import Spinner from "@/components/Spinner";
 import PageBlocks, { pageFaqs } from "@/components/PageBlocks";
 import { plainText } from "@/components/RichText";
 import { contentImageUrl } from "@/components/ContentImageInput";
+import NotFound from "@/pages/NotFound";
 
 const absUrl = (u) => {
   const v = contentImageUrl(u) || "";
@@ -49,20 +50,22 @@ export function pageSeo(page) {
 export default function CustomPage() {
   const { slug } = useParams();
   const native = isNativeApp();
-  const [page, setPage] = useState(undefined); // undefined = loading, null = not found
+  const [page, setPage] = useState(undefined); // undefined = loading, null = no such page, false = could not load
 
   useEffect(() => {
     let alive = true;
     setPage(undefined);
     api.get(`/pages/${encodeURIComponent(slug)}`)
       .then(({ data }) => { if (alive) setPage(data); })
-      .catch(() => { if (alive) setPage(null); });
+      .catch((err) => { if (alive) setPage(err?.response?.status === 404 ? null : false); });
     return () => { alive = false; };
   }, [slug]);
 
   useSeo(page ? pageSeo(page) : null);
 
-  if (page === null) return <Navigate to="/" replace />;
+  // No such page: say so on the website (the app goes back to its start screen).
+  if (page === null) return native ? <Navigate to="/" replace /> : <NotFound />;
+  if (page === false) return <Navigate to="/" replace />;
 
   const cover = page && contentImageUrl(page.cover_image);
 

@@ -323,7 +323,7 @@ async def list_instance_bookings(instance_id: str, request: Request):
 async def list_instances(
     location_type: Optional[str] = None, style: Optional[str] = None, level: Optional[str] = None,
     instructor_id: Optional[str] = None, upcoming: bool = True,
-    include_cancelled: bool = False,
+    include_cancelled: bool = False, limit: int = 500,
     user: Optional[dict] = Depends(get_optional_user),
 ):
     query: Dict[str, Any] = {}
@@ -335,7 +335,8 @@ async def list_instances(
         query["start_time"] = {"$gte": now_utc().isoformat()}
     if not include_cancelled:
         query["status"] = {"$ne": "cancelled"}
-    rows = await db.class_instances.find(query, {"_id": 0}).sort("start_time", 1).to_list(500)
+    limit = max(1, min(int(limit or 500), 500))
+    rows = await db.class_instances.find(query, {"_id": 0}).sort("start_time", 1).limit(limit).to_list(limit)
     instructor_ids = list({r["instructor_id"] for r in rows})
     instructors = {u["id"]: u for u in await db.users.find({"id": {"$in": instructor_ids}}, PUBLIC_INSTRUCTOR).to_list(500)}
     for r in rows:
@@ -366,8 +367,9 @@ async def get_instance(instance_id: str, user: Optional[dict] = Depends(get_opti
     staff = bool(user and user.get("role") in ("admin", "instructor"))
     access = await class_access(user["id"], inst) if user else None
     booking = await db.bookings.find_one({"user_id": user["id"], "class_instance_id": instance_id, "status": "confirmed"}, {"_id": 0}) if user else None
-    passes = await db.class_passes.find_one({"user_id": user["id"], "active": True, "remaining": {"$gt": 0}}, {"_id": 0, "remaining": 1}) if user else None
-    inst["viewer"] = {"access": access, "can_book": bool(access or passes or pricing["mode"] == "free")}
+    passes = await db.class_passes.find({"user_id": user["id"], "active": True, "remaining": {"$gt": 0}}, {"_id": 0, "remaining": 1}).to_list(200) if user else []
+    credits = sum(int(p.get("remaining") or 0) for p in passes)
+    inst["viewer"] = {"access": access, "can_book": bool(access or credits or pricing["mode"] == "free"), "credits": credits}
     join_access = await class_access(user["id"], inst, for_join=True) if user else None
     # "admin": Tony put the student in the class himself (Class manager → Add), so they may join.
     legacy_or_pass = booking and booking.get("access_source") in (None, "pass", "free", "admin")

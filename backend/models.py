@@ -88,7 +88,7 @@ class ProgramCreate(BaseModel):
     duration_weeks: int = 4
     price_model: str = "membership"
     price: float = 0.0
-    currency: str = "usd"
+    currency: str = "eur"
     cover_image: Optional[str] = None
     trailer_url: Optional[str] = None
     demo_video_url: Optional[str] = None
@@ -255,7 +255,7 @@ class ProductCreate(BaseModel):
     type: str = "physical"
     category: str
     price: float
-    currency: str = "usd"
+    currency: str = "eur"
     stock_qty: int = 0
     images: List[str] = []
     variants: Optional[List[Dict[str, Any]]] = None
@@ -344,7 +344,7 @@ class MembershipPlanCreate(BaseModel):
     name: str
     description: str
     price: float
-    currency: str = "usd"
+    currency: str = "eur"
     billing_cycle: str
     tier: str
     trial_days: int = 0

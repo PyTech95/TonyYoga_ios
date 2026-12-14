@@ -162,6 +162,11 @@ export default function ClassDetail() {
           </div>
         ) : (c.status === "cancelled" || start <= new Date()) ? <p data-testid="class-booking-closed" className="text-sm text-[#6B7269]">Booking is closed for this class.</p> : <>
           {!booking && <ClassPurchaseOptions instance={c} user={user} />}
+          {user && !booking && !c.viewer?.access && c.viewer?.credits > 0 && c.purchase_options?.mode !== "free" && (
+            <p data-testid="class-credit-note" className="rounded-2xl bg-[#F2F2EC] border border-[#E5E6DF] px-4 py-3 text-sm text-[#545E56]">
+              You have {c.viewer.credits} class credit{c.viewer.credits === 1 ? "" : "s"}. Booking this class uses 1 — nothing to pay.
+            </p>
+          )}
           {c.viewer?.access?.ends_at && <p data-testid="class-access-expiry" className="text-xs text-[#5C7355]">{c.viewer.access.source === "one_time" ? "Class ticket" : "Subscription"} · valid until {new Date(c.viewer.access.ends_at).toLocaleString()}</p>}
           <button
             onClick={book}

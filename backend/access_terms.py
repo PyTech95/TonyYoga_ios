@@ -26,7 +26,7 @@ class ClassPricing(BaseModel):
     mode: Literal["one_time", "subscription", "both", "free"] = "both"
     one_time_price: float = Field(default=22, gt=0, le=100000, allow_inf_nan=False)
     subscription_price: float = Field(default=79, gt=0, le=100000, allow_inf_nan=False)
-    currency: Literal["usd", "eur", "gbp"] = "usd"
+    currency: Literal["usd", "eur", "gbp"] = "eur"
     term: AccessTerm = Field(default_factory=AccessTerm)
 
 
