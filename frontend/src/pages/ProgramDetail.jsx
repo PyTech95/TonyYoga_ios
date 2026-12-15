@@ -290,7 +290,7 @@ function MainCourseVideo({ video, locked }) {
   return (
     <div data-testid="main-course-video" className="space-y-2">
       <div className="eyebrow !text-[#B25A45]">Full course video</div>
-      <SafeYouTube videoId={yid} title="Full course video" badge="Full course · unlocked" testId="main-course-player"
+      <SafeYouTube videoId={yid} start={video?.start_seconds || 0} title="Full course video" badge="Full course · unlocked" testId="main-course-player"
         poster={`https://img.youtube.com/vi/${yid}/maxresdefault.jpg`} className="shadow-xl ring-1 ring-[#B25A45]/20" />
     </div>
   );

@@ -1,7 +1,7 @@
 """Pydantic request/response models for TonYoga API."""
 from typing import List, Optional, Dict, Any
 from datetime import datetime
-from pydantic import BaseModel, EmailStr
+from pydantic import BaseModel, EmailStr, Field
 from access_terms import AccessTerm, ClassPricing
 
 
@@ -93,6 +93,8 @@ class ProgramCreate(BaseModel):
     trailer_url: Optional[str] = None
     demo_video_url: Optional[str] = None
     main_video_url: Optional[str] = None
+    # Where the full course video begins for viewers (seconds) — skips noise or a slate at the start.
+    main_video_start_seconds: Optional[int] = Field(default=None, ge=0, le=6 * 3600)
     focus_areas: Optional[List[str]] = None
     intensity: Optional[str] = None
     language: Optional[str] = None
@@ -121,6 +123,8 @@ class ProgramUpdate(BaseModel):
     trailer_url: Optional[str] = None
     demo_video_url: Optional[str] = None
     main_video_url: Optional[str] = None
+    # Where the full course video begins for viewers (seconds) — skips noise or a slate at the start.
+    main_video_start_seconds: Optional[int] = Field(default=None, ge=0, le=6 * 3600)
     focus_areas: Optional[List[str]] = None
     intensity: Optional[str] = None
     language: Optional[str] = None

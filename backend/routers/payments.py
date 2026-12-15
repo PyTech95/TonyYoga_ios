@@ -1031,10 +1031,10 @@ async def training_course_ids(training: dict) -> list:
         return []
     rows = await db.programs.find({"title": {"$regex": rf"^\s*core\s*{m.group(1)}\b", "$options": "i"}, "hidden": {"$ne": True}},
                                   {"_id": 0, "id": 1}).to_list(5)
-    if not rows:   # the original videos were renamed "Yoga Challenge" (Dec 2026)
-        # 84 asanas = Yoga Challenge 4 since Dec 2026
-        legacy = {"26": "Yoga Challenge 1", "40": "Yoga Challenge 2", "84": "Yoga Challenge 4"}.get(m.group(1))
-        rows = await db.programs.find({"title": legacy}, {"_id": 0, "id": 1}).to_list(5) if legacy else []
+    if not rows:   # no Core course with that number: the original video of the same practice
+        # Tony, 15 Dec 2026: the originals are Yoga Challenge 1 (26), 2 (40) and 3 (84); there is no 4.
+        legacy = {"26": "Yoga Challenge 1", "40": "Yoga Challenge 2", "84": "Yoga Challenge 3"}.get(m.group(1))
+        rows = await db.programs.find({"title": legacy, "hidden": {"$ne": True}}, {"_id": 0, "id": 1}).to_list(5) if legacy else []
     return [r["id"] for r in rows]
 
 

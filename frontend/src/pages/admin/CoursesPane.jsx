@@ -4,7 +4,7 @@ import { Users, Calendar, TrendingUp, Send, Check, X, CreditCard, Mail, Bell, Sa
 import { api, API_BASE } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import Spinner from "@/components/Spinner";
-import { parseYouTubeId, isYouTube, secToMMSS, mmssToSec, youTubeThumb } from "@/lib/youtube";
+import { parseYouTubeId, parseYouTubeStart, isYouTube, secToMMSS, mmssToSec, youTubeThumb } from "@/lib/youtube";
 import { Field, inputCls } from "./shared";
 import { AccessTermFields, defaultTerm, termError } from "@/components/AccessTerm";
 import { ContentImageInput } from "@/components/ContentImageInput";
@@ -327,6 +327,7 @@ function CoursesPane() {
       cover_image: p.cover_image || "", benefits: (p.benefits || []).join("\n"),
       demo_video_url: p.demo_video_url || "",
       main_video_url: p.main_video_url || "",
+      main_video_start: p.main_video_start_seconds ? secToMMSS(p.main_video_start_seconds) : "",
       focus_areas: p.focus_areas || [],
       intensity: p.intensity || "moderate",
       language: p.language || "both",
@@ -337,7 +338,7 @@ function CoursesPane() {
   };
   const openNew = () => {
     setEditing({ __new: true });
-    setForm({ title: "", description: "", level: "beginner", style: "Hatha", duration_weeks: 4, price: 0, currency: "eur", price_model: "subscription", access_term: defaultTerm, cover_image: "", benefits: "", demo_video_url: "", main_video_url: "", focus_areas: [], intensity: "moderate", language: "both", related_product_ids: [], drip_enabled: false, drip_interval_days: 7, series: "core", series_order: "", hidden: true });
+    setForm({ title: "", description: "", level: "beginner", style: "Hatha", duration_weeks: 4, price: 0, currency: "eur", price_model: "subscription", access_term: defaultTerm, cover_image: "", benefits: "", demo_video_url: "", main_video_url: "", main_video_start: "", focus_areas: [], intensity: "moderate", language: "both", related_product_ids: [], drip_enabled: false, drip_interval_days: 7, series: "core", series_order: "", hidden: true });
   };
 
   const set = (k, v) => setForm((f) => ({ ...f, [k]: v }));
@@ -358,6 +359,7 @@ function CoursesPane() {
       benefits: form.benefits.split("\n").map((b) => b.trim()).filter(Boolean),
       demo_video_url: form.demo_video_url || "",
       main_video_url: form.main_video_url || "",
+      main_video_start_seconds: mmssToSec(form.main_video_start) || 0,
       focus_areas: form.focus_areas || [],
       intensity: form.intensity || null,
       language: form.language || null,
@@ -430,8 +432,20 @@ function CoursesPane() {
           {form.price_model === "subscription" && <AccessTermFields value={form.access_term} onChange={(term) => set("access_term", term)} prefix="course" />}
           <ContentImageInput absolute label="Course cover photo (upload or paste a link)" tid="course-cover" value={form.cover_image} onChange={(v) => set("cover_image", v)} hint="Shown on the course card, the course page and in the app." />
           <Field label="Full course video (YouTube)" hint="The complete guided course, at the top of the course page — LOCKED for logged-in visitors without access and HIDDEN entirely for logged-out visitors. Only subscribed / enrolled students (and staff) can play it. On YouTube set the video to Unlisted (not Private) and allow embedding; it plays inside the site and never links out to YouTube.">
-            <input data-testid="course-main-video" className={inputCls2} value={form.main_video_url} onChange={(e) => set("main_video_url", e.target.value)} placeholder="https://www.youtube.com/watch?v=…" />
+            <input data-testid="course-main-video" className={inputCls2} value={form.main_video_url}
+              onChange={(e) => {
+                const v = e.target.value;
+                // A link copied at a moment ("…&t=68") fills the start time below.
+                const t = parseYouTubeStart(v);
+                setForm((f) => ({ ...f, main_video_url: v, ...(t && !f.main_video_start ? { main_video_start: secToMMSS(t) } : {}) }));
+              }}
+              placeholder="https://www.youtube.com/watch?v=…" />
             {form.main_video_url && !parseYouTubeId(form.main_video_url) && <div className="text-xs text-[#B25A45] mt-1">Not a recognized YouTube link.</div>}
+          </Field>
+          <Field label="Video starts at (min:sec)" hint="Skips noise, a countdown or a slate at the beginning: viewers start here and cannot go back before it. Example 1:08. Leave empty to play from the very start.">
+            <input data-testid="course-main-video-start" className={inputCls2} value={form.main_video_start} inputMode="numeric"
+              onChange={(e) => set("main_video_start", e.target.value.replace(/[^0-9:]/g, ""))} placeholder="0:00" />
+            {!!mmssToSec(form.main_video_start) && <div className="text-xs text-[#6B7269] mt-1" data-testid="course-main-video-start-note">Starts {mmssToSec(form.main_video_start)} seconds in.</div>}
           </Field>
 
           <Field label="Focus areas" hint="Used by the Discover filters. Tap to toggle.">

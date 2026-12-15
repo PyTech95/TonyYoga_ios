@@ -196,7 +196,7 @@ async def list_programs(level: Optional[str] = None, style: Optional[str] = None
     if level: query["level"] = level
     if style: query["style"] = style
     # Never leak the gated full-course video URL on the public list.
-    rows = sort_programs(await db.programs.find(query, {"_id": 0, "main_video_url": 0}).to_list(500))
+    rows = sort_programs(await db.programs.find(query, {"_id": 0, "main_video_url": 0, "main_video_start_seconds": 0}).to_list(500))
     return [p for p in rows if p["series"] == series] if series else rows
 
 
@@ -447,7 +447,7 @@ async def get_program(program_id: str, user: Optional[dict] = Depends(get_option
     def _demo_yt(u):
         if not u:
             return None
-        m = _re.search(r"(?:youtube\.com/(?:watch\?v=|embed/|shorts/|live/)|youtu\.be/)([\w-]{11})", str(u))
+        m = _re.search(r"(?:youtube\.com/(?:watch\?(?:[^#\s]*&)?v=|embed/|shorts/|live/|video/)|youtube-nocookie\.com/embed/|youtu\.be/)([\w-]{11})", str(u))
         if m:
             return m.group(1)
         s = str(u).strip()
@@ -463,10 +463,15 @@ async def get_program(program_id: str, user: Optional[dict] = Depends(get_option
     # Full course video — gated: only exposed (with the id) to viewers who have access.
     _has_access = has_program_access
     _main_id = _demo_yt(program.get("main_video_url"))
-    program["main_video"] = {"youtube_id": _main_id} if (_main_id and _has_access) else None
+    try:
+        _main_start = max(0, int(program.get("main_video_start_seconds") or 0))
+    except (TypeError, ValueError):
+        _main_start = 0
+    program["main_video"] = {"youtube_id": _main_id, "start_seconds": _main_start} if (_main_id and _has_access) else None
     # Locked = a full course video exists, viewer is logged in but has no access yet.
     program["main_video_locked"] = bool(_main_id and bool(user) and not _has_access)
     program.pop("main_video_url", None)  # never leak the raw URL to non-subscribers
+    program.pop("main_video_start_seconds", None)
     # Related products (books, mats, etc.) curated for this course.
     rpids = program.get("related_product_ids") or []
     if rpids:
