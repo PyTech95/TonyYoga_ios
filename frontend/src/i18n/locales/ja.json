@@ -276,5 +276,11 @@
   "med.search": "検索…",
   "med.empty": "まだ一致するものはありません。",
   "med.audio_unsupported": "あなたのブラウザは音声再生をサポートしていません。",
-  "lib.title": "ビデオライブラリ"
+  "lib.title": "ビデオライブラリ",
+  "lib.challenge": "Yoga Challenge シリーズ",
+  "lib.core": "Core シリーズ",
+  "lib.challenge_intro": "サンフランシスコで撮影されたトニーのオリジナルビデオ — 練習が始まった場所です。",
+  "lib.core_intro": "2026年に撮影されたトニーの新しいビデオ — 現在の彼の教え方そのままの練習です。",
+  "lib.challenge_short": "Yoga Challenge",
+  "lib.core_short": "Core"
 }

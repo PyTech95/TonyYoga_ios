@@ -276,5 +276,11 @@
   "med.search": "Suche…",
   "med.empty": "Nichts passt derzeit.",
   "med.audio_unsupported": "Dein Browser unterstützt keine Audio-Wiedergabe.",
-  "lib.title": "Videothek"
+  "lib.title": "Videothek",
+  "lib.challenge": "Yoga-Challenge-Serie",
+  "lib.core": "Core-Serie",
+  "lib.challenge_intro": "Tonys Originalvideos, gedreht in San Francisco – wo die Praxis begann.",
+  "lib.core_intro": "Tonys neue Videos, gedreht 2026 – die Praxis, wie er sie heute unterrichtet.",
+  "lib.challenge_short": "Yoga Challenge",
+  "lib.core_short": "Core"
 }

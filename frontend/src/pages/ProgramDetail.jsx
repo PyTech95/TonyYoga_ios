@@ -20,6 +20,7 @@ import { AccessTermSummary } from "@/components/AccessTerm";
 import { useSeo, SITE_URL } from "@/lib/seo";
 import { courseJsonLd } from "@/seo/seoData.mjs";
 import { currencySign } from "@/lib/money";
+import { seriesOf } from "@/lib/series";
 
 export default function ProgramDetail() {
   const { id } = useParams();
@@ -116,7 +117,7 @@ export default function ProgramDetail() {
           </div>
         )}
       </div>
-      <PageHeader eyebrow={`${p.level} · ${p.duration_weeks} weeks`} title={p.title} back testId="programdetail-header" action={<HeartButton targetType="program" targetId={p.id} />} />
+      <PageHeader eyebrow={`${seriesOf(p)?.short ? `${t(...seriesOf(p).short)} · ` : ""}${p.level} · ${p.duration_weeks} weeks`} title={p.title} back testId="programdetail-header" action={<HeartButton targetType="program" targetId={p.id} />} />
 
       <div className="mx-auto max-w-2xl px-5 space-y-6">
         <MainCourseVideo video={p.main_video} locked={p.main_video_locked} />

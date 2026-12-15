@@ -1470,5 +1470,7 @@
   "lib.more_all": "Todas las clases",
   "lib.hidden": "Oculto — solo lo ven los administradores",
   "lib.weeks": "semanas",
-  "lib.view": "Ver programa →"
+  "lib.view": "Ver programa →",
+  "lib.challenge_short": "Yoga Challenge",
+  "lib.core_short": "Core"
 }

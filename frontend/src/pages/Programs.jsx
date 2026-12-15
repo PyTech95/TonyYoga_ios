@@ -1,6 +1,6 @@
 import { isIOSApp } from "@/lib/iosPlatform";
 import IOSPrice from "@/components/IOSPrice";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { Pencil, Package, EyeOff, Flower2, BookOpen, Compass } from "lucide-react";
 import { useTranslation } from "react-i18next";
@@ -12,15 +12,7 @@ import PaymentButtons from "@/components/PaymentButtons";
 import { AccessTermSummary } from "@/components/AccessTerm";
 import { usePageSeo, SITE_URL } from "@/lib/seo";
 import { courseJsonLd } from "@/seo/seoData.mjs";
-
-// Video Library groups, in Tony's order: the original Yoga Challenge videos first, then the new
-// Core series, then later programs and extras (program.series from the API).
-const SERIES = [
-  { key: "challenge", title: ["lib.challenge", "Yoga Challenge series"], intro: ["lib.challenge_intro", "Tony's original videos, filmed in San Francisco — where the practice began."] },
-  { key: "core", title: ["lib.core", "Core series"], intro: ["lib.core_intro", "Tony's new videos, filmed in 2026 — the practice as he teaches it today."] },
-  { key: "pro", title: ["lib.pro", "Pro series"], intro: ["lib.pro_intro", "Programs in three levels."] },
-  { key: "extra", title: ["lib.extra", "More programs"], intro: null },
-];
+import { groupBySeries } from "@/lib/series";
 
 export default function Programs() {
   const { t } = useTranslation();
@@ -32,6 +24,35 @@ export default function Programs() {
     api.get("/programs").then(({ data }) => setRows(Array.isArray(data) ? data : (data?.programs || data?.data || data?.items || []))).catch(() => setRows([]));
     api.get("/bundles").then(({ data }) => setBundles(data || [])).catch(() => setBundles([]));
   }, []);
+
+  const groups = groupBySeries(rows);
+  const groupKeys = groups.map((g) => g.key).join(",");
+  const [tab, setTab] = useState("");
+  const tapped = useRef(0);
+  const jump = (key, smooth = true) => {
+    setTab(key);
+    tapped.current = Date.now();
+    document.getElementById(`series-${key}`)?.scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: "start" });
+  };
+  // The selected tab is the section on screen. "/programs#series-core" (the home screen's
+  // "Core series" link) opens at that section.
+  useEffect(() => {
+    const keys = groupKeys ? groupKeys.split(",") : [];
+    if (!keys.length) return undefined;
+    const onScroll = () => {
+      if (Date.now() - tapped.current < 900) return;   // a tapped tab stays selected while the page moves to it
+      let cur = keys[0];
+      for (const k of keys) { const el = document.getElementById(`series-${k}`); if (el && el.getBoundingClientRect().top <= 160) cur = k; }
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4 && window.scrollY > 0) cur = keys[keys.length - 1];
+      setTab(cur);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    const fromHash = (window.location.hash || "").replace("#series-", "");
+    let timer;
+    if (keys.includes(fromHash)) timer = setTimeout(() => jump(fromHash, false), 80);
+    else setTab((cur) => (keys.includes(cur) ? cur : keys[0]));
+    return () => { window.removeEventListener("scroll", onScroll); clearTimeout(timer); };
+  }, [groupKeys]);
 
   usePageSeo("/programs", {
     ready: !!(rows && rows.length),
@@ -77,19 +98,27 @@ export default function Programs() {
 
         {rows === null ? <Spinner /> : (
           <div className="space-y-10" data-testid="programs-list">
-            {SERIES.map((g) => {
-              const list = rows.filter((p) => (p.series || "extra") === g.key);
-              if (!list.length) return null;
-              return (
-                <section key={g.key} data-testid={`library-series-${g.key}`}>
-                  <h2 className="serif text-[26px] leading-tight text-[#1C221F]">{t(...g.title)}</h2>
-                  {g.intro && <p className="text-sm text-[#6B7269] mt-1 mb-4">{t(...g.intro)}</p>}
-                  <ul className={`space-y-4 ${g.intro ? "" : "mt-4"}`}>
-                    {list.map((p) => <ProgramCard key={p.id} p={p} t={t} />)}
-                  </ul>
-                </section>
-              );
-            })}
+            {/* One tab per series: jumps to its section (Yoga Challenge first, Core just below). */}
+            {groups.length > 1 && (
+              <div role="tablist" aria-label={t("lib.title", "Video Library")} data-testid="library-tabs"
+                className="-mx-5 px-5 -mb-4 flex gap-2 overflow-x-auto no-scrollbar">
+                {groups.map((g) => (
+                  <button key={g.key} type="button" role="tab" aria-selected={tab === g.key} data-testid={`library-tab-${g.key}`} onClick={() => jump(g.key)}
+                    className={`shrink-0 pill !py-2 !px-4 !text-[13px] ${tab === g.key ? "pill-primary" : "pill-ghost"}`}>
+                    {t(...g.title)} <span className="opacity-70">· {g.rows.length}</span>
+                  </button>
+                ))}
+              </div>
+            )}
+            {groups.map((g) => (
+              <section key={g.key} id={`series-${g.key}`} data-testid={`library-series-${g.key}`} className="scroll-mt-20">
+                <h2 className="serif text-[26px] leading-tight text-[#1C221F]">{t(...g.title)}</h2>
+                {g.intro && <p className="text-sm text-[#6B7269] mt-1 mb-4">{t(...g.intro)}</p>}
+                <ul className={`space-y-4 ${g.intro ? "" : "mt-4"}`}>
+                  {g.rows.map((p) => <ProgramCard key={p.id} p={p} t={t} />)}
+                </ul>
+              </section>
+            ))}
             <section data-testid="library-more">
               <h2 className="serif text-[26px] leading-tight text-[#1C221F]">{t("lib.more", "More videos")}</h2>
               <p className="text-sm text-[#6B7269] mt-1 mb-4">{t("lib.more_intro", "Extra practices whenever you want them.")}</p>

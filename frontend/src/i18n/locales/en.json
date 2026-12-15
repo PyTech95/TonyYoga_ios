@@ -297,5 +297,7 @@
   "lib.more_all": "All classes",
   "lib.hidden": "Hidden — only admins see it",
   "lib.weeks": "weeks",
-  "lib.view": "View program →"
+  "lib.view": "View program →",
+  "lib.challenge_short": "Yoga Challenge",
+  "lib.core_short": "Core"
 }

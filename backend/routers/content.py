@@ -314,13 +314,14 @@ async def discover(
 
 @api.get("/discover/facets")
 async def discover_facets():
-    p_levels = await db.programs.distinct("level")
+    # Courses: only the ones visitors can see (a hidden course must not add a filter that finds nothing).
+    p_levels = await db.programs.distinct("level", VISIBLE)
     v_levels = await db.videos.distinct("level")
-    p_styles = await db.programs.distinct("style")
+    p_styles = await db.programs.distinct("style", VISIBLE)
     v_styles = await db.videos.distinct("style")
-    p_focus = await db.programs.distinct("focus_areas")
+    p_focus = await db.programs.distinct("focus_areas", VISIBLE)
     v_focus = await db.videos.distinct("focus_areas")
-    p_lang = await db.programs.distinct("language")
+    p_lang = await db.programs.distinct("language", VISIBLE)
     v_lang = await db.videos.distinct("language")
     levels = sorted({x for x in (p_levels + v_levels) if x})
     styles = sorted({x for x in (p_styles + v_styles) if x})

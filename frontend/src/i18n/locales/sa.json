@@ -276,5 +276,11 @@
   "med.search": "खोजना…",
   "med.empty": "अभी तक कोई मेल नहीं खाता।",
   "med.audio_unsupported": "आपका ब्राउज़र ऑडियो प्लेबैक का समर्थन नहीं करता।",
-  "lib.title": "Video Library"
+  "lib.title": "Video Library",
+  "lib.challenge": "Yoga Challenge श्रृंखला",
+  "lib.core": "Core श्रृंखला",
+  "lib.challenge_intro": "Tony के मूल वीडियो, सैन फ्रांसिस्को में फिल्माए गए — जहाँ से अभ्यास शुरू हुआ।",
+  "lib.core_intro": "Tony के नए वीडियो, 2026 में फिल्माए गए — अभ्यास जैसा वे आज सिखाते हैं।",
+  "lib.challenge_short": "Yoga Challenge",
+  "lib.core_short": "Core"
 }

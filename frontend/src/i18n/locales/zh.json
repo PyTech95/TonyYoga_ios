@@ -276,5 +276,11 @@
   "med.search": "搜索…",
   "med.empty": "尚无匹配内容。",
   "med.audio_unsupported": "你的浏览器不支持音频播放。",
-  "lib.title": "视频库"
+  "lib.title": "视频库",
+  "lib.challenge": "Yoga Challenge 系列",
+  "lib.core": "Core 系列",
+  "lib.challenge_intro": "Tony 的原版视频，拍摄于旧金山——练习开始的地方。",
+  "lib.core_intro": "Tony 的新视频，拍摄于 2026 年——他如今教授的练习。",
+  "lib.challenge_short": "Yoga Challenge",
+  "lib.core_short": "Core"
 }
