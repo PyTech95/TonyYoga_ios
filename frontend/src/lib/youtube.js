@@ -11,6 +11,8 @@ export function parseYouTubeId(url) {
     /youtube-nocookie\.com\/embed\/([\w-]{11})/,
     /youtube\.com\/shorts\/([\w-]{11})/,
     /youtube\.com\/live\/([\w-]{11})/,
+    /youtube\.com\/watch\?(?:[^#\s]*&)?v=([\w-]{11})/,
+    /studio\.youtube\.com\/video\/([\w-]{11})/,   // the link copied from YouTube Studio
   ];
   for (const p of patterns) {
     const m = s.match(p);
@@ -18,6 +20,16 @@ export function parseYouTubeId(url) {
   }
   if (/^[\w-]{11}$/.test(s)) return s;
   return null;
+}
+
+// Start time written in a YouTube link ("...&t=68", "?t=1m8s", "?start=68"), in seconds; 0 when none.
+export function parseYouTubeStart(url) {
+  const m = String(url || "").match(/[?&#](?:t|start)=([0-9hms]+)/i);
+  if (!m) return 0;
+  const v = m[1].toLowerCase();
+  if (/^\d+$/.test(v)) return parseInt(v, 10);
+  const part = (u) => { const x = v.match(new RegExp(`(\\d+)${u}`)); return x ? parseInt(x[1], 10) : 0; };
+  return part("h") * 3600 + part("m") * 60 + part("s");
 }
 
 export function isYouTube(url) {

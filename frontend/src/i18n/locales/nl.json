@@ -276,5 +276,11 @@
   "med.search": "Zoeken…",
   "med.empty": "Er zijn nog geen overeenkomsten.",
   "med.audio_unsupported": "Je browser ondersteunt geen audio-afspeel.",
-  "lib.title": "Videobibliotheek"
+  "lib.title": "Videobibliotheek",
+  "lib.challenge": "Yoga Challenge-serie",
+  "lib.core": "Core-serie",
+  "lib.challenge_intro": "Tony's originele video's, opgenomen in San Francisco — waar de beoefening begon.",
+  "lib.core_intro": "Tony's nieuwe video's, opgenomen in 2026 — de beoefening zoals hij die nu onderwijst.",
+  "lib.challenge_short": "Yoga Challenge",
+  "lib.core_short": "Core"
 }

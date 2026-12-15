@@ -276,5 +276,11 @@
   "med.search": "Szukaj…",
   "med.empty": "Nic jeszcze nie pasuje.",
   "med.audio_unsupported": "Twoja przeglądarka nie obsługuje odtwarzania audio.",
-  "lib.title": "Biblioteka wideo"
+  "lib.title": "Biblioteka wideo",
+  "lib.challenge": "Seria Yoga Challenge",
+  "lib.core": "Seria Core",
+  "lib.challenge_intro": "Oryginalne filmy Tony'ego, nagrane w San Francisco — tam, gdzie zaczęła się praktyka.",
+  "lib.core_intro": "Nowe filmy Tony'ego, nagrane w 2026 roku — praktyka tak, jak uczy jej dziś.",
+  "lib.challenge_short": "Yoga Challenge",
+  "lib.core_short": "Core"
 }

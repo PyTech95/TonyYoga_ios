@@ -12,6 +12,7 @@ import Logo from "@/components/Logo";
 import FadeImg from "@/components/FadeImg";
 import { useSiteImages, siteImage } from "@/lib/siteData";
 import { currencySign } from "@/lib/money";
+import { groupBySeries } from "@/lib/series";
 
 function formatWhen(iso, locale) {
   try {
@@ -137,25 +138,36 @@ export default function HomePage() {
             <Link to="/programs" data-testid="home-programs-all" className="text-sm text-[#6B7269] hover:text-[#B25A45]">{t("home.all")} →</Link>
           </div>
           {programs === null ? <Spinner /> : (
-            <div className="flex gap-4 overflow-x-auto no-scrollbar -mx-5 px-5 pb-2" data-testid="home-programs-list">
-              {programs.map((p) => (
-                <Link
-                  key={p.id}
-                  to={`/programs/${p.id}`}
-                  data-testid={`home-program-${p.id}`}
-                  className="shrink-0 w-64 rounded-2xl overflow-hidden bg-white border border-[#E5E6DF] hover:border-[#B25A45] transition"
-                >
-                  {p.cover_image && (
-                    <div className="aspect-[4/5] overflow-hidden bg-[#F2F2EC]">
-                      <img src={p.cover_image} alt="" className="h-full w-full object-cover" />
-                    </div>
-                  )}
-                  <div className="p-4">
-                    <div className="eyebrow">{p.level}</div>
-                    <div className="serif text-lg mt-1 leading-tight">{p.title}</div>
-                    <div className="text-xs text-[#6B7269] mt-2">{p.duration_weeks} {t("home.weeks")} · {currencySign(p.currency)}{Math.round(p.price)}</div>
+            <div className="space-y-6" data-testid="home-programs-list">
+              {/* One row per series: Yoga Challenge first, the Core series just below. */}
+              {groupBySeries(programs).map((g) => (
+                <div key={g.key} data-testid={`home-series-${g.key}`}>
+                  <Link to={`/programs#series-${g.key}`} data-testid={`home-series-link-${g.key}`} className="mb-2.5 flex items-baseline justify-between gap-3 group">
+                    <h3 className="serif text-lg text-[#1C221F] group-hover:text-[#B25A45]">{t(...g.title)}</h3>
+                    <span className="text-xs text-[#6B7269]">{g.rows.length}</span>
+                  </Link>
+                  <div className="flex gap-4 overflow-x-auto no-scrollbar -mx-5 px-5 pb-2">
+                    {g.rows.map((p) => (
+                      <Link
+                        key={p.id}
+                        to={`/programs/${p.id}`}
+                        data-testid={`home-program-${p.id}`}
+                        className="shrink-0 w-64 rounded-2xl overflow-hidden bg-white border border-[#E5E6DF] hover:border-[#B25A45] transition"
+                      >
+                        {p.cover_image && (
+                          <div className="aspect-[4/5] overflow-hidden bg-[#F2F2EC]">
+                            <img src={p.cover_image} alt="" className="h-full w-full object-cover" />
+                          </div>
+                        )}
+                        <div className="p-4">
+                          <div className="eyebrow">{p.level}</div>
+                          <div className="serif text-lg mt-1 leading-tight">{p.title}</div>
+                          <div className="text-xs text-[#6B7269] mt-2">{p.duration_weeks} {t("home.weeks")} · {currencySign(p.currency)}{Math.round(p.price)}</div>
+                        </div>
+                      </Link>
+                    ))}
                   </div>
-                </Link>
+                </div>
               ))}
             </div>
           )}

@@ -5,6 +5,7 @@ import { Search, X, SlidersHorizontal, Clock, GraduationCap, Compass } from "luc
 import { api } from "@/lib/api";
 import PageHeader from "@/components/PageHeader";
 import Spinner from "@/components/Spinner";
+import { seriesOf } from "@/lib/series";
 
 export default function Discover() {
   const { t } = useTranslation();
@@ -122,7 +123,7 @@ export default function Discover() {
                       {it.cover && <img src={it.cover} alt={it.title} loading="lazy" className="h-full w-full object-cover group-hover:scale-105 transition duration-500" />}
                       <div className="absolute inset-0 bg-gradient-to-t from-[#1C221F]/75 via-transparent to-transparent" />
                       <span className={`absolute top-2 left-2 text-[9px] uppercase tracking-widest font-bold rounded-full px-2 py-0.5 ${it.kind === "program" ? "bg-[#B25A45] text-white" : "bg-white/95 text-[#1C221F]"}`}>
-                        {it.kind === "program" ? t("disc.program") : t("disc.class")}
+                        {it.kind === "program" ? (seriesOf(it)?.short ? t(...seriesOf(it).short) : t("disc.program")) : t("disc.class")}
                       </span>
                       <div className="absolute bottom-2 left-3 right-3 text-white">
                         <div className="text-[13px] font-semibold leading-tight clamp-2">{it.title}</div>

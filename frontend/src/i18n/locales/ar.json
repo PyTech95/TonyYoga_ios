@@ -276,5 +276,11 @@
   "med.search": "ابحث…",
   "med.empty": "لا شيء يتطابق بعد.",
   "med.audio_unsupported": "متصفحك لا يدعم تشغيل الصوت.",
-  "lib.title": "مكتبة الفيديو"
+  "lib.title": "مكتبة الفيديو",
+  "lib.challenge": "سلسلة Yoga Challenge",
+  "lib.core": "سلسلة Core",
+  "lib.challenge_intro": "فيديوهات Tony الأصلية، صُوّرت في سان فرانسيسكو — حيث بدأت الممارسة.",
+  "lib.core_intro": "فيديوهات Tony الجديدة، صُوّرت عام 2026 — الممارسة كما يعلّمها اليوم.",
+  "lib.challenge_short": "Yoga Challenge",
+  "lib.core_short": "Core"
 }

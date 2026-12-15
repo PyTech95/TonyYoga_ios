@@ -276,5 +276,11 @@
   "med.search": "Pesquisar…",
   "med.empty": "Nada corresponde ainda.",
   "med.audio_unsupported": "Seu navegador não suporta reprodução de áudio.",
-  "lib.title": "Videoteca"
+  "lib.title": "Videoteca",
+  "lib.challenge": "Série Yoga Challenge",
+  "lib.core": "Série Core",
+  "lib.challenge_intro": "Os vídeos originais de Tony, gravados em São Francisco — onde a prática começou.",
+  "lib.core_intro": "Os novos vídeos de Tony, gravados em 2026 — a prática como ele a ensina hoje.",
+  "lib.challenge_short": "Yoga Challenge",
+  "lib.core_short": "Core"
 }

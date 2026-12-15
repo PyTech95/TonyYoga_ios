@@ -21,6 +21,7 @@ import FadeImg from "@/components/FadeImg";
 import { siteImage, useCmsPages } from "@/lib/siteData";
 import { currencySign } from "@/lib/money";
 import { useSiteFacts } from "@/lib/siteFacts";
+import { groupBySeries } from "@/lib/series";
 
 function isStandalone() {
   return typeof window !== "undefined" && (window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true);
@@ -222,32 +223,48 @@ function Programs() {
           <h2 className="serif text-3xl sm:text-4xl leading-tight mb-4">{t("mkt.programs_title")}</h2>
           <p className="text-white/70 leading-relaxed text-sm sm:text-base">{t("mkt.programs_sub")}</p>
         </div>
-        <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6" data-testid="marketing-programs">
-          {rows.map((p) => (
-            <li key={p.id}>
-              <Link
-                to={`/programs/${p.id}`}
-                data-testid={`marketing-program-${p.id}`}
-                className="group block h-full rounded-3xl overflow-hidden bg-[#0F1211] border border-white/10 transition-all duration-300 hover:border-[#B25A45] hover:-translate-y-1"
-              >
-                {p.cover_image && (
-                  <div className="aspect-[4/5] overflow-hidden">
-                    <img src={p.cover_image} alt="" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
-                  </div>
-                )}
-                <div className="p-6">
-                  <div className="eyebrow !text-[#B25A45]">{p.level}</div>
-                  <div className="serif text-2xl mt-1">{p.title}</div>
-                  <div className="text-xs text-white/60 mt-2">{p.duration_weeks} {t("mkt.weeks")} · {currencySign(p.currency)}{Math.round(p.price)}</div>
-                  <p className="text-sm text-white/70 mt-4 clamp-3 leading-relaxed">{p.description}</p>
-                  <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-[#B25A45]">
-                    {t("mkt.view_program")} <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                  </span>
+        {/* One block per series: Yoga Challenge first, the Core series just below. */}
+        <div className="space-y-12 sm:space-y-16" data-testid="marketing-programs">
+          {groupBySeries(rows).map((g) => (
+            <div key={g.key} data-testid={`marketing-series-${g.key}`}>
+              <div className="mb-5 sm:mb-6 flex flex-wrap items-end justify-between gap-x-6 gap-y-2 border-b border-white/10 pb-4">
+                <div className="min-w-0">
+                  <h3 className="serif text-2xl sm:text-3xl leading-tight">{t(...g.title)}</h3>
+                  {g.intro && <p className="text-sm text-white/60 mt-1.5 max-w-xl">{t(...g.intro)}</p>}
                 </div>
-              </Link>
-            </li>
+                <Link to={`/programs#series-${g.key}`} data-testid={`marketing-series-link-${g.key}`} className="shrink-0 inline-flex items-center gap-1 text-sm font-semibold text-[#B25A45] hover:text-[#E0A38F]">
+                  {t("home.all")} <ArrowRight className="h-4 w-4" />
+                </Link>
+              </div>
+              <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+                {g.rows.map((p) => (
+                  <li key={p.id}>
+                    <Link
+                      to={`/programs/${p.id}`}
+                      data-testid={`marketing-program-${p.id}`}
+                      className="group block h-full rounded-3xl overflow-hidden bg-[#0F1211] border border-white/10 transition-all duration-300 hover:border-[#B25A45] hover:-translate-y-1"
+                    >
+                      {p.cover_image && (
+                        <div className="aspect-[4/5] overflow-hidden">
+                          <img src={p.cover_image} alt="" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                        </div>
+                      )}
+                      <div className="p-6">
+                        <div className="eyebrow !text-[#B25A45]">{p.level}</div>
+                        <div className="serif text-2xl mt-1">{p.title}</div>
+                        <div className="text-xs text-white/60 mt-2">{p.duration_weeks} {t("mkt.weeks")} · {currencySign(p.currency)}{Math.round(p.price)}</div>
+                        <p className="text-sm text-white/70 mt-4 clamp-3 leading-relaxed">{p.description}</p>
+                        <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-[#B25A45]">
+                          {t("mkt.view_program")} <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                        </span>
+                      </div>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
           ))}
-        </ul>
+        </div>
       </div>
     </section>
   );
