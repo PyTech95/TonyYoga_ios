@@ -163,8 +163,12 @@ const faqHtml = (faqs, heading = "Frequently asked questions") =>
 
 const PRERENDER_CSS = `<style>.js .ty-prerender{display:none}.ty-prerender{max-width:760px;margin:0 auto;padding:24px 20px 48px;font:16px/1.6 Inter,system-ui,sans-serif;color:#1C221F}.ty-prerender h1{font:500 2rem/1.15 Fraunces,Georgia,serif}.ty-prerender h2{font:500 1.35rem/1.25 Fraunces,Georgia,serif;margin-top:2rem}.ty-prerender a{color:#8F4535}.ty-prerender nav,.ty-prerender footer{font-size:14px;color:#545E56;margin:12px 0}.ty-prerender dt{font-weight:600;margin-top:12px}.ty-prerender table{border-collapse:collapse}.ty-prerender td{padding:4px 12px 4px 0}</style>`;
 
+// Internal links in the readable text point straight at a page's final address
+// ("/memberships/"), so a crawler following them gets no redirect. See pagePath in seoData.mjs.
+const slashLinks = (html) => html.replace(/href="(\/(?!\/)[^"?#]*)([?#][^"]*)?"/g, (m, p, rest = "") => `href="${S.pagePath(p)}${rest}"`);
+
 function renderHtml({ route, title, description, image, type = "website", jsonLd = [], body, canonical = true, noindex = false }) {
-  const url = `${SITE_URL}${route === "/" ? "/" : route}`;
+  const url = S.pageUrl(SITE_URL, route);
   const img = imgUrl(image || DEFAULT_IMAGE);
   const head = [
     `<script>document.documentElement.className+=" js"</script>`,
@@ -194,7 +198,7 @@ function renderHtml({ route, title, description, image, type = "website", jsonLd
     .replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(title)}</title>`)
     .replace(/<meta name="description"[^>]*>\s*/i, "")
     .replace("</head>", `<!--ty-seo-->\n        ${head}\n<!--/ty-seo--></head>`)
-    .replace(/<div id="root"><\/div>/, `<div id="root"><!--ty-root--><div class="ty-prerender">${chrome(body)}</div><!--/ty-root--></div>`);
+    .replace(/<div id="root"><\/div>/, `<div id="root"><!--ty-root--><div class="ty-prerender">${slashLinks(chrome(body))}</div><!--/ty-root--></div>`);
   return html;
 }
 
@@ -265,8 +269,8 @@ for (const [route, page] of Object.entries(S.PAGES)) {
     body += `</ul></section>`;
   }
   const jsonLd = [
-    { "@context": "https://schema.org", "@type": "CollectionPage", url: `${SITE_URL}/locations`, name: meta.title, description: meta.description,
-      mainEntity: { "@type": "ItemList", itemListElement: LOCS.map((l, i) => ({ "@type": "ListItem", position: i + 1, name: `Online yoga classes in ${l.city}`, url: `${SITE_URL}${S.locationPath(l.slug)}` })) } },
+    { "@context": "https://schema.org", "@type": "CollectionPage", url: S.pageUrl(SITE_URL, "/locations"), name: meta.title, description: meta.description,
+      mainEntity: { "@type": "ItemList", itemListElement: LOCS.map((l, i) => ({ "@type": "ListItem", position: i + 1, name: `Online yoga classes in ${l.city}`, url: S.pageUrl(SITE_URL, S.locationPath(l.slug)) })) } },
     S.breadcrumbJsonLd(SITE_URL, [{ name: "Home", path: "/" }, { name: "Locations", path: "/locations" }]),
   ];
   write("/locations", renderHtml({ route: "/locations", title: meta.title, description: meta.description, image: meta.image, jsonLd, body, noindex: meta.noindex }));
@@ -284,7 +288,7 @@ for (const l of LOCS) {
   body += `<p>See the <a href="/schedule">live class schedule</a> — on this page every upcoming class is shown in ${esc(l.city)} time.</p></section>`;
   body += `<section><h2>Ways to practise with Tony from ${esc(l.city)}</h2><ul>
 <li><a href="/schedule">Live classes on Zoom</a> — recordings are in your library within a day.</li>
-<li><a href="/programs">The Core Series</a> — Core 26+, Core 40 and Core 84 on demand.</li>
+<li><a href="/programs">The Video Library</a> — the original Yoga Challenge series and the new Core series, on demand.</li>
 <li><a href="/private-sessions">Private sessions</a> — one-to-one with Tony over Zoom.</li>
 <li><a href="/workshops">Retreats in Málaga</a> — small groups of up to sixteen students.</li></ul></section>`;
   body += faqHtml(S.locationFaq(l), `Questions from students in ${l.city}`);
@@ -306,7 +310,7 @@ for (const p of CMS) {
   body += `<h1>${esc(p.title)}</h1>${p.intro ? `<p>${esc(p.intro)}</p>` : ""}`;
   if (p.cover_image) body += `<figure><img src="${esc(imgUrl(p.cover_image))}" alt="${esc(p.title)}" width="760"></figure>`;
   body += blocksHtml(p.blocks);
-  const url = `${SITE_URL}${route}`;
+  const url = S.pageUrl(SITE_URL, route);
   const jsonLd = [
     { "@context": "https://schema.org", "@type": p.slug.startsWith("about") ? "AboutPage" : "WebPage", "@id": url, url, name: title, description,
       isPartOf: { "@id": `${SITE_URL}/#website` }, ...(p.slug.startsWith("about") ? { about: { "@id": `${SITE_URL}/#organization` } } : {}),
@@ -321,7 +325,7 @@ for (const p of CMS) {
 for (const n of NEWS) {
   const post = (await getJson(`/news/${encodeURIComponent(n.slug)}`)) || n;
   const route = `/news/${post.slug}`;
-  const url = `${SITE_URL}${route}`;
+  const url = S.pageUrl(SITE_URL, route);
   const description = plain(post.excerpt || post.body, 300);
   const date = post.published_at || post.created_at;
   let body = `<p><a href="/">Home</a> › <a href="/news">Journal</a> › ${esc(post.title)}</p><h1>${esc(post.title)}</h1>`;
@@ -343,7 +347,7 @@ for (const n of NEWS) {
 for (const p of PROGRAMS) {
   const detail = (await getJson(`/programs/${p.id}`)) || p;
   const lessons = (detail.lessons || []).map((x) => x.video?.title).filter(Boolean);
-  let body = `<p><a href="/programs">The Core Series</a> › ${esc(p.title)}</p><h1>${esc(p.title)}</h1><p>${esc(p.description || "")}</p>`;
+  let body = `<p><a href="/programs">Video Library</a> › ${esc(p.title)}</p><h1>${esc(p.title)}</h1><p>${esc(p.description || "")}</p>`;
   body += `<p>Level: ${esc(p.level || "all levels")}${p.duration_weeks ? ` · ${p.duration_weeks} weeks` : ""} · taught by ${esc(S.FOUNDER.name)} · on demand, online.</p>`;
   if (detail.benefits?.length) body += `<ul>${detail.benefits.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>`;
   if (lessons.length) body += `<section><h2>${lessons.length} lessons</h2><ol>${lessons.map((t) => `<li>${esc(t)}</li>`).join("")}</ol></section>`;
@@ -364,7 +368,7 @@ for (const w of RETREATS) {
 
 // --- sitemap.xml ----------------------------------------------------------------
 const urls = [];
-const push = (loc, priority, changefreq) => urls.push(`  <url><loc>${esc(`${SITE_URL}${loc === "/" ? "/" : loc}`)}</loc><lastmod>${today}</lastmod><changefreq>${changefreq}</changefreq><priority>${priority.toFixed(1)}</priority></url>`);
+const push = (loc, priority, changefreq) => urls.push(`  <url><loc>${esc(S.pageUrl(SITE_URL, loc))}</loc><lastmod>${today}</lastmod><changefreq>${changefreq}</changefreq><priority>${priority.toFixed(1)}</priority></url>`);
 const SITEMAP_SKIP = new Set(["/challenges", "/account-deletion"]);
 for (const [route, page] of Object.entries(S.PAGES)) {
   if (SITEMAP_SKIP.has(route) || S.NOINDEX_PREFIXES.some((p) => route === p || route.startsWith(`${p}/`))) continue;
@@ -377,6 +381,8 @@ for (const l of LOCS) push(S.locationPath(l.slug), 0.7, "weekly");
 for (const p of PROGRAMS) push(`/programs/${p.id}`, 0.8, "weekly");
 for (const w of RETREATS) push(`/workshops/${w.id}`, 0.7, "weekly");
 for (const p of PRODUCTS) push(`/shop/${p.id}`, 0.5, "weekly");
+// Hand-made landing pages shipped in public/ (e.g. /italy/index.html for the championship).
+for (const extra of ["italy"]) if (fs.existsSync(path.join(build, extra, "index.html"))) push(`/${extra}`, 0.7, "monthly");
 fs.writeFileSync(path.join(build, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join("\n")}\n</urlset>\n`);
 
 // --- robots.txt ---------------------------------------------------------------------
@@ -427,33 +433,33 @@ L.push(
 );
 for (const [route, page] of Object.entries(S.PAGES)) {
   if (["/privacy", "/terms", "/account-deletion"].includes(route)) continue;
-  L.push(`- [${page.h1}](${SITE_URL}${route === "/" ? "/" : route}): ${page.description}`);
+  L.push(`- [${page.h1}](${S.pageUrl(SITE_URL, route)}): ${page.description}`);
 }
 if (CMS.length) {
   L.push("", "## About & services");
-  for (const p of CMS.filter((x) => !x.noindex)) L.push(`- [${p.title}](${SITE_URL}/${p.slug}): ${plain(p.seo_description || p.intro || "", 300)}`);
+  for (const p of CMS.filter((x) => !x.noindex)) L.push(`- [${p.title}](${S.pageUrl(SITE_URL, `/${p.slug}`)}): ${plain(p.seo_description || p.intro || "", 300)}`);
 }
 if (PROGRAMS.length) {
   L.push("", "## Programs");
-  for (const p of PROGRAMS) L.push(`- [${p.title}](${SITE_URL}/programs/${p.id}): ${(p.description || "").replace(/\s+/g, " ")}${p.duration_weeks ? ` (${p.level}, ${p.duration_weeks} weeks)` : ""}`);
+  for (const p of PROGRAMS) L.push(`- [${p.title}](${S.pageUrl(SITE_URL, `/programs/${p.id}`)}): ${(p.description || "").replace(/\s+/g, " ")}${p.duration_weeks ? ` (${p.level}, ${p.duration_weeks} weeks)` : ""}`);
 }
 if (RETREATS.length) {
   L.push("", "## Retreats");
-  for (const w of RETREATS) L.push(`- [${w.title}](${SITE_URL}/workshops/${w.id}): ${w.location || ""}${w.start_date ? `, ${w.start_date.slice(0, 10)}` : ""}`);
+  for (const w of RETREATS) L.push(`- [${w.title}](${S.pageUrl(SITE_URL, `/workshops/${w.id}`)}): ${w.location || ""}${w.start_date ? `, ${w.start_date.slice(0, 10)}` : ""}`);
 }
 if (NEWS.length) {
   L.push("", "## Journal");
-  for (const n of NEWS.slice(0, 30)) L.push(`- [${n.title}](${SITE_URL}/news/${n.slug}): ${plain(n.excerpt || n.body, 200)}`);
+  for (const n of NEWS.slice(0, 30)) L.push(`- [${n.title}](${S.pageUrl(SITE_URL, `/news/${n.slug}`)}): ${plain(n.excerpt || n.body, 200)}`);
 }
 L.push("", "## Online classes by location");
 for (const r of S.REGIONS) {
   if (!LOCS.some((x) => x.region === r.key)) continue;
   L.push("", `### ${r.label}`);
-  for (const l of LOCS.filter((x) => x.region === r.key)) L.push(`- [Online yoga classes in ${l.city}](${SITE_URL}${S.locationPath(l.slug)}): ${S.offsetSentence(l).split(". ")[0].replace(/\.$/, "")}.`);
+  for (const l of LOCS.filter((x) => x.region === r.key)) L.push(`- [Online yoga classes in ${l.city}](${S.pageUrl(SITE_URL, S.locationPath(l.slug))}): ${S.offsetSentence(l).split(". ")[0].replace(/\.$/, "")}.`);
 }
 L.push("", "## FAQ");
 for (const f of S.SITE_FAQ) L.push(`- **${f.q}** ${f.a}`);
-L.push("", "## Optional", `- [Privacy policy](${SITE_URL}/privacy)`, `- [Terms of service](${SITE_URL}/terms)`, `- [Sitemap](${SITE_URL}/sitemap.xml)`, "");
+L.push("", "## Optional", `- [Privacy policy](${S.pageUrl(SITE_URL, "/privacy")})`, `- [Terms of service](${S.pageUrl(SITE_URL, "/terms")})`, `- [Sitemap](${SITE_URL}/sitemap.xml)`, "");
 fs.writeFileSync(path.join(build, "llms.txt"), L.join("\n"));
 
 // --- remove pages from an earlier run that no longer exist (deleted page, post or city) ---

@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import { useLocation } from "react-router-dom";
-import { SITE, PAGES, NOINDEX_PREFIXES, pageMeta } from "@/seo/seoData.mjs";
+import { SITE, PAGES, NOINDEX_PREFIXES, pageMeta, pageUrl } from "@/seo/seoData.mjs";
 import { isNativeApp } from "@/lib/platform";
 import { useSeoConfig } from "@/lib/siteData";
 
@@ -35,7 +35,9 @@ function setLink(rel, href) {
 /** Apply title / description / canonical / social / robots / JSON-LD for the current screen. */
 export function applySeo({ path, title, description, image, type = "website", noindex = false, jsonLd = null }) {
   if (typeof document === "undefined") return;
-  const url = `${SITE_URL}${path === "/" ? "/" : path}`;
+  // The same address the pre-rendered page and the sitemap give ("/memberships/"), whichever
+  // form is in the address bar (a direct visit ends on the slash form, a tap inside the app does not).
+  const url = pageUrl(SITE_URL, path);
   if (title) document.title = title;
   setMeta("name", "description", description);
   setMeta("name", "robots", noindex ? "noindex, nofollow" : "index, follow, max-image-preview:large");

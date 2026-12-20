@@ -3,7 +3,7 @@ import { Navigate, useParams } from "react-router-dom";
 import { api } from "@/lib/api";
 import { isNativeApp } from "@/lib/platform";
 import { useSeo, SITE_URL } from "@/lib/seo";
-import { breadcrumbJsonLd, faqJsonLd } from "@/seo/seoData.mjs";
+import { breadcrumbJsonLd, faqJsonLd, pageUrl } from "@/seo/seoData.mjs";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import PageHeader from "@/components/PageHeader";
@@ -25,7 +25,7 @@ export function pageSeo(page) {
   const description = page.seo_description || plainText(page.intro || firstText, 300);
   const image = absUrl(page.seo_image || page.cover_image);
   const faqs = pageFaqs(page.blocks);
-  const url = `${SITE_URL}${path}`;
+  const url = pageUrl(SITE_URL, path);
   return {
     title, description, image: image || null, noindex: !!page.noindex,
     jsonLd: {

@@ -515,6 +515,30 @@ export function locationFaq(loc) {
 }
 
 // ---------------------------------------------------------------------------
+// Public page addresses.
+//
+// Every public page is pre-rendered into its own folder (build/memberships/index.html), so
+// the web server answers "/memberships" with a redirect to "/memberships/". The address we
+// publish for a page — canonical link, og:url, sitemap, structured data, links in the
+// pre-rendered text — must be that final address, or Google sees "canonical points to a
+// redirect" and does not index the page (Search Console, Dec 2026). Pages that are not
+// pre-rendered answer 200 at the slash address too (the app's fallback page), so one rule
+// works for all of them. Files (sitemap.xml, images, …) and the home page are left alone.
+const FILE_EXT = /\.(xml|txt|html?|json|js|css|png|jpe?g|webp|gif|svg|ico|pdf|mp4|webmanifest|woff2?)$/i;
+
+export function pagePath(path) {
+  const p = String(path || "/").split(/[?#]/)[0] || "/";
+  if (p === "/" || FILE_EXT.test(p)) return p;
+  return `${p.replace(/\/+$/, "")}/`;
+}
+
+/** Full public address of a page: base + pagePath(path). Absolute links are returned as they are. */
+export function pageUrl(base, path) {
+  if (/^https?:\/\//.test(String(path || ""))) return path;
+  return `${String(base || SITE.url).replace(/\/+$/, "")}${pagePath(path)}`;
+}
+
+// ---------------------------------------------------------------------------
 // Structured data (schema.org JSON-LD).
 
 const abs = (base, path) => (/^https?:\/\//.test(path) ? path : `${base}${path}`);
@@ -566,12 +590,12 @@ export function faqJsonLd(faqs) {
 export function breadcrumbJsonLd(base, items) {
   return {
     "@type": "BreadcrumbList",
-    itemListElement: items.map((it, i) => ({ "@type": "ListItem", position: i + 1, name: it.name, item: abs(base, it.path) })),
+    itemListElement: items.map((it, i) => ({ "@type": "ListItem", position: i + 1, name: it.name, item: pageUrl(base, it.path) })),
   };
 }
 
 export function locationJsonLd(loc, base = SITE.url) {
-  const url = `${base}${locationPath(loc.slug)}`;
+  const url = pageUrl(base, locationPath(loc.slug));
   const meta = locationMeta(loc);
   const country = { "@type": "Country", name: loc.country };
   const area = loc.state && loc.state !== loc.city
@@ -598,7 +622,7 @@ export function locationJsonLd(loc, base = SITE.url) {
 }
 
 export function courseJsonLd(p, base = SITE.url) {
-  const url = `${base}/programs/${p.id}`;
+  const url = pageUrl(base, `/programs/${p.id}`);
   const offer = p.price != null && p.price_model !== "membership"
     ? { "@type": "Offer", price: Number(p.price).toFixed(2), priceCurrency: String(p.currency || "eur").toUpperCase(), availability: "https://schema.org/InStock", url, category: p.price_model === "free" ? "Free" : "Paid" }
     : undefined;
@@ -624,7 +648,7 @@ export function courseJsonLd(p, base = SITE.url) {
 }
 
 export function productJsonLd(p, base = SITE.url) {
-  const url = `${base}/shop/${p.id}`;
+  const url = pageUrl(base, `/shop/${p.id}`);
   return {
     "@context": "https://schema.org",
     "@type": p.type === "book" ? ["Product", "Book"] : "Product",
@@ -652,17 +676,17 @@ export function eventJsonLd(c, base = SITE.url) {
     eventStatus: c.status === "cancelled" ? "https://schema.org/EventCancelled" : "https://schema.org/EventScheduled",
     eventAttendanceMode: online ? "https://schema.org/OnlineEventAttendanceMode" : "https://schema.org/OfflineEventAttendanceMode",
     location: online
-      ? { "@type": "VirtualLocation", url: `${base}/schedule/${c.id}` }
+      ? { "@type": "VirtualLocation", url: pageUrl(base, `/schedule/${c.id}`) }
       : { "@type": "Place", name: c.location_detail || "TonYoga studio", address: { "@type": "PostalAddress", addressLocality: SITE.baseCity, addressCountry: SITE.baseCountryCode } },
     organizer: { "@type": "Organization", name: SITE.name, url: `${base}/` },
     performer: { "@type": "Person", name: c.instructor?.name || FOUNDER.name },
-    url: `${base}/schedule/${c.id}`,
+    url: pageUrl(base, `/schedule/${c.id}`),
     image: abs(base, SITE.image),
   };
 }
 
 export function retreatJsonLd(w, base = SITE.url) {
-  const url = `${base}/workshops/${w.id}`;
+  const url = pageUrl(base, `/workshops/${w.id}`);
   return {
     "@context": "https://schema.org",
     "@type": "Event",

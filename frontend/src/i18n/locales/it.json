@@ -1472,5 +1472,11 @@
   "lib.weeks": "settimane",
   "lib.view": "Vedi il programma →",
   "lib.challenge_short": "Yoga Challenge",
-  "lib.core_short": "Core"
+  "lib.core_short": "Core",
+  "cookie.text": "Usiamo i cookie di Google Analytics per capire quali pagine sono utili ai nostri visitatori. Vengono attivati solo se li accetti.",
+  "cookie.accept": "Accetta",
+  "cookie.decline": "Rifiuta",
+  "cookie.privacy": "Informativa sulla privacy",
+  "cookie.settings": "Impostazioni cookie",
+  "cookie.title": "Cookie"
 }

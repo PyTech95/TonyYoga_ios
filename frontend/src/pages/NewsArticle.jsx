@@ -4,7 +4,7 @@ import { ArrowLeft } from "lucide-react";
 import { api } from "@/lib/api";
 import { isNativeApp } from "@/lib/platform";
 import { useSeo, SITE_URL } from "@/lib/seo";
-import { breadcrumbJsonLd } from "@/seo/seoData.mjs";
+import { breadcrumbJsonLd, pageUrl } from "@/seo/seoData.mjs";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import PageHeader from "@/components/PageHeader";
@@ -19,7 +19,7 @@ const absUrl = (u) => {
 const KIND = { blog: "Article", news: "News", event: "Event" };
 
 export function articleSeo(post) {
-  const url = `${SITE_URL}/news/${post.slug}`;
+  const url = pageUrl(SITE_URL, `/news/${post.slug}`);
   const description = plainText(post.excerpt || post.body, 300);
   const image = absUrl(post.cover_image);
   return {

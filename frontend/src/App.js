@@ -67,6 +67,7 @@ import { isIOSApp } from "@/lib/iosPlatform";
 import IOSCommerceLifecycle from "@/components/IOSCommerceLifecycle";
 import AuthLoading from "@/components/AuthLoading";
 import IOSAssistantConsent from "@/components/IOSAssistantConsent";
+import CookieConsent from "@/components/CookieConsent";
 import MyPlan from "@/pages/MyPlan";
 import Gift from "@/pages/Gift";
 import Redeem from "@/pages/Redeem";
@@ -226,6 +227,7 @@ export default function App() {
         <ErrorBoundary fallback={null}><AppDownloads /></ErrorBoundary>
         <ErrorBoundary fallback={null}>{isIOSApp() ? <IOSAssistantConsent><AssistantWidget /></IOSAssistantConsent> : <AssistantWidget />}</ErrorBoundary>
         {!isIOSApp() && <ErrorBoundary fallback={null}><LiveEditor /></ErrorBoundary>}
+        {!NATIVE && <ErrorBoundary fallback={null}><CookieConsent /></ErrorBoundary>}
         <Toaster
           position="top-center"
           offset={{ top: "calc(var(--sat) + 16px)" }}

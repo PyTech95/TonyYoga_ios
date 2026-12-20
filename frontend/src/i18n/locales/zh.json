@@ -282,5 +282,11 @@
   "lib.challenge_intro": "Tony 的原版视频，拍摄于旧金山——练习开始的地方。",
   "lib.core_intro": "Tony 的新视频，拍摄于 2026 年——他如今教授的练习。",
   "lib.challenge_short": "Yoga Challenge",
-  "lib.core_short": "Core"
+  "lib.core_short": "Core",
+  "cookie.text": "我们使用 Google Analytics Cookie 来了解哪些页面对访客有帮助。只有在您同意后才会设置。",
+  "cookie.accept": "接受",
+  "cookie.decline": "拒绝",
+  "cookie.privacy": "隐私政策",
+  "cookie.settings": "Cookie 设置",
+  "cookie.title": "Cookie"
 }

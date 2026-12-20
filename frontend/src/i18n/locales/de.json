@@ -282,5 +282,11 @@
   "lib.challenge_intro": "Tonys Originalvideos, gedreht in San Francisco – wo die Praxis begann.",
   "lib.core_intro": "Tonys neue Videos, gedreht 2026 – die Praxis, wie er sie heute unterrichtet.",
   "lib.challenge_short": "Yoga Challenge",
-  "lib.core_short": "Core"
+  "lib.core_short": "Core",
+  "cookie.text": "Wir nutzen Google-Analytics-Cookies, um zu sehen, welche Seiten unseren Besuchern helfen. Sie werden nur gesetzt, wenn du zustimmst.",
+  "cookie.accept": "Akzeptieren",
+  "cookie.decline": "Ablehnen",
+  "cookie.privacy": "Datenschutzerklärung",
+  "cookie.settings": "Cookie-Einstellungen",
+  "cookie.title": "Cookies"
 }

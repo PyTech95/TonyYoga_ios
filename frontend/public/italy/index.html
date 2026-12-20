@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tony Sanchez in Italy</title>
 <meta name="description" content="World Yoga Champion Tony Sanchez at the 17th IYSF World Championship of Yogasana Sports, 4 to 6 December 2026, Marina di Camerota, Italy.">
-<link rel="canonical" href="https://tonyoga.com/italy">
+<link rel="canonical" href="https://tonyoga.com/italy/">
 <link rel="icon" href="/favicon.ico">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="TonYoga">
 <meta property="og:title" content="Tony Sanchez at the World Championship of Yogasana Sports">
 <meta property="og:description" content="4 to 6 December 2026, Marina di Camerota, Italy. Follow World Yoga Champion Tony Sanchez at the 17th IYSF World Championship.">
-<meta property="og:url" content="https://tonyoga.com/italy">
+<meta property="og:url" content="https://tonyoga.com/italy/">
 <meta property="og:image" content="https://tonyoga.com/italy/img/share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -216,6 +216,33 @@ footer p{max-width:62em}
   .btn,.gallery img{transition:none}
 }
 </style>
+        <!-- Google Analytics 4 (G-SGWZ5GDB8B) — website only: never inside the iPhone / Android app,
+             whose pages come from "localhost". Google Consent Mode v2: analytics cookies stay off
+             until the visitor accepts in the cookie bar (on the main site; this page only reads it); the
+             choice is kept in localStorage "ty_cookie_choice". Global Privacy Control = decline. -->
+        <script>
+            (function () {
+                var GA_ID = "G-SGWZ5GDB8B";
+                var cap = window.Capacitor;
+                if (!/(^|\.)tonyoga\.com$/i.test(location.hostname) || (cap && cap.isNativePlatform && cap.isNativePlatform())) return;
+                var choice = null;
+                try { choice = localStorage.getItem("ty_cookie_choice"); } catch (e) {}
+                var gpc = navigator.globalPrivacyControl === true;
+                window.dataLayer = window.dataLayer || [];
+                window.gtag = function () { window.dataLayer.push(arguments); };
+                window.gtag("consent", "default", {
+                    analytics_storage: choice === "accepted" && !gpc ? "granted" : "denied",
+                    ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied"
+                });
+                window.gtag("js", new Date());
+                window.gtag("config", GA_ID);
+                window.__tyAnalytics = GA_ID;
+                var s = document.createElement("script");
+                s.async = true;
+                s.src = "https://www.googletagmanager.com/gtag/js?id=" + GA_ID;
+                document.head.appendChild(s);
+            })();
+        </script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -418,7 +445,7 @@ footer p{max-width:62em}
         </div>
         <label class="consent" for="enq-consent">
           <input id="enq-consent" name="consent" type="checkbox" required>
-          <span>I agree that TonYoga uses these details to reply to me. See the <a href="https://tonyoga.com/privacy">privacy policy</a>.</span>
+          <span>I agree that TonYoga uses these details to reply to me. See the <a href="https://tonyoga.com/privacy/">privacy policy</a>.</span>
         </label>
         <button class="btn btn-green" type="submit" id="enq-submit">Send message</button>
         <p class="form-note" id="enq-status" role="status" aria-live="polite"></p>

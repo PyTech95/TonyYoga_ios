@@ -282,5 +282,11 @@
   "lib.challenge_intro": "Les vidéos originales de Tony, tournées à San Francisco — là où la pratique a commencé.",
   "lib.core_intro": "Les nouvelles vidéos de Tony, tournées en 2026 — la pratique telle qu'il l'enseigne aujourd'hui.",
   "lib.challenge_short": "Yoga Challenge",
-  "lib.core_short": "Core"
+  "lib.core_short": "Core",
+  "cookie.text": "Nous utilisons des cookies Google Analytics pour savoir quelles pages aident nos visiteurs. Ils ne sont déposés que si vous les acceptez.",
+  "cookie.accept": "Accepter",
+  "cookie.decline": "Refuser",
+  "cookie.privacy": "Politique de confidentialité",
+  "cookie.settings": "Paramètres des cookies",
+  "cookie.title": "Cookies"
 }

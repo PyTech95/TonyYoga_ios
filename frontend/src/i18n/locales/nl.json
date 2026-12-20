@@ -282,5 +282,11 @@
   "lib.challenge_intro": "Tony's originele video's, opgenomen in San Francisco — waar de beoefening begon.",
   "lib.core_intro": "Tony's nieuwe video's, opgenomen in 2026 — de beoefening zoals hij die nu onderwijst.",
   "lib.challenge_short": "Yoga Challenge",
-  "lib.core_short": "Core"
+  "lib.core_short": "Core",
+  "cookie.text": "We gebruiken Google Analytics-cookies om te zien welke pagina's onze bezoekers helpen. Ze worden alleen geplaatst als je ze accepteert.",
+  "cookie.accept": "Accepteren",
+  "cookie.decline": "Weigeren",
+  "cookie.privacy": "Privacybeleid",
+  "cookie.settings": "Cookie-instellingen",
+  "cookie.title": "Cookies"
 }

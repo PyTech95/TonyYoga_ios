@@ -282,5 +282,11 @@
   "lib.challenge_intro": "Oryginalne filmy Tony'ego, nagrane w San Francisco — tam, gdzie zaczęła się praktyka.",
   "lib.core_intro": "Nowe filmy Tony'ego, nagrane w 2026 roku — praktyka tak, jak uczy jej dziś.",
   "lib.challenge_short": "Yoga Challenge",
-  "lib.core_short": "Core"
+  "lib.core_short": "Core",
+  "cookie.text": "Używamy plików cookie Google Analytics, aby wiedzieć, które strony pomagają naszym gościom. Zapisujemy je tylko wtedy, gdy je zaakceptujesz.",
+  "cookie.accept": "Akceptuję",
+  "cookie.decline": "Odrzucam",
+  "cookie.privacy": "Polityka prywatności",
+  "cookie.settings": "Ustawienia plików cookie",
+  "cookie.title": "Pliki cookie"
 }

@@ -5,9 +5,7 @@ import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import { useSeo, SITE_URL } from "@/lib/seo";
 import { useSeoConfig } from "@/lib/siteData";
-import {
-  REGIONS, PAGES, locationPath, hoursFromBase, breadcrumbJsonLd, mergeLocations, pageMeta,
-} from "@/seo/seoData.mjs";
+import { REGIONS, PAGES, locationPath, hoursFromBase, breadcrumbJsonLd, mergeLocations, pageMeta, pageUrl } from "@/seo/seoData.mjs";
 
 const page = PAGES["/locations"];
 
@@ -108,11 +106,11 @@ export default function Locations() {
       "@context": "https://schema.org",
       "@graph": [
         {
-          "@type": "CollectionPage", "@id": `${SITE_URL}/locations`, url: `${SITE_URL}/locations`, name: meta.title, description: meta.description,
+          "@type": "CollectionPage", "@id": pageUrl(SITE_URL, "/locations"), url: pageUrl(SITE_URL, "/locations"), name: meta.title, description: meta.description,
           isPartOf: { "@id": `${SITE_URL}/#website` },
           mainEntity: {
             "@type": "ItemList",
-            itemListElement: LOCATIONS.map((l, i) => ({ "@type": "ListItem", position: i + 1, name: `Online yoga classes in ${l.city}`, url: `${SITE_URL}${locationPath(l.slug)}` })),
+            itemListElement: LOCATIONS.map((l, i) => ({ "@type": "ListItem", position: i + 1, name: `Online yoga classes in ${l.city}`, url: pageUrl(SITE_URL, locationPath(l.slug)) })),
           },
         },
         breadcrumbJsonLd(SITE_URL, [{ name: "Home", path: "/" }, { name: "Locations", path: "/locations" }]),

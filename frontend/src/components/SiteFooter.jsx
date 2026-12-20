@@ -7,6 +7,7 @@ import { api } from "@/lib/api";
 import Logo from "@/components/Logo";
 import { locationPath, mergeLocations } from "@/seo/seoData.mjs";
 import { useCmsPages, useSeoConfig } from "@/lib/siteData";
+import { analyticsActive, openCookieSettings } from "@/lib/cookieChoice";
 
 // Popular cities linked from every website footer (helps people and search engines
 // find the city pages). The full list lives on /locations.
@@ -127,6 +128,7 @@ export default function SiteFooter() {
           <Link to="/withdraw" data-testid="footer-withdraw" className="text-white/60 hover:text-white transition">Withdraw from a purchase</Link>
           <Link to="/privacy" data-testid="footer-privacy" className="text-white/60 hover:text-white transition">Privacy</Link>
           <Link to="/terms" data-testid="footer-terms" className="text-white/60 hover:text-white transition">Terms</Link>
+          {analyticsActive() && <button type="button" onClick={openCookieSettings} data-testid="footer-cookies" className="text-white/60 hover:text-white transition">{t("cookie.settings", "Cookie settings")}</button>}
           <Link to="/account-deletion" data-testid="footer-account-deletion" className="text-white/60 hover:text-white transition">Delete account</Link>
           <Link to="/support" data-testid="footer-support" className="text-white/60 hover:text-white transition">Support</Link>
           <Link to="/home" className="text-white/60 hover:text-white transition">{t("mkt.student_signin")}</Link>

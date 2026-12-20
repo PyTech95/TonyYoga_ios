@@ -282,5 +282,11 @@
   "lib.challenge_intro": "サンフランシスコで撮影されたトニーのオリジナルビデオ — 練習が始まった場所です。",
   "lib.core_intro": "2026年に撮影されたトニーの新しいビデオ — 現在の彼の教え方そのままの練習です。",
   "lib.challenge_short": "Yoga Challenge",
-  "lib.core_short": "Core"
+  "lib.core_short": "Core",
+  "cookie.text": "どのページが訪問者の役に立っているかを知るために Google アナリティクスの Cookie を使用します。同意した場合にのみ設定されます。",
+  "cookie.accept": "同意する",
+  "cookie.decline": "拒否する",
+  "cookie.privacy": "プライバシーポリシー",
+  "cookie.settings": "Cookie 設定",
+  "cookie.title": "Cookie"
 }

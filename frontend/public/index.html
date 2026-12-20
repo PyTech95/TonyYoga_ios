@@ -16,6 +16,33 @@
         <link rel="preload" href="%PUBLIC_URL%/fonts/fraunces-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin />
         <link rel="stylesheet" href="%PUBLIC_URL%/fonts/fonts.css" />
         <title>TonYoga™ — Slow down. Breathe in. Begin again.</title>
+        <!-- Google Analytics 4 (G-SGWZ5GDB8B) — website only: never inside the iPhone / Android app,
+             whose pages come from "localhost". Google Consent Mode v2: analytics cookies stay off
+             until the visitor accepts in the cookie bar (src/components/CookieConsent.jsx); the
+             choice is kept in localStorage "ty_cookie_choice". Global Privacy Control = decline. -->
+        <script>
+            (function () {
+                var GA_ID = "G-SGWZ5GDB8B";
+                var cap = window.Capacitor;
+                if (!/(^|\.)tonyoga\.com$/i.test(location.hostname) || (cap && cap.isNativePlatform && cap.isNativePlatform())) return;
+                var choice = null;
+                try { choice = localStorage.getItem("ty_cookie_choice"); } catch (e) {}
+                var gpc = navigator.globalPrivacyControl === true;
+                window.dataLayer = window.dataLayer || [];
+                window.gtag = function () { window.dataLayer.push(arguments); };
+                window.gtag("consent", "default", {
+                    analytics_storage: choice === "accepted" && !gpc ? "granted" : "denied",
+                    ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied"
+                });
+                window.gtag("js", new Date());
+                window.gtag("config", GA_ID);
+                window.__tyAnalytics = GA_ID;
+                var s = document.createElement("script");
+                s.async = true;
+                s.src = "https://www.googletagmanager.com/gtag/js?id=" + GA_ID;
+                document.head.appendChild(s);
+            })();
+        </script>
     </head>
     <body>
         <noscript>You need to enable JavaScript to run this app.</noscript>
