@@ -204,7 +204,7 @@
   "faq.eyebrow": "Preguntas frecuentes",
   "faq.title": "Antes de empezar.",
   "faq.q1": "Soy principiante total — ¿esto es para mí?",
-  "faq.a1": "Sí. De hecho, el principiante tiene ventaja — no hay hábitos que desaprender. Empieza con Core 26 o Yoga Challenge 1 y ven a una clase en vivo. Te encontraré justo donde estás y te daré las modificaciones que necesites. Cada postura tiene un primer paso; empezamos ahí.",
+  "faq.a1": "Sí. De hecho, el principiante tiene ventaja — no hay hábitos que desaprender. Empieza con Core 26 2.0 y ven a una clase en vivo. Te encontraré justo donde estás y te daré las modificaciones que necesites. Cada postura tiene un primer paso; empezamos ahí.",
   "faq.q2": "¿Tengo que asistir a las clases de Zoom en directo?",
   "faq.a2": "No. En directo es más cálido — puedes preguntar y yo puedo corregirte — pero cada clase se añade a tu biblioteca en un día. Míralas una vez o diez. A la práctica no le importa.",
   "faq.q3": "¿Cuál es la diferencia entre las series Yoga Challenge y Core?",
@@ -1478,5 +1478,12 @@
   "cookie.decline": "Rechazar",
   "cookie.privacy": "Política de privacidad",
   "cookie.settings": "Configuración de cookies",
-  "cookie.title": "Cookies"
+  "cookie.title": "Cookies",
+  "appband.eyebrow": "La app de TonYoga",
+  "appband.title": "Lleva las clases de Tony contigo",
+  "appband.text": "Clases en directo, la videoteca y tu práctica en el bolsillo, en iPhone y Android.",
+  "marketing.nav_journal": "Blog",
+  "mkt.journal_eyebrow": "Del blog",
+  "mkt.journal_title": "Notas sobre la práctica",
+  "mkt.journal_all": "Todas las entradas"
 }

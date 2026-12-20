@@ -42,7 +42,7 @@ function Nav({ onOpenApp }) {
     { href: "#programs", label: t("marketing.nav_programs") },
     { href: "#retreats", label: t("marketing.nav_retreats") },
     { href: "#faq", label: t("marketing.nav_faq") },
-    { href: "#join", label: t("marketing.nav_join") },
+    { to: "/news", label: t("marketing.nav_journal", "Journal") },
   ];
   // Pages marked "Show in website menu" in Admin → Custom pages (About, Services…).
   const pages = useCmsPages().filter((p) => p.show_in_header).map((p) => ({ to: `/${p.slug}`, label: p.menu_label || p.title }));
@@ -57,8 +57,9 @@ function Nav({ onOpenApp }) {
           <Logo onDark={!scrolled} className="h-[60px] w-[60px] sm:h-[79px] sm:w-[79px]" />
         </a>
         <nav className={`hidden ${bp === "xl" ? "xl:flex gap-6" : "lg:flex gap-8"} items-center`} data-testid="marketing-nav-links">
-          {items.map((i) => (
-            <a key={i.href} href={i.href} data-testid={`marketing-nav-${i.href.slice(1)}`} className="text-sm text-[#545E56] hover:text-[#B25A45] transition">{i.label}</a>
+          {items.map((i) => (i.to
+            ? <Link key={i.to} to={i.to} data-testid={`marketing-nav-${i.to.slice(1)}`} className="text-sm text-[#545E56] hover:text-[#B25A45] transition">{i.label}</Link>
+            : <a key={i.href} href={i.href} data-testid={`marketing-nav-${i.href.slice(1)}`} className="text-sm text-[#545E56] hover:text-[#B25A45] transition">{i.label}</a>
           ))}
           {pages.map((p) => (
             <Link key={p.to} to={p.to} data-testid={`marketing-nav-page${p.to.replace("/", "-")}`} className="text-sm text-[#545E56] hover:text-[#B25A45] transition">{p.label}</Link>
@@ -80,7 +81,9 @@ function Nav({ onOpenApp }) {
         <div className={`${bp === "xl" ? "xl:hidden" : "lg:hidden"} bg-[#FAFAF7] border-b border-[#E5E6DF] px-4 sm:px-6 py-4`} data-testid="mobile-menu">
           <ul className="space-y-3">
             {items.map((i) => (
-              <li key={i.href}><a href={i.href} data-testid={`mobile-marketing-nav-${i.href.slice(1)}`} onClick={() => setOpen(false)} className="block py-2 text-[#1C221F] font-medium">{i.label}</a></li>
+              <li key={i.to || i.href}>{i.to
+                ? <Link to={i.to} data-testid={`mobile-marketing-nav-${i.to.slice(1)}`} onClick={() => setOpen(false)} className="block py-2 text-[#1C221F] font-medium">{i.label}</Link>
+                : <a href={i.href} data-testid={`mobile-marketing-nav-${i.href.slice(1)}`} onClick={() => setOpen(false)} className="block py-2 text-[#1C221F] font-medium">{i.label}</a>}</li>
             ))}
             {pages.map((p) => (
               <li key={p.to}><Link to={p.to} onClick={() => setOpen(false)} data-testid={`mobile-marketing-nav-page${p.to.replace("/", "-")}`} className="block py-2 text-[#1C221F] font-medium">{p.label}</Link></li>
@@ -136,7 +139,7 @@ function Hero({ onOpenApp, ready, heroImg, heroVideo }) {
   return (
     <section id="top" className="relative overflow-hidden pt-[7.5rem] sm:pt-[9.75rem] lg:pt-32">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 grid lg:grid-cols-2 gap-8 lg:gap-16 items-center lg:min-h-[80vh]">
-        <div className="animate-fade-up order-2 lg:order-1">
+        <div className="animate-fade-up order-1 min-w-0">
           <div className="eyebrow mb-3 sm:mb-4">{t("mkt.hero_eyebrow")}</div>
           <h1 className="serif text-4xl sm:text-5xl lg:text-7xl leading-[1.02] font-medium mb-4 sm:mb-6" data-testid="hero-title">
             {t("mkt.hero_t1")}<br/>{t("mkt.hero_t2")}<br/><span className="text-[#B25A45]">{t("mkt.hero_t3")}</span>
@@ -152,6 +155,16 @@ function Hero({ onOpenApp, ready, heroImg, heroVideo }) {
               <Download className="h-4 w-4" /> {t("marketing.open_app")}
             </button>
           </div>
+          {facts.next && nextLabel && (
+            <Link to={`/schedule/${facts.next.id}`} data-testid="hero-next-class-phone" className="lg:hidden mt-5 flex w-full items-center gap-3 rounded-2xl bg-[#1C221F] text-[#FAFAF7] px-4 py-3 max-w-md">
+              <CalendarCheck className="h-5 w-5 text-[#E0A38F] shrink-0" />
+              <span className="min-w-0 flex-1">
+                <span className="block text-[10px] font-bold uppercase tracking-[0.16em] text-[#E0A38F]">{t("mkt.next_live", "Next live class")}</span>
+                <span className="block text-sm font-semibold truncate">{facts.next.title} · {nextLabel}</span>
+              </span>
+              <ArrowRight className="h-4 w-4 shrink-0 text-white/70" />
+            </Link>
+          )}
           <div className="mt-8 sm:mt-10 flex items-center gap-6 sm:gap-8">
             {stats.map(([n, l]) => (
               <div key={l} data-testid={`hero-stat-${l}`}>
@@ -161,7 +174,7 @@ function Hero({ onOpenApp, ready, heroImg, heroVideo }) {
             ))}
           </div>
         </div>
-        <div className="relative animate-fade-up animate-delay-2 order-1 lg:order-2 max-w-md mx-auto lg:max-w-none w-full">
+        <div className="relative animate-fade-up animate-delay-2 order-2 max-w-sm sm:max-w-md mx-auto lg:max-w-none w-full">
           <HeroMedia ready={ready} heroImg={heroImg} heroVideo={heroVideo} />
           {facts.next && nextLabel && (
             <Link to={`/schedule/${facts.next.id}`} data-testid="hero-next-class" className="hidden lg:block absolute -left-6 -bottom-6 w-56 rounded-2xl bg-[#1C221F] text-[#FAFAF7] p-5 shadow-2xl hover:bg-[#262D29] transition">
@@ -316,43 +329,6 @@ function Retreats() {
   );
 }
 
-function AppCTA({ onOpenApp, img }) {
-  const { t } = useTranslation();
-  const features = [t("appf.1"), t("appf.2"), t("appf.3"), t("appf.4"), t("appf.5"), t("appf.6")];
-  return (
-    <section className="mx-auto max-w-6xl px-4 sm:px-6 py-14 sm:py-20 lg:py-24">
-      <div className="rounded-2xl sm:rounded-3xl bg-[#1C221F] text-[#FAFAF7] p-6 sm:p-10 lg:p-16 grid md:grid-cols-2 gap-8 md:gap-10 items-center">
-        <div>
-          <div className="eyebrow !text-[#B25A45] mb-3">{t("mkt.appcta_eyebrow")}</div>
-          <h2 className="serif text-3xl sm:text-4xl lg:text-5xl leading-tight mb-4">{t("mkt.appcta_t1")}<br/>{t("mkt.appcta_t2")}</h2>
-          <p className="text-white/70 leading-relaxed mb-6 max-w-md text-sm sm:text-base">{t("mkt.appcta_sub")}</p>
-          <div className="flex flex-wrap gap-3">
-            <button onClick={onOpenApp} data-testid="cta-open-app-primary" className="pill !bg-[#B25A45] !text-white">
-              <Download className="h-4 w-4" /> {t("marketing.open_app")}
-            </button>
-            <span className="text-xs text-white/50 self-center">iOS · Android · Desktop</span>
-          </div>
-        </div>
-        {img ? (
-          <div className="rounded-2xl overflow-hidden aspect-[4/3] bg-white/5">
-            <img data-cms="site_images:app_cta" src={contentImageUrl(img)} alt="Get the app" className="h-full w-full object-cover" data-testid="appcta-image" />
-          </div>
-        ) : (
-          <ul className="space-y-3" data-testid="app-features">
-            {features.map((f) => (
-              <li key={f} className="flex items-start gap-3">
-                <div className="mt-0.5 h-5 w-5 rounded-full bg-[#B25A45] flex items-center justify-center shrink-0">
-                  <Check className="h-3 w-3 text-white" />
-                </div>
-                <span className="text-white/85">{f}</span>
-              </li>
-            ))}
-          </ul>
-        )}
-      </div>
-    </section>
-  );
-}
 
 function BestSellers() {
   const [items, setItems] = useState([]);
@@ -707,6 +683,45 @@ function TeacherTrainingBanner({ img }) {
 
 const HOME_LD = { "@context": "https://schema.org", "@graph": [faqJsonLd(SITE_FAQ)] };
 
+// Latest posts from Admin → Journal & news. Left out until something is published.
+function JournalTeaser() {
+  const { t, i18n } = useTranslation();
+  const [rows, setRows] = useState([]);
+  useEffect(() => { api.get("/news?limit=3").then(({ data }) => setRows(Array.isArray(data) ? data.slice(0, 3) : [])).catch(() => {}); }, []);
+  if (!rows.length) return null;
+  return (
+    <section id="journal" className="mx-auto max-w-6xl px-4 sm:px-6 py-14 sm:py-20" data-testid="home-journal">
+      <div className="mb-6 sm:mb-8 flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <div className="eyebrow mb-2">{t("mkt.journal_eyebrow", "From the Journal")}</div>
+          <h2 className="serif text-3xl sm:text-4xl leading-tight">{t("mkt.journal_title", "Notes on the practice")}</h2>
+        </div>
+        <Link to="/news" data-testid="home-journal-all" className="inline-flex items-center gap-1 text-sm font-semibold text-[#B25A45] hover:underline">{t("mkt.journal_all", "All posts")} <ArrowRight className="h-4 w-4" /></Link>
+      </div>
+      <ul className="grid gap-4 sm:gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {rows.map((n) => (
+          <li key={n.id}>
+            <Link to={`/news/${n.slug}`} data-testid={`home-journal-${n.slug}`} className="group flex h-full flex-col rounded-3xl overflow-hidden bg-white border border-[#E5E6DF] hover:border-[#B25A45] transition-colors">
+              {n.cover_image && (
+                <div className="aspect-[16/10] overflow-hidden bg-[#F2F2EC]">
+                  <img src={contentImageUrl(n.cover_image)} alt="" loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
+                </div>
+              )}
+              <div className="p-5 flex flex-1 flex-col">
+                <div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#839682]">
+                  {new Date(n.published_at || n.created_at).toLocaleDateString(i18n.language || undefined, { day: "numeric", month: "short", year: "numeric" })}
+                </div>
+                <h3 className="serif text-xl leading-snug mt-1.5 group-hover:text-[#B25A45] transition-colors">{n.title}</h3>
+                {n.excerpt && <p className="text-sm text-[#545E56] mt-2 leading-relaxed clamp-3">{n.excerpt}</p>}
+              </div>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
 export default function Marketing() {
   usePageSeo("/", { jsonLd: HOME_LD });
   const [siteImages, setSiteImages] = useState({});
@@ -742,8 +757,8 @@ export default function Marketing() {
       <HeroTestimonial />
       <StudentTestimonials />
       <InlineSignup />
+      <JournalTeaser />
       <FAQ />
-      <AppCTA onOpenApp={openApp} img={siteImages.app_cta} />
       <InstagramReels />
       <SiteFooter />
     </div>

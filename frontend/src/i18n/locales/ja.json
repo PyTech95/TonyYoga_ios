@@ -288,5 +288,12 @@
   "cookie.decline": "拒否する",
   "cookie.privacy": "プライバシーポリシー",
   "cookie.settings": "Cookie 設定",
-  "cookie.title": "Cookie"
+  "cookie.title": "Cookie",
+  "appband.eyebrow": "TonYoga アプリ",
+  "appband.title": "トニーのクラスをいつでも一緒に",
+  "appband.text": "ライブクラス、ビデオライブラリ、あなたの練習をポケットに — iPhone と Android で。",
+  "marketing.nav_journal": "ブログ",
+  "mkt.journal_eyebrow": "ブログより",
+  "mkt.journal_title": "練習についてのノート",
+  "mkt.journal_all": "すべての記事"
 }

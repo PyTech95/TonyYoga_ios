@@ -288,5 +288,12 @@
   "cookie.decline": "Отклонить",
   "cookie.privacy": "Политика конфиденциальности",
   "cookie.settings": "Настройки cookie",
-  "cookie.title": "Файлы cookie"
+  "cookie.title": "Файлы cookie",
+  "appband.eyebrow": "Приложение TonYoga",
+  "appband.title": "Занятия с Тони всегда с собой",
+  "appband.text": "Живые занятия, видеотека и ваша практика в кармане — на iPhone и Android.",
+  "marketing.nav_journal": "Блог",
+  "mkt.journal_eyebrow": "Из блога",
+  "mkt.journal_title": "Заметки о практике",
+  "mkt.journal_all": "Все записи"
 }

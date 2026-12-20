@@ -67,7 +67,6 @@ html.ty-native a { -webkit-touch-callout: none; }
 body.ty-typing [data-testid="bottom-nav"],
 body.ty-typing .ty-assistant-launcher,
 body.ty-typing .ty-assistant-teaser,
-body.ty-typing .ty-download-dock { display: none !important; }
 
 /* An image that fails to load (offline, removed file) shows a calm placeholder
    instead of the browser's broken-image icon and alt text spilling over cards. */

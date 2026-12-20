@@ -101,7 +101,7 @@ if (G.default_description) ORG.description = G.default_description;
 const SITE_GRAPH = { "@context": "https://schema.org", "@graph": [ORG, S.founderJsonLd(SITE_URL), S.websiteJsonLd(SITE_URL)] };
 
 const NAV = [
-  ["/", "Home"], ["/schedule", "Live class schedule"], ["/programs", "The Core Series"], ["/private-sessions", "Private sessions"],
+  ["/", "Home"], ["/schedule", "Live class schedule"], ["/programs", "Video Library"], ["/private-sessions", "Private sessions"],
   ["/workshops", "Retreats in Málaga"], ["/teacher-training", "Teacher training"], ["/memberships", "Membership"], ["/passes", "Class passes"],
   ["/meditations", "Meditation & breathwork"], ["/asanas", "Asana index"], ["/discover", "Discover"], ["/shop", "Shop"],
   ["/find-your-path", "Find your path quiz"], ["/locations", "Locations"], ["/support", "Support"],
@@ -257,6 +257,7 @@ for (const [route, page] of Object.entries(S.PAGES)) {
   const meta = S.pageMeta("/locations", SEO);
   const ref = new Date();
   let body = `<h1>${esc(page.h1)}</h1>${page.intro.map((p) => `<p>${esc(p)}</p>`).join("")}`;
+  body += `<section><h2>Online yoga classes by country</h2><ul>${S.COUNTRY_GUIDES.map((g) => `<li><a href="${S.countryPath(g.slug)}">${esc(g.h1)}</a> — ${esc(g.description)}</li>`).join("")}</ul></section>`;
   for (const r of S.REGIONS) {
     const here = LOCS.filter((x) => x.region === r.key);
     if (!here.length) continue;
@@ -281,7 +282,8 @@ for (const l of LOCS) {
   const meta = S.locationMeta(l);
   const ref = new Date();
   const ex = S.exampleTimes(l, ref);
-  let body = `<p><a href="/">Home</a> › <a href="/locations">Locations</a> › ${esc(l.city)}</p>`;
+  const guide = S.guideForCountry(l.countryCode);
+  let body = `<p><a href="/">Home</a> › <a href="/locations">Locations</a> › ${guide ? `<a href="${S.countryPath(guide.slug)}">${esc(guide.name)}</a> › ` : ""}${esc(l.city)}</p>`;
   body += `<h1>${esc(meta.h1)}</h1>${S.locationIntro(l).map((p) => `<p>${esc(p)}</p>`).join("")}`;
   body += `<section><h2>Class times in ${esc(l.city)}</h2><p>${esc(S.offsetSentence(l, ref))} Time zone: ${esc(S.timeZoneLabel(l, ref))}.</p>`;
   if (l.slug !== "malaga") body += `<table><caption>For example</caption><tbody>${ex.map((e) => `<tr><td>${e.base} in Málaga</td><td>${e.local} in ${esc(l.city)}</td></tr>`).join("")}</tbody></table>`;
@@ -292,9 +294,33 @@ for (const l of LOCS) {
 <li><a href="/private-sessions">Private sessions</a> — one-to-one with Tony over Zoom.</li>
 <li><a href="/workshops">Retreats in Málaga</a> — small groups of up to sixteen students.</li></ul></section>`;
   body += faqHtml(S.locationFaq(l), `Questions from students in ${l.city}`);
-  body += `<section><h2>Online yoga classes near ${esc(l.city)}</h2><p>${S.nearbyLocations(l, 6, LOCS).map((n) => `<a href="${S.locationPath(n.slug)}">Yoga in ${esc(n.city)}</a>`).join(" · ")}</p></section>`;
+  body += `<section><h2>Online yoga classes near ${esc(l.city)}</h2><p>${S.nearbyLocations(l, 6, LOCS).map((n) => `<a href="${S.locationPath(n.slug)}">Yoga in ${esc(n.city)}</a>`).join(" · ")}${guide ? ` · <a href="${S.countryPath(guide.slug)}">All of ${esc(guide.name)}</a>` : ""}</p></section>`;
   const jsonLd = [S.locationJsonLd(l, SITE_URL)];
   write(S.locationPath(l.slug), renderHtml({ route: S.locationPath(l.slug), title: meta.title, description: meta.description, jsonLd, body }));
+}
+
+// --- country pages (/locations/<country>) -------------------------------------------
+for (const g of S.COUNTRY_GUIDES) {
+  const cities = S.citiesOfCountry(g, LOCS);
+  if (!cities.length) continue;
+  const ref = new Date();
+  const faqs = S.countryFaq(g);
+  let body = `<p><a href="/">Home</a> › <a href="/locations">Locations</a> › ${esc(g.name)}</p>`;
+  body += `<h1>${esc(g.h1)}</h1>${g.intro.map((p) => `<p>${esc(p)}</p>`).join("")}`;
+  body += `<ul>${g.facts.map((f) => `<li>${esc(f)}</li>`).join("")}</ul>`;
+  body += `<section><h2>Online yoga classes by city in ${esc(g.name)}</h2><ul>${cities.map((l) => {
+    const h = S.hoursFromBase(l.timeZone, ref);
+    const diff = h === 0 ? "same time as Málaga" : `${Math.abs(h)} h ${h > 0 ? "ahead of" : "behind"} Málaga`;
+    return `<li><a href="${S.locationPath(l.slug)}">Online yoga classes in ${esc(l.city)}</a> — ${esc(l.state || l.country)}, ${diff}.${l.note ? ` ${esc(l.note)}` : ""}</li>`;
+  }).join("")}</ul></section>`;
+  body += `<section><h2>Ways to practise with Tony from ${esc(g.name)}</h2><ul>
+<li><a href="/schedule">Live classes on Zoom</a> — recordings are in your library within a day.</li>
+<li><a href="/programs">The Video Library</a> — the original Yoga Challenge series and the new Core series, on demand.</li>
+<li><a href="/private-sessions">Private sessions</a> — one-to-one with Tony over Zoom.</li>
+<li><a href="/workshops">Retreats in Málaga</a> — small groups of up to sixteen students.</li></ul></section>`;
+  body += faqHtml(faqs, `Questions from students in ${g.name}`);
+  body += `<section><h2>Online yoga with Tony in other countries</h2><p>${S.COUNTRY_GUIDES.filter((x) => x.slug !== g.slug).map((x) => `<a href="${S.countryPath(x.slug)}">${esc(x.name)}</a>`).join(" · ")}</p></section>`;
+  write(S.countryPath(g.slug), renderHtml({ route: S.countryPath(g.slug), title: g.title, description: g.description, jsonLd: [S.countryJsonLd({ ...g, faq: faqs }, cities, SITE_URL)], body }));
 }
 
 // --- custom pages (Admin → Custom pages) -------------------------------------------
@@ -377,6 +403,7 @@ for (const [route, page] of Object.entries(S.PAGES)) {
 }
 for (const p of CMS) if (!p.noindex) push(`/${p.slug}`, 0.7, "monthly");
 for (const n of NEWS) push(`/news/${n.slug}`, 0.6, "monthly");
+for (const g of S.COUNTRY_GUIDES) if (S.citiesOfCountry(g, LOCS).length) push(S.countryPath(g.slug), 0.8, "weekly");
 for (const l of LOCS) push(S.locationPath(l.slug), 0.7, "weekly");
 for (const p of PROGRAMS) push(`/programs/${p.id}`, 0.8, "weekly");
 for (const w of RETREATS) push(`/workshops/${w.id}`, 0.7, "weekly");
@@ -422,7 +449,8 @@ L.push(
   "Key facts:",
   `- Teacher: ${S.FOUNDER.name} — ${S.FOUNDER.description}`,
   "- Lineage: Ghosh lineage hatha yoga (Kolkata), teaching since 1986.",
-  "- Programs: Core 26+ (beginner foundation), Core 40 (intermediate), Core 84 (the full Ghosh system of 84 asanas, for practitioners with 3+ years).",
+  "- Video Library: the Yoga Challenge series — Tony's original videos, filmed in San Francisco: Yoga Challenge 1 (26 postures), 2 (40 postures) and 3 (the 84 asanas) — and the Core series, the same practice filmed again in 2026: Core 26 2.0 (beginners, about 45 minutes) and Core 40 2.0.",
+  `- Where: online from anywhere; written guides for ${S.COUNTRY_GUIDES.map((g) => g.name).join(", ")}, and pages for ${LOCS.length} cities with class times in local time.`,
   "- Live classes: on Zoom from Málaga; book a single class, use a class pass or join with a membership (cancel anytime).",
   "- Private sessions: one-to-one with Tony on Zoom, single sessions or packages.",
   "- Retreats: small groups of up to sixteen students in Málaga, Spain; €500 deposit, refundable up to 60 days before.",
@@ -452,6 +480,8 @@ if (NEWS.length) {
   for (const n of NEWS.slice(0, 30)) L.push(`- [${n.title}](${S.pageUrl(SITE_URL, `/news/${n.slug}`)}): ${plain(n.excerpt || n.body, 200)}`);
 }
 L.push("", "## Online classes by location");
+L.push("", "### By country");
+for (const g of S.COUNTRY_GUIDES) L.push(`- [${g.h1}](${S.pageUrl(SITE_URL, S.countryPath(g.slug))}): ${g.description}`);
 for (const r of S.REGIONS) {
   if (!LOCS.some((x) => x.region === r.key)) continue;
   L.push("", `### ${r.label}`);

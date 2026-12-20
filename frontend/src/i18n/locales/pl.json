@@ -288,5 +288,12 @@
   "cookie.decline": "Odrzucam",
   "cookie.privacy": "Polityka prywatności",
   "cookie.settings": "Ustawienia plików cookie",
-  "cookie.title": "Pliki cookie"
+  "cookie.title": "Pliki cookie",
+  "appband.eyebrow": "Aplikacja TonYoga",
+  "appband.title": "Zabierz zajęcia Tony'ego ze sobą",
+  "appband.text": "Zajęcia na żywo, wideoteka i Twoja praktyka w kieszeni — na iPhonie i Androidzie.",
+  "marketing.nav_journal": "Blog",
+  "mkt.journal_eyebrow": "Z bloga",
+  "mkt.journal_title": "Notatki o praktyce",
+  "mkt.journal_all": "Wszystkie wpisy"
 }

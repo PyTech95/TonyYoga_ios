@@ -288,5 +288,12 @@
   "cookie.decline": "拒绝",
   "cookie.privacy": "隐私政策",
   "cookie.settings": "Cookie 设置",
-  "cookie.title": "Cookie"
+  "cookie.title": "Cookie",
+  "appband.eyebrow": "TonYoga 应用",
+  "appband.title": "随时随地跟 Tony 练习",
+  "appband.text": "直播课程、视频库和你的练习都在口袋里——支持 iPhone 和 Android。",
+  "marketing.nav_journal": "博客",
+  "mkt.journal_eyebrow": "来自博客",
+  "mkt.journal_title": "关于练习的笔记",
+  "mkt.journal_all": "全部文章"
 }

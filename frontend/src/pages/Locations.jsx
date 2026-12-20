@@ -5,7 +5,7 @@ import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import { useSeo, SITE_URL } from "@/lib/seo";
 import { useSeoConfig } from "@/lib/siteData";
-import { REGIONS, PAGES, locationPath, hoursFromBase, breadcrumbJsonLd, mergeLocations, pageMeta, pageUrl } from "@/seo/seoData.mjs";
+import { REGIONS, PAGES, locationPath, hoursFromBase, breadcrumbJsonLd, mergeLocations, pageMeta, pageUrl, COUNTRY_GUIDES, countryPath } from "@/seo/seoData.mjs";
 
 const page = PAGES["/locations"];
 
@@ -136,6 +136,18 @@ export default function Locations() {
             <span className="inline-flex items-center gap-1.5 rounded-full bg-white border border-[#E5E6DF] px-3 py-1.5"><Check className="h-3.5 w-3.5 text-[#B25A45]" /> Recordings within a day</span>
             <span className="inline-flex items-center gap-1.5 rounded-full bg-white border border-[#E5E6DF] px-3 py-1.5"><Clock className="h-3.5 w-3.5 text-[#B25A45]" /> Now {localClock("Europe/Madrid", now)} in Málaga</span>
           </div>
+          {/* One written guide per country (USA, UK, Spain, Italy, France, …). */}
+          <nav aria-label="Online yoga classes by country" className="mt-7" data-testid="locations-country-guides">
+            <div className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#839682] mb-2.5">By country</div>
+            <div className="flex flex-wrap gap-2">
+              {COUNTRY_GUIDES.map((g) => (
+                <Link key={g.slug} to={countryPath(g.slug)} data-testid={`locations-guide-${g.slug}`}
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[#1C221F] px-4 py-2 text-[13px] font-semibold text-white hover:bg-[#B25A45] transition-colors">
+                  <MapPin className="h-3.5 w-3.5" /> {g.name}
+                </Link>
+              ))}
+            </div>
+          </nav>
         </section>
 
         {/* Filters */}
@@ -212,11 +224,20 @@ export default function Locations() {
             <div className="space-y-10">
               {grouped.map(({ region, groups }) => (
                 <div key={region.key}>
+                  {region.key === "usa" && <Link to={countryPath("united-states")} data-testid="locations-group-guide-united-states" className="float-right mt-2 ml-3 text-[13px] font-semibold text-[#B25A45] hover:underline">Guide to the USA →</Link>}
                   <h2 className="serif text-2xl sm:text-3xl mb-5">{region.key === "usa" ? "Online yoga classes in the United States" : region.key === "europe" ? "Online yoga classes in Europe" : "Online yoga classes around the world"}</h2>
                   <div className="space-y-6">
                     {groups.map(([group, list]) => (
                       <div key={group}>
-                        <h3 className="eyebrow mb-3">{group}</h3>
+                        {(() => {
+                          // A country with its own guide gets a link to it next to its name.
+                          const guide = region.key !== "usa" && COUNTRY_GUIDES.find((g) => g.name === group);
+                          return guide ? (
+                            <h3 className="eyebrow mb-3 flex flex-wrap items-baseline gap-x-3 gap-y-1">{group}
+                              <Link to={countryPath(guide.slug)} data-testid={`locations-group-guide-${guide.slug}`} className="normal-case tracking-normal text-[12px] font-semibold text-[#B25A45] hover:underline">Guide to {group} →</Link>
+                            </h3>
+                          ) : <h3 className="eyebrow mb-3">{group}</h3>;
+                        })()}
                         <ul className="grid grid-cols-1 min-[440px]:grid-cols-2 lg:grid-cols-3 gap-3">
                           {list.map((l) => (
                             <li key={l.slug}>
@@ -253,7 +274,7 @@ export default function Locations() {
             <div>
               <div className="eyebrow !text-[#E7B9AC] mb-2">Wherever you are</div>
               <h2 className="serif text-2xl sm:text-3xl leading-tight">Live with Tony, or on demand when the time doesn't work.</h2>
-              <p className="mt-3 text-sm text-white/70 max-w-xl leading-relaxed">Every live class is added to your library within a day. Start with Core 26 or Yoga Challenge 1 if you are new — Tony meets you where you are.</p>
+              <p className="mt-3 text-sm text-white/70 max-w-xl leading-relaxed">Every live class is added to your library within a day. Start with Core 26 2.0 if you are new — Tony meets you where you are.</p>
             </div>
             <div className="flex flex-wrap gap-3">
               <Link to="/schedule" className="pill pill-primary">Live schedule <ArrowRight className="h-4 w-4" /></Link>
