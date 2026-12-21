@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { analyticsActive, gpcOn, readCookieChoice, saveCookieChoice, COOKIE_CHOICE_EVENT } from "@/lib/cookieChoice";
 import { LegalShell, H2, P, UL, CONTACT_EMAIL, LEGAL_NAME } from "./LegalShell";
 
 export default function Privacy() {
@@ -11,6 +12,13 @@ export default function Privacy() {
     setAnalyticsOff(value);
     window.dispatchEvent(new Event("tony-analytics-preference"));
   };
+  const [gaChoice, setGaChoice] = useState(readCookieChoice);
+  useEffect(() => {
+    const sync = () => setGaChoice(readCookieChoice());
+    window.addEventListener(COOKIE_CHOICE_EVENT, sync);
+    return () => window.removeEventListener(COOKIE_CHOICE_EVENT, sync);
+  }, []);
+  const gaOn = gaChoice === "accepted" && !gpcOn();
   return (
     <LegalShell
       testid="privacy-page"
@@ -41,7 +49,7 @@ export default function Privacy() {
       <P>We process your data under the following legal bases: <strong>performance of a contract</strong> (to provide the Service you signed up for), <strong>legitimate interests</strong> (to secure and improve the Service), <strong>consent</strong> (for optional marketing emails, which you can withdraw at any time), and <strong>legal obligation</strong> (to retain financial records for tax purposes).</P>
 
       <H2>4. Sharing & processors</H2>
-      <P>We share data only with trusted service providers who process it on our behalf, including: Apple (In-App Purchase transactions), Stripe and PayPal (eligible external payments), our email provider (transactional email), Printful (order fulfilment for physical goods), Zoom (live classes), and OpenAI (the AI assistant). Each processes data under its own agreement and only as needed to provide its service. We never sell your personal data.</P>
+      <P>We share data only with trusted service providers who process it on our behalf, including: Apple (In-App Purchase transactions), Stripe and PayPal (eligible external payments), our email provider (transactional email), Printful (order fulfilment for physical goods), Zoom (live classes), OpenAI (the AI assistant), and Google (website statistics with Google Analytics, only with your consent — see section 6). Each processes data under its own agreement and only as needed to provide its service. We never sell your personal data.</P>
 
       <H2>5. International transfers</H2>
       <P>Some processors may be located outside the European Economic Area. Where that happens, transfers are protected by appropriate safeguards such as the European Commission's Standard Contractual Clauses.</P>
@@ -51,6 +59,18 @@ export default function Privacy() {
       <div data-testid="privacy-usage-analytics" className="my-5 space-y-3 text-sm text-[#545E56]">
         <p>First-party usage analytics records public page categories, website or app platform, and available page-load times. A random tab-session identifier expires after 30 minutes of inactivity. Analytics events are automatically removed after 90 days and do not contain account details, IP addresses, search parameters or page record IDs. Do Not Track and Global Privacy Control signals disable this collection.</p>
         <label className="flex items-center gap-3"><input type="checkbox" data-testid="privacy-analytics-opt-out" checked={analyticsOff} onChange={e => setAnalyticsPreference(e.target.checked)} className="h-4 w-4" /> Disable usage analytics in this browser</label>
+      </div>
+
+      <div data-testid="privacy-google-analytics" className="my-5 space-y-3 text-sm text-[#545E56]">
+        <p>On the website (not in the apps) we also use Google Analytics 4, provided by Google Ireland Ltd., to see which pages are visited and how visitors find us. Google Analytics sets its cookies (<code>_ga</code>) only if you accept them in the cookie bar; until then Google receives only cookieless measurements without identifiers (Google Consent Mode). We do not use Google Analytics for advertising. A Global Privacy Control signal from your browser counts as "Decline".</p>
+        {analyticsActive() ? (
+          <p className="flex flex-wrap items-center gap-3">
+            <span data-testid="privacy-ga-status">Google Analytics cookies in this browser: <strong>{gaOn ? "accepted" : "off"}</strong></span>
+            <button type="button" data-testid="privacy-ga-toggle" onClick={() => saveCookieChoice(gaOn ? "declined" : "accepted")} className="rounded-full border border-[#1C221F]/25 px-4 py-1.5 text-[13px] font-semibold text-[#1C221F] hover:bg-[#1C221F]/5">
+              {gaOn ? "Turn off" : "Accept"}
+            </button>
+          </p>
+        ) : null}
       </div>
 
       <H2>7. Your rights</H2>

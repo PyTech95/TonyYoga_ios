@@ -5,13 +5,15 @@ import { Sparkles, MapPin, ArrowRight } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { api } from "@/lib/api";
 import Logo from "@/components/Logo";
-import { locationPath, mergeLocations } from "@/seo/seoData.mjs";
+import { locationPath, mergeLocations, COUNTRY_GUIDES, countryPath } from "@/seo/seoData.mjs";
 import { useCmsPages, useSeoConfig } from "@/lib/siteData";
+import { analyticsActive, openCookieSettings } from "@/lib/cookieChoice";
+import { AppDownloadBand } from "@/components/AppDownloads";
 
 // Popular cities linked from every website footer (helps people and search engines
 // find the city pages). The full list lives on /locations.
 const FOOTER_CITIES = {
-  europe: ["london", "madrid", "barcelona", "paris", "berlin", "amsterdam", "dublin", "malaga"],
+  europe: ["london", "madrid", "barcelona", "paris", "rome", "milan", "lisbon", "malaga"],
   usa: ["new-york", "los-angeles", "san-francisco", "chicago", "miami", "austin", "seattle", "boston"],
 };
 export default function SiteFooter() {
@@ -37,6 +39,8 @@ export default function SiteFooter() {
     finally { setSubmitting(false); }
   };
   return (
+    <>
+    <AppDownloadBand />
     <footer className="bg-[#1C221F] text-[#FAFAF7] py-12 sm:py-16" data-testid="site-footer" style={{ paddingBottom: "calc(3rem + var(--sab, 0px))" }}>
       <div className="mx-auto max-w-6xl px-4 sm:px-6 grid md:grid-cols-2 gap-8 md:gap-10">
         <div>
@@ -80,6 +84,15 @@ export default function SiteFooter() {
             <MapPin className="h-3.5 w-3.5" /> All locations <ArrowRight className="h-3.5 w-3.5" />
           </Link>
         </div>
+        <ul className="mb-6 flex flex-wrap gap-2" data-testid="footer-countries">
+          {COUNTRY_GUIDES.map((g) => (
+            <li key={g.slug}>
+              <Link to={countryPath(g.slug)} data-testid={`footer-country-${g.slug}`} className="inline-flex rounded-full border border-white/15 px-3.5 py-1.5 text-[13px] text-white/80 hover:border-[#B25A45] hover:text-white transition-colors">
+                Yoga in {g.short === "USA" || g.short === "UK" ? `the ${g.short}` : g.short}
+              </Link>
+            </li>
+          ))}
+        </ul>
         <div className="grid sm:grid-cols-2 gap-6">
           {[["europe", "Europe"], ["usa", "United States"]].map(([key, label]) => (
             <div key={key}>
@@ -120,6 +133,7 @@ export default function SiteFooter() {
             <Link key={p.slug} to={`/${p.slug}`} data-testid={`footer-page-${p.slug}`} className="text-white/60 hover:text-white transition">{p.menu_label || p.title}</Link>
           ))}
           <Link to="/locations" data-testid="footer-locations-link" className="text-white/60 hover:text-white transition">Locations</Link>
+          <Link to="/news" data-testid="footer-journal-link" className="text-white/60 hover:text-white transition">Journal</Link>
           {features.teachers && <Link to="/teachers" data-testid="footer-teachers" className="text-white/60 hover:text-white transition">Find a teacher</Link>}
           {features.hotels && <Link to="/hotels" data-testid="footer-hotels" className="text-white/60 hover:text-white transition">Hotels &amp; resorts</Link>}
           {features.gifts && <Link to="/gift" data-testid="footer-gift" className="text-white/60 hover:text-white transition">Gift a membership</Link>}
@@ -127,6 +141,7 @@ export default function SiteFooter() {
           <Link to="/withdraw" data-testid="footer-withdraw" className="text-white/60 hover:text-white transition">Withdraw from a purchase</Link>
           <Link to="/privacy" data-testid="footer-privacy" className="text-white/60 hover:text-white transition">Privacy</Link>
           <Link to="/terms" data-testid="footer-terms" className="text-white/60 hover:text-white transition">Terms</Link>
+          {analyticsActive() && <button type="button" onClick={openCookieSettings} data-testid="footer-cookies" className="text-white/60 hover:text-white transition">{t("cookie.settings", "Cookie settings")}</button>}
           <Link to="/account-deletion" data-testid="footer-account-deletion" className="text-white/60 hover:text-white transition">Delete account</Link>
           <Link to="/support" data-testid="footer-support" className="text-white/60 hover:text-white transition">Support</Link>
           <Link to="/home" className="text-white/60 hover:text-white transition">{t("mkt.student_signin")}</Link>
@@ -134,5 +149,6 @@ export default function SiteFooter() {
         </div>
       </div>
     </footer>
+    </>
   );
 }

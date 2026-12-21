@@ -282,5 +282,18 @@
   "lib.challenge_intro": "فيديوهات Tony الأصلية، صُوّرت في سان فرانسيسكو — حيث بدأت الممارسة.",
   "lib.core_intro": "فيديوهات Tony الجديدة، صُوّرت عام 2026 — الممارسة كما يعلّمها اليوم.",
   "lib.challenge_short": "Yoga Challenge",
-  "lib.core_short": "Core"
+  "lib.core_short": "Core",
+  "cookie.text": "نستخدم ملفات تعريف الارتباط من Google Analytics لمعرفة الصفحات التي تفيد زوارنا. لا يتم تعيينها إلا إذا وافقت عليها.",
+  "cookie.accept": "قبول",
+  "cookie.decline": "رفض",
+  "cookie.privacy": "سياسة الخصوصية",
+  "cookie.settings": "إعدادات ملفات تعريف الارتباط",
+  "cookie.title": "ملفات تعريف الارتباط",
+  "appband.eyebrow": "تطبيق TonYoga",
+  "appband.title": "خذ دروس توني معك",
+  "appband.text": "دروس مباشرة ومكتبة الفيديو وممارستك في جيبك — على iPhone وAndroid.",
+  "marketing.nav_journal": "المدونة",
+  "mkt.journal_eyebrow": "من المدونة",
+  "mkt.journal_title": "ملاحظات عن الممارسة",
+  "mkt.journal_all": "كل المقالات"
 }

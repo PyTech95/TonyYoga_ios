@@ -11,7 +11,7 @@ from fastapi import Request, HTTPException
 
 from core import api, db, require_role, now_utc, gen_id
 from credential_store import encrypt_secret, decrypt_secret
-from content_settings import TESTIMONIALS, content_defaults, validate_content, clear_content_overrides
+from content_settings import TESTIMONIALS, content_defaults, validate_content, clear_content_overrides, hide_sample_testimonials
 
 
 SETTINGS_DOC_ID = "global"
@@ -689,7 +689,7 @@ async def public_settings():
     # Public website address, so the mobile app can build shareable links
     # (certificates) instead of its internal https://localhost address.
     out["site_url"] = os.environ.get("FRONTEND_URL", "").strip().rstrip("/")
-    return out
+    return hide_sample_testimonials(out)
 
 
 @api.get("/admin/integrations/status")

@@ -282,5 +282,18 @@
   "lib.challenge_intro": "Оригинальные видео Тони, снятые в Сан-Франциско — там, где началась практика.",
   "lib.core_intro": "Новые видео Тони, снятые в 2026 году — практика так, как он преподаёт её сегодня.",
   "lib.challenge_short": "Yoga Challenge",
-  "lib.core_short": "Core"
+  "lib.core_short": "Core",
+  "cookie.text": "Мы используем файлы cookie Google Analytics, чтобы понимать, какие страницы полезны посетителям. Они сохраняются, только если вы согласитесь.",
+  "cookie.accept": "Принять",
+  "cookie.decline": "Отклонить",
+  "cookie.privacy": "Политика конфиденциальности",
+  "cookie.settings": "Настройки cookie",
+  "cookie.title": "Файлы cookie",
+  "appband.eyebrow": "Приложение TonYoga",
+  "appband.title": "Занятия с Тони всегда с собой",
+  "appband.text": "Живые занятия, видеотека и ваша практика в кармане — на iPhone и Android.",
+  "marketing.nav_journal": "Блог",
+  "mkt.journal_eyebrow": "Из блога",
+  "mkt.journal_title": "Заметки о практике",
+  "mkt.journal_all": "Все записи"
 }

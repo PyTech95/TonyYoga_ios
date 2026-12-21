@@ -10,15 +10,22 @@ import { useSeo, SITE_URL } from "@/lib/seo";
 import { useSeoConfig } from "@/lib/siteData";
 import {
   findLocation, locationMeta, locationIntro, locationFaq, locationJsonLd, offsetSentence, exampleTimes,
-  timeZoneLabel, nearbyLocations, locationPath, mergeLocations,
+  timeZoneLabel, nearbyLocations, locationPath, mergeLocations, findCountryGuide, guideForCountry, countryPath,
 } from "@/seo/seoData.mjs";
+import LocationCountry from "@/pages/LocationCountry";
 
 function fmt(iso, timeZone, opts) {
   try { return new Intl.DateTimeFormat(undefined, { timeZone, ...opts }).format(new Date(iso)); } catch { return ""; }
 }
 
+/** /locations/<slug>: a country guide (united-kingdom, italy, …) or a city page. */
 export default function LocationDetail() {
   const { slug } = useParams();
+  const guide = findCountryGuide(slug);
+  return guide ? <LocationCountry key={slug} guide={guide} /> : <CityPage key={slug} slug={slug} />;
+}
+
+function CityPage({ slug }) {
   const config = useSeoConfig();
   const list = useMemo(() => mergeLocations(config), [config]);
   const loc = findLocation(slug, list);
@@ -73,6 +80,7 @@ export default function LocationDetail() {
   const near = nearbyLocations(loc, 6, list);
   const tzLabel = timeZoneLabel(loc, now);
   const place = loc.state && loc.state !== loc.city ? `${loc.state}, United States` : loc.country;
+  const guide = guideForCountry(loc.countryCode);
   const openApp = () => window.dispatchEvent(new Event("tony-open-downloads"));
 
   const ways = [
@@ -92,6 +100,7 @@ export default function LocationDetail() {
             <nav aria-label="Breadcrumb" className="text-xs text-[#6B7269] mb-4">
               <Link to="/" className="hover:text-[#B25A45]">Home</Link> <span aria-hidden="true">›</span>{" "}
               <Link to="/locations" className="hover:text-[#B25A45]">Locations</Link> <span aria-hidden="true">›</span>{" "}
+              {guide && <><Link to={countryPath(guide.slug)} data-testid="location-country-link" className="hover:text-[#B25A45]">{guide.name}</Link> <span aria-hidden="true">›</span>{" "}</>}
               <span className="text-[#1C221F]">{loc.city}</span>
             </nav>
             <div className="eyebrow mb-3">{place} · Online</div>
@@ -213,6 +222,7 @@ export default function LocationDetail() {
                 Yoga in {n.city}
               </Link>
             ))}
+            {guide && <Link to={countryPath(guide.slug)} className="rounded-full px-3.5 py-2 text-[13px] font-semibold text-[#B25A45] hover:underline">All of {guide.name} →</Link>}
             <Link to="/locations" className="rounded-full px-3.5 py-2 text-[13px] font-semibold text-[#B25A45] hover:underline">All locations →</Link>
           </div>
         </section>

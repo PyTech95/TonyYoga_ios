@@ -38,6 +38,28 @@ def safe_url(value, *, link=False):
     return value
 
 
+def is_sample_testimonial(row) -> bool:
+    """One of the template's sample testimonials, unchanged (invented name, stock photo)."""
+    row = row or {}
+    return any(row.get("author") == s["author"] and row.get("quote") == s["quote"] for s in TESTIMONIALS)
+
+
+def is_sample_featured(featured) -> bool:
+    """The template's sample featured quote, unchanged and without a real video."""
+    featured = featured or {}
+    return featured.get("name") == FEATURED["name"] and featured.get("headline") == FEATURED["headline"] and not featured.get("video_url")
+
+
+def hide_sample_testimonials(out: dict) -> dict:
+    """Public settings: never present the template's sample testimonials as real students' words.
+    Testimonials written or edited in Admin are shown as they are."""
+    if isinstance(out.get("testimonials"), list):
+        out["testimonials"] = [t for t in out["testimonials"] if not is_sample_testimonial(t)]
+    if isinstance(out.get("hero_testimonial"), dict) and is_sample_featured(out["hero_testimonial"]):
+        out["hero_testimonial"] = {**out["hero_testimonial"], "enabled": False}
+    return out
+
+
 def content_defaults(settings):
     settings["hero_testimonial"] = {**FEATURED, **(settings.get("hero_testimonial") or {})}
     settings["testimonials"] = [{**row, "id": row.get("id") or f"legacy-{i}", "video_url": row.get("video_url", "")} for i, row in enumerate(settings.get("testimonials") or [])]

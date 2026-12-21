@@ -282,5 +282,18 @@
   "lib.challenge_intro": "Os vídeos originais de Tony, gravados em São Francisco — onde a prática começou.",
   "lib.core_intro": "Os novos vídeos de Tony, gravados em 2026 — a prática como ele a ensina hoje.",
   "lib.challenge_short": "Yoga Challenge",
-  "lib.core_short": "Core"
+  "lib.core_short": "Core",
+  "cookie.text": "Usamos cookies do Google Analytics para saber quais páginas ajudam nossos visitantes. Eles só são ativados se você aceitar.",
+  "cookie.accept": "Aceitar",
+  "cookie.decline": "Recusar",
+  "cookie.privacy": "Política de privacidade",
+  "cookie.settings": "Configurações de cookies",
+  "cookie.title": "Cookies",
+  "appband.eyebrow": "O app TonYoga",
+  "appband.title": "Leve as aulas de Tony com você",
+  "appband.text": "Aulas ao vivo, a videoteca e a sua prática no bolso, no iPhone e no Android.",
+  "marketing.nav_journal": "Blog",
+  "mkt.journal_eyebrow": "Do blog",
+  "mkt.journal_title": "Notas sobre a prática",
+  "mkt.journal_all": "Todos os posts"
 }

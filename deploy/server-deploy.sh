@@ -546,7 +546,9 @@ deploy() {
   for f in VPS_DEPLOYMENT.md UPDATE_NOTES_MOBILE_SEO.md deploy; do [ -e "$rel/$f" ] && cp -a "$rel/$f" "$APP_DIR/" 2>/dev/null || true; done
   # Small copy of the pre-render script, used by 'auto-refresh' (admin edits → Google's copy).
   mkdir -p "$APP_DIR/prerender/scripts" "$APP_DIR/prerender/src/seo"
-  cp "$fe/scripts/prerender.mjs" "$APP_DIR/prerender/scripts/"; cp "$fe/src/seo/seoData.mjs" "$APP_DIR/prerender/src/seo/"
+  # Every .mjs in src/seo: seoData.mjs imports locationGuides.mjs (Dec 2026), and a missing file
+  # would stop admin edits from refreshing Google's copy.
+  cp "$fe/scripts/prerender.mjs" "$APP_DIR/prerender/scripts/"; cp "$fe"/src/seo/*.mjs "$APP_DIR/prerender/src/seo/"
 
   step "6/6 Checking the live site"
   local code; code="$(verify_site)"; code="${code: -3}"

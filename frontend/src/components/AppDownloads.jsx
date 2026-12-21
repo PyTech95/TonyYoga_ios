@@ -1,6 +1,7 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useLocation } from 'react-router-dom';
-import { Apple, Play, X, Clock } from 'lucide-react';
+import { Apple, Play, X, Clock, Smartphone } from 'lucide-react';
 import * as DialogPrimitive from '@radix-ui/react-dialog';
 import { Dialog, DialogPortal, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { api } from '@/lib/api';
@@ -78,8 +79,7 @@ export const AppDownloads = () => {
       sessionWrite('ty_download_invited', true); setOpen(true);
     };
     window.addEventListener('tony-open-downloads', show);
-    document.body.classList.add('ty-downloads-visible');
-    return () => { window.removeEventListener('tony-open-downloads', show); document.body.classList.remove('ty-downloads-visible'); };
+    return () => window.removeEventListener('tony-open-downloads', show);
   }, [eligible, settings]);
   useEffect(() => {
     document.body.dataset.downloadOpen = open ? 'true' : 'false';
@@ -103,7 +103,8 @@ export const AppDownloads = () => {
   const ctaUrl = settings.download_popup_cta_url || '';
   const popupImg = (mode === 'custom' && settings.download_popup_image_url) ? settings.download_popup_image_url : '/brand/logo.png';
   return <>
-    {mode === 'app' && <aside aria-label="Download the TonYoga application" className={`ty-download-dock ${pathname === '/' ? '' : 'ty-download-dock-above-nav'}`} data-testid="app-download-dock"><StoreButtons settings={settings} prefix="floating-download" /></aside>}
+    {/* The floating App Store / Google Play dock was removed (Dec 2026): the store buttons now live in
+        one place, the highlighted band at the bottom of every website page (AppDownloadBand, in the footer). */}
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogPortal>
         <DialogPrimitive.Overlay className="ty-download-overlay" data-testid="app-download-overlay" />
@@ -125,4 +126,48 @@ export const AppDownloads = () => {
       </DialogPortal>
     </Dialog>
   </>;
+};
+
+/** "Get the app" band at the bottom of every website page (rendered by SiteFooter): the one place
+ *  with the store buttons. A soft glow starts when it scrolls into view. Only stores with a link
+ *  in Admin → Settings are shown; with none, the band is left out. Never inside the apps. */
+export const AppDownloadBand = () => {
+  const { t } = useTranslation();
+  const [settings, setSettings] = useState(null);
+  const [seen, setSeen] = useState(false);
+  const ref = useRef(null);
+  useEffect(() => {
+    if (isNativeApp()) return;
+    api.get('/settings/public').then(({ data }) => setSettings(data)).catch(() => {});
+  }, []);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || seen) return undefined;
+    if (typeof IntersectionObserver === 'undefined') { setSeen(true); return undefined; }
+    const io = new IntersectionObserver((entries) => { if (entries.some((e) => e.isIntersecting)) setSeen(true); }, { threshold: 0.35 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [settings, seen]);
+  if (isNativeApp() || !settings) return null;
+  const stores = fields.filter(({ key }) => settings[key]);
+  if (!stores.length) return null;
+  return (
+    <section ref={ref} aria-labelledby="ty-app-band-title" data-testid="app-download-band" className={`ty-app-band ${seen ? 'is-visible' : ''}`}>
+      <div className="ty-app-band-inner">
+        <div className="ty-app-band-icon" aria-hidden="true"><Smartphone size={26} /></div>
+        <div className="ty-app-band-text">
+          <span className="ty-app-band-eyebrow">{t('appband.eyebrow', 'The TonYoga app')}</span>
+          <h2 id="ty-app-band-title" className="serif">{t('appband.title', "Take Tony's classes with you")}</h2>
+          <p>{t('appband.text', 'Live classes, the Video Library and your practice in your pocket — on iPhone and Android.')}</p>
+        </div>
+        <div className="ty-store-buttons ty-app-band-buttons">
+          {stores.map(({ key, store, platform, Icon }) => (
+            <a key={key} href={settings[key]} target="_blank" rel="noopener noreferrer" aria-label={`Download for ${platform} on ${store} (opens a new tab)`} data-testid={`band-download-${key}`} className="ty-store-button">
+              <Icon size={23} aria-hidden="true" /><span><small>{platform}</small><strong>{store}</strong></span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
 };

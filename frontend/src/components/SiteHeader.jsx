@@ -12,6 +12,7 @@ const LINKS = [
   { to: "/private-sessions", label: "Private sessions" },
   { to: "/workshops", label: "Retreats" },
   { to: "/locations", label: "Locations" },
+  { to: "/news", label: "Journal" },
 ];
 
 /** Header for public website pages that sit outside the app shell (e.g. Locations). */

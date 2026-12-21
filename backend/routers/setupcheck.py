@@ -10,6 +10,7 @@ from access_terms import parse_dt
 from core import api, db, now_utc, require_role, verify_password
 from routers.settings import get_setting
 from seed import DEFAULT_ADMIN_PASSWORD, DEMO_LOGINS
+from content_settings import is_sample_featured, is_sample_testimonial
 
 _login_cache = {"key": None, "value": None}
 
@@ -152,6 +153,14 @@ async def admin_setup_check(request: Request):
     if not await db.workshops.count_documents({"is_active": True, "end_date": {"$gte": now_iso}}):
         add("no_retreats", "info", "No upcoming retreat is listed",
             "The home page talks about retreats in Málaga. Add the next one in Retreats when the dates are fixed.", "retreats")
+
+    testimonials = await get_setting("testimonials") or []
+    featured = await get_setting("hero_testimonial") or {}
+    samples = sum(1 for t in testimonials if is_sample_testimonial(t)) + (1 if is_sample_featured(featured) and featured.get("enabled", True) else 0)
+    if samples:
+        add("sample_testimonials", "warning", f"{samples} sample testimonial{'s' if samples != 1 else ''} hidden from the website",
+            "The template's example testimonials (invented names, stock photos) are not shown to visitors. "
+            "Add real students' words — with their permission — in Settings → Testimonials.", "settings")
 
     if not (await get_setting("push_enabled") and await get_setting("vapid_public_key")):
         add("push_off", "info", "Browser notifications are not set up",

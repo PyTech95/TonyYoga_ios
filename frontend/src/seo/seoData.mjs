@@ -7,6 +7,8 @@
 // To add a city: append an entry to LOCATIONS below and rebuild. Nothing else.
 // This file must stay dependency-free (no imports) so Node can load it directly.
 
+import { EXTRA_CITIES, CITY_NOTES, COUNTRY_GUIDES } from "./locationGuides.mjs";
+
 export const SITE = {
   name: "TonYoga",
   alternateName: "TonYoga",
@@ -48,7 +50,7 @@ export const FOUNDER = {
 export const SITE_FAQ = [
   {
     q: "I'm a total beginner — is TonYoga for me?",
-    a: "Yes. The beginner has an advantage — no habits to unlearn. Start with Core 26 or Yoga Challenge 1 and come to a live class; Tony meets you where you are and gives you the modifications you need.",
+    a: "Yes. The beginner has an advantage — no habits to unlearn. Start with Core 26 2.0, a 26-posture sequence of about 45 minutes, and come to a live class; Tony meets you where you are and gives you the modifications you need.",
   },
   {
     q: "Do I need to attend the Zoom classes live?",
@@ -315,10 +317,26 @@ const RAW = [
   ["honolulu", "Honolulu", "US", "usa", "Pacific/Honolulu", 21.3069, -157.8583, "Hawaii"],
 ];
 
-export const LOCATIONS = RAW.map(([slug, city, cc, region, tz, lat, lon, state]) => ({
+export const LOCATIONS = [...RAW, ...EXTRA_CITIES].map(([slug, city, cc, region, tz, lat, lon, state]) => ({
   slug, city, countryCode: cc, country: COUNTRY[cc].name, appLanguage: COUNTRY[cc].lang,
   region, timeZone: tz, lat, lon, state: state || null,
+  // Local paragraph written for this city (locationGuides.mjs); Admin → SEO can replace it.
+  note: CITY_NOTES[slug] || null,
 }));
+
+// --- Country pages (/locations/<country>) -------------------------------------------
+export { COUNTRY_GUIDES };
+export const countryPath = (slug) => `/locations/${slug}`;
+export const findCountryGuide = (slug) => COUNTRY_GUIDES.find((g) => g.slug === slug) || null;
+export const guideForCountry = (code) => COUNTRY_GUIDES.find((g) => g.code === code) || null;
+/** A country page's questions; "Who is Tony Sanchez?" is asked on every one (AI assistants
+ *  quote it), in the guide's own words if it has them. */
+export function countryFaq(guide) {
+  if (guide.faq.some((f) => /who is tony/i.test(f.q))) return guide.faq;
+  return [...guide.faq, { q: "Who is Tony Sanchez?", a: `${FOUNDER.description} He lives in Málaga, Spain, and teaches online through TonYoga.` }];
+}
+/** The cities of a country guide, in list order (Admin → SEO additions and switches applied). */
+export const citiesOfCountry = (guide, list = LOCATIONS) => list.filter((l) => l.countryCode === guide.code);
 
 export const locationPath = (slug) => `/locations/${slug}`;
 
@@ -451,7 +469,7 @@ export function locationMeta(loc) {
   return {
     title: `Online Yoga Classes in ${loc.city} — Live with Tony Sanchez | TonYoga™`,
     description: `Join Tony Sanchez's live online yoga classes from ${where}. See class times in ${loc.city} time, practise from the on-demand Video Library and book private Zoom sessions.`,
-    h1: `Online yoga classes in ${loc.city}`,
+    h1: `Online yoga classes in ${loc.city} with Tony Sanchez`,
   };
 }
 
@@ -495,7 +513,7 @@ export function locationFaq(loc) {
     },
     {
       q: "Is it suitable for beginners?",
-      a: "Yes. Start with Core 26 or Yoga Challenge 1 and come to a live class — Tony gives you the modifications you need. Core 40 and the Yoga Challenge 2 and 3 videos are there when you are ready to go deeper.",
+      a: "Yes. Start with Core 26 2.0, a 26-posture sequence of about 45 minutes, and come to a live class — Tony gives you the modifications you need. Core 40 2.0 and the original Yoga Challenge videos are there when you are ready to go deeper.",
     },
     {
       q: `What do I need to practise at home in ${loc.city}?`,
@@ -512,6 +530,30 @@ export function locationFaq(loc) {
       : `Tony leads small-group retreats of up to sixteen students in Málaga, Spain${distanceFromBaseKm(loc) !== null ? ` — about ${distanceFromBaseKm(loc).toLocaleString("en-US")} km from ${loc.city}` : ""}. Private one-to-one sessions are available on Zoom.`,
   });
   return faqs;
+}
+
+// ---------------------------------------------------------------------------
+// Public page addresses.
+//
+// Every public page is pre-rendered into its own folder (build/memberships/index.html), so
+// the web server answers "/memberships" with a redirect to "/memberships/". The address we
+// publish for a page — canonical link, og:url, sitemap, structured data, links in the
+// pre-rendered text — must be that final address, or Google sees "canonical points to a
+// redirect" and does not index the page (Search Console, Dec 2026). Pages that are not
+// pre-rendered answer 200 at the slash address too (the app's fallback page), so one rule
+// works for all of them. Files (sitemap.xml, images, …) and the home page are left alone.
+const FILE_EXT = /\.(xml|txt|html?|json|js|css|png|jpe?g|webp|gif|svg|ico|pdf|mp4|webmanifest|woff2?)$/i;
+
+export function pagePath(path) {
+  const p = String(path || "/").split(/[?#]/)[0] || "/";
+  if (p === "/" || FILE_EXT.test(p)) return p;
+  return `${p.replace(/\/+$/, "")}/`;
+}
+
+/** Full public address of a page: base + pagePath(path). Absolute links are returned as they are. */
+export function pageUrl(base, path) {
+  if (/^https?:\/\//.test(String(path || ""))) return path;
+  return `${String(base || SITE.url).replace(/\/+$/, "")}${pagePath(path)}`;
 }
 
 // ---------------------------------------------------------------------------
@@ -566,12 +608,12 @@ export function faqJsonLd(faqs) {
 export function breadcrumbJsonLd(base, items) {
   return {
     "@type": "BreadcrumbList",
-    itemListElement: items.map((it, i) => ({ "@type": "ListItem", position: i + 1, name: it.name, item: abs(base, it.path) })),
+    itemListElement: items.map((it, i) => ({ "@type": "ListItem", position: i + 1, name: it.name, item: pageUrl(base, it.path) })),
   };
 }
 
 export function locationJsonLd(loc, base = SITE.url) {
-  const url = `${base}${locationPath(loc.slug)}`;
+  const url = pageUrl(base, locationPath(loc.slug));
   const meta = locationMeta(loc);
   const country = { "@type": "Country", name: loc.country };
   const area = loc.state && loc.state !== loc.city
@@ -591,14 +633,46 @@ export function locationJsonLd(loc, base = SITE.url) {
         availableChannel: { "@type": "ServiceChannel", serviceUrl: url, name: "Live classes on Zoom and on-demand video" },
         description: meta.description,
       },
-      breadcrumbJsonLd(base, [{ name: "Home", path: "/" }, { name: "Locations", path: "/locations" }, { name: loc.city, path: locationPath(loc.slug) }]),
+      breadcrumbJsonLd(base, [
+        { name: "Home", path: "/" }, { name: "Locations", path: "/locations" },
+        ...(guideForCountry(loc.countryCode) ? [{ name: guideForCountry(loc.countryCode).name, path: countryPath(guideForCountry(loc.countryCode).slug) }] : []),
+        { name: loc.city, path: locationPath(loc.slug) },
+      ]),
       faqJsonLd(locationFaq(loc)),
     ],
   };
 }
 
+/** Country page: the collection of city pages + the service in that country + its FAQ. */
+export function countryJsonLd(guide, cities, base = SITE.url) {
+  const url = pageUrl(base, countryPath(guide.slug));
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage", "@id": url, url, name: guide.title, description: guide.description,
+        isPartOf: { "@id": `${base}/#website` }, about: { "@id": `${url}#service` }, inLanguage: "en",
+        mainEntity: {
+          "@type": "ItemList",
+          itemListElement: cities.map((l, i) => ({ "@type": "ListItem", position: i + 1, name: `Online yoga classes in ${l.city}`, url: pageUrl(base, locationPath(l.slug)) })),
+        },
+      },
+      {
+        "@type": "Service", "@id": `${url}#service`, name: `Online yoga classes in ${guide.name} with ${FOUNDER.name}`,
+        serviceType: "Online yoga classes", category: "Yoga",
+        provider: { "@id": `${base}/#organization` }, brand: { "@type": "Brand", name: SITE.name },
+        areaServed: { "@type": "Country", name: guide.name }, availableLanguage: SITE.languages,
+        availableChannel: { "@type": "ServiceChannel", serviceUrl: url, name: "Live classes on Zoom and on-demand video" },
+        description: guide.description,
+      },
+      breadcrumbJsonLd(base, [{ name: "Home", path: "/" }, { name: "Locations", path: "/locations" }, { name: guide.name, path: countryPath(guide.slug) }]),
+      faqJsonLd(guide.faq),
+    ],
+  };
+}
+
 export function courseJsonLd(p, base = SITE.url) {
-  const url = `${base}/programs/${p.id}`;
+  const url = pageUrl(base, `/programs/${p.id}`);
   const offer = p.price != null && p.price_model !== "membership"
     ? { "@type": "Offer", price: Number(p.price).toFixed(2), priceCurrency: String(p.currency || "eur").toUpperCase(), availability: "https://schema.org/InStock", url, category: p.price_model === "free" ? "Free" : "Paid" }
     : undefined;
@@ -624,7 +698,7 @@ export function courseJsonLd(p, base = SITE.url) {
 }
 
 export function productJsonLd(p, base = SITE.url) {
-  const url = `${base}/shop/${p.id}`;
+  const url = pageUrl(base, `/shop/${p.id}`);
   return {
     "@context": "https://schema.org",
     "@type": p.type === "book" ? ["Product", "Book"] : "Product",
@@ -652,17 +726,17 @@ export function eventJsonLd(c, base = SITE.url) {
     eventStatus: c.status === "cancelled" ? "https://schema.org/EventCancelled" : "https://schema.org/EventScheduled",
     eventAttendanceMode: online ? "https://schema.org/OnlineEventAttendanceMode" : "https://schema.org/OfflineEventAttendanceMode",
     location: online
-      ? { "@type": "VirtualLocation", url: `${base}/schedule/${c.id}` }
+      ? { "@type": "VirtualLocation", url: pageUrl(base, `/schedule/${c.id}`) }
       : { "@type": "Place", name: c.location_detail || "TonYoga studio", address: { "@type": "PostalAddress", addressLocality: SITE.baseCity, addressCountry: SITE.baseCountryCode } },
     organizer: { "@type": "Organization", name: SITE.name, url: `${base}/` },
     performer: { "@type": "Person", name: c.instructor?.name || FOUNDER.name },
-    url: `${base}/schedule/${c.id}`,
+    url: pageUrl(base, `/schedule/${c.id}`),
     image: abs(base, SITE.image),
   };
 }
 
 export function retreatJsonLd(w, base = SITE.url) {
-  const url = `${base}/workshops/${w.id}`;
+  const url = pageUrl(base, `/workshops/${w.id}`);
   return {
     "@context": "https://schema.org",
     "@type": "Event",
